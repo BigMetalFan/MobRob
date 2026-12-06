@@ -1,0 +1,1176 @@
+%CMF
+# %PSECTS Section
+# For each object file, details of its psects are enumerated here.
+# The begining of the section is indicated by %PSECTS.  The first
+# line indicates the name of the first object file, e.g.
+#    $foo.obj
+# Each line that follows describes a psect in that object file, until
+# the next object file.  The lines that describe a psect have the
+# format:
+#    <psect name> <class name> <space> <link address> <load addresses> <length> <delta> <reloc>
+# All addresses and the length are given in unqualified hexadecimal
+# in delta units.  Any other numeric values are decimal.
+%PSECTS
+$D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+cinit CODE 0 2998 2998 22 1 2
+text0 CODE 0 29FC 29FC 18 1 2
+text1 CODE 0 2A38 2A38 6 1 2
+text2 CODE 0 2966 2966 32 1 2
+text3 CODE 0 29BA 29BA 22 1 2
+text4 CODE 0 2A2A 2A2A E 1 2
+text5 CODE 0 29DC 29DC 20 1 2
+text6 CODE 0 2878 2878 44 1 2
+text7 CODE 0 2A14 2A14 16 1 2
+text8 CODE 0 26AA 26AA 56 1 2
+text9 CODE 0 2750 2750 4E 1 2
+text10 CODE 0 2A3E 2A3E 6 1 2
+text12 CODE 0 2622 2622 88 1 2
+text13 CODE 0 28BC 28BC 42 1 2
+text14 CODE 0 28FE 28FE 34 1 2
+text15 CODE 0 1C6C 1C6C 2D0 1 2
+text16 CODE 0 20F0 20F0 11E 1 2
+text17 CODE 0 2700 2700 50 1 2
+text18 CODE 0 252A 252A F8 1 2
+text19 CODE 0 2426 2426 104 1 2
+text20 CODE 0 2932 2932 34 1 2
+text21 CODE 0 1F3C 1F3C 1B4 1 2
+text22 CODE 0 2320 2320 106 1 2
+text23 CODE 0 14B8 14B8 426 1 2
+text24 CODE 0 18DE 18DE 38E 1 2
+text25 CODE 0 220E 220E 112 1 2
+text26 CODE 0 279E 279E 4E 1 2
+text27 CODE 0 27EC 27EC 46 1 2
+text28 CODE 0 2832 2832 46 1 2
+text29 CODE 0 1002 1002 4B6 1 2
+cstackCOMRAM COMRAM 1 2 2 4C 1 1
+cstackBANK0 BANK0 1 72 72 2 1 1
+bssBANK0 BANK0 1 60 60 12 1 1
+intcode CODE 0 8 8 1F0 1 2
+smallconst SMALLCONST 0 1000 1000 2 1 2
+bssCOMRAM COMRAM 1 4E 4E D 1 1
+config CONFIG 4 300000 300000 E 1 1
+$C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+init CODE 0 1F8 1F8 4 1 2
+reset_vec CODE 0 0 0 4 1 2
+config CONFIG 4 300000 300000 E 1 1
+# %UNUSED Section
+# This section enumerates the unused ranges of each CLASS. Each entry
+# is described on a single line as follows:
+#    <class name> <range> <delta>
+# Addresses given in the range are in hexadecimal and units of delta.
+%UNUSED
+RAM 74-F37 1
+SFR F38-FFF 1
+BANK0 74-FF 1
+BANK1 100-1FF 1
+BANK2 200-2FF 1
+BANK3 300-3FF 1
+BANK4 400-4FF 1
+BANK5 500-5FF 1
+BANK6 600-6FF 1
+BANK7 700-7FF 1
+BANK8 800-8FF 1
+BANK9 900-9FF 1
+CONST 4-7 1
+CONST 1FC-FFF 1
+CONST 2A44-FFFF 1
+IDLOC 200000-200007 1
+SMALLCONST 2A44-FFFF 1
+CODE 4-7 1
+CODE 1FC-FFF 1
+CODE 2A44-FFFF 1
+BANK10 A00-AFF 1
+BANK11 B00-BFF 1
+BANK12 C00-CFF 1
+BANK13 D00-DFF 1
+BANK14 E00-EFF 1
+BANK15 F00-F37 1
+BIGRAM 5B-5F 1
+BIGRAM 74-F37 1
+BIGSFR F38-FFF 1
+COMRAM 5B-5F 1
+EEDATA F00000-F003FF 1
+MEDIUMCONST 2A44-FFFF 1
+# %LINETAB Section
+# This section enumerates the file/line to address mappings.
+# The beginning of the section is indicated by %LINETAB.
+# The first line indicates the name of the first object file, e.g.
+#   $foo.obj
+# Each line that follows describes a single mapping until the next
+# object file.  Mappings have the following format:
+#    <address> <psect name> <class name> ><line number>:<file name>
+# The address is absolute and given given in unqualified hex 
+# in delta units of the psect. All mappings within an object file
+# are in ascending order of addresses.
+# All other numeric values are in decimal.
+%LINETAB
+$D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+8 intcode CODE >3991:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+8 intcode CODE >9:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+22 intcode CODE >11:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+3E intcode CODE >14:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+40 intcode CODE >15:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+52 intcode CODE >16:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+54 intcode CODE >18:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+70 intcode CODE >21:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+72 intcode CODE >22:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+8E intcode CODE >23:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+B8 intcode CODE >25:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+D4 intcode CODE >27:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+D6 intcode CODE >28:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+D6 intcode CODE >30:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+F2 intcode CODE >32:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+F4 intcode CODE >33:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+14C intcode CODE >34:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+1A4 intcode CODE >36:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+1B0 intcode CODE >37:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+1BC intcode CODE >39:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+1C8 intcode CODE >40:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+1D4 intcode CODE >42:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+1D8 intcode CODE >43:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+1DC intcode CODE >45:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+1002 text29 CODE >10:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1002 text29 CODE >21:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1008 text29 CODE >22:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+100E text29 CODE >23:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+101C text29 CODE >24:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+101E text29 CODE >28:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+102E text29 CODE >30:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+103E text29 CODE >32:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+104E text29 CODE >35:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1050 text29 CODE >37:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1052 text29 CODE >38:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1056 text29 CODE >41:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1066 text29 CODE >44:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+106C text29 CODE >46:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+107E text29 CODE >47:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1080 text29 CODE >49:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1086 text29 CODE >50:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1094 text29 CODE >51:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1096 text29 CODE >55:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+10A6 text29 CODE >57:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+10B6 text29 CODE >59:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+10C6 text29 CODE >62:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+10C8 text29 CODE >64:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+10CA text29 CODE >65:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+10CE text29 CODE >68:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+10DE text29 CODE >75:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+10F0 text29 CODE >77:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+10FE text29 CODE >78:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1102 text29 CODE >81:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1106 text29 CODE >82:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+110A text29 CODE >83:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+110E text29 CODE >84:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1112 text29 CODE >85:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1116 text29 CODE >86:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+111A text29 CODE >87:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+111E text29 CODE >88:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1122 text29 CODE >89:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1126 text29 CODE >90:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+112A text29 CODE >91:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+112E text29 CODE >92:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1132 text29 CODE >93:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1136 text29 CODE >94:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+113A text29 CODE >95:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+113E text29 CODE >98:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1140 text29 CODE >100:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+116A text29 CODE >101:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1186 text29 CODE >102:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1196 text29 CODE >103:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+119A text29 CODE >104:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+119E text29 CODE >106:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+119E text29 CODE >109:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+11AC text29 CODE >110:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+11B4 text29 CODE >111:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+11B8 text29 CODE >113:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+11BC text29 CODE >115:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+11CA text29 CODE >116:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+11CC text29 CODE >118:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+11D6 text29 CODE >119:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+11D8 text29 CODE >106:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+11D8 text29 CODE >120:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+11EA text29 CODE >121:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+11EA text29 CODE >124:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+11F8 text29 CODE >127:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1208 text29 CODE >128:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+121C text29 CODE >132:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+122C text29 CODE >134:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+123A text29 CODE >135:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1248 text29 CODE >136:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1250 text29 CODE >137:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1254 text29 CODE >139:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1258 text29 CODE >141:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1266 text29 CODE >142:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1268 text29 CODE >144:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1272 text29 CODE >145:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1278 text29 CODE >153:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+129E text29 CODE >154:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+12CE text29 CODE >155:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+12D2 text29 CODE >156:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+12D4 text29 CODE >157:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+12E4 text29 CODE >158:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+12F4 text29 CODE >162:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1304 text29 CODE >163:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1304 text29 CODE >166:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+132A text29 CODE >167:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+133E text29 CODE >172:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1348 text29 CODE >173:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1356 text29 CODE >174:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1358 text29 CODE >176:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1366 text29 CODE >177:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+136A text29 CODE >178:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+136E text29 CODE >180:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1372 text29 CODE >182:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1382 text29 CODE >183:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1384 text29 CODE >171:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1392 text29 CODE >186:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1392 text29 CODE >192:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1394 text29 CODE >193:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+13A2 text29 CODE >194:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+13B8 text29 CODE >195:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+13BC text29 CODE >196:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+13C0 text29 CODE >197:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+13C0 text29 CODE >198:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+13D2 text29 CODE >202:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+13D2 text29 CODE >203:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+13E2 text29 CODE >204:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+13EE text29 CODE >205:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+13FC text29 CODE >206:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1426 text29 CODE >207:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1436 text29 CODE >208:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1438 text29 CODE >215:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1458 text29 CODE >216:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1468 text29 CODE >218:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1478 text29 CODE >219:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+147A text29 CODE >221:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+147A text29 CODE >225:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1488 text29 CODE >226:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+148A text29 CODE >227:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+148E text29 CODE >230:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1490 text29 CODE >232:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+1496 text29 CODE >233:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+14A4 text29 CODE >234:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+14A6 text29 CODE >236:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+14B6 text29 CODE >237:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+2832 text28 CODE >245:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+2832 text28 CODE >248:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+2842 text28 CODE >249:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+2876 text28 CODE >250:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+27EC text27 CODE >88:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+27EE text27 CODE >89:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+280E text27 CODE >90:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2830 text27 CODE >92:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+279E text26 CODE >93:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+27A0 text26 CODE >94:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+27C4 text26 CODE >95:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+27EA text26 CODE >96:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+220E text25 CODE >98:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+220E text25 CODE >99:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2256 text25 CODE >101:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+229E text25 CODE >103:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+22CA text25 CODE >105:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+22D0 text25 CODE >106:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+22DE text25 CODE >109:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+230A text25 CODE >111:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2310 text25 CODE >112:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+231E text25 CODE >114:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+18DE text24 CODE >11:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+18DE text24 CODE >26:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+18E4 text24 CODE >27:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+18EA text24 CODE >28:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+18F8 text24 CODE >29:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+18FA text24 CODE >33:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+190A text24 CODE >35:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+191A text24 CODE >37:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+192A text24 CODE >40:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+192C text24 CODE >42:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+192E text24 CODE >43:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1932 text24 CODE >46:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1942 text24 CODE >49:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1948 text24 CODE >50:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+194E text24 CODE >51:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+195C text24 CODE >52:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+195E text24 CODE >56:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+196E text24 CODE >58:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+197E text24 CODE >60:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+198E text24 CODE >63:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1990 text24 CODE >65:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1992 text24 CODE >66:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1996 text24 CODE >69:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+19A6 text24 CODE >75:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+19BC text24 CODE >76:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+19CC text24 CODE >77:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+19D4 text24 CODE >78:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+19D8 text24 CODE >79:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+19EC text24 CODE >83:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+19FC text24 CODE >84:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+19FC text24 CODE >85:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1A10 text24 CODE >89:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1A2A text24 CODE >92:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1A3A text24 CODE >93:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1A4A text24 CODE >94:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1A5A text24 CODE >96:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1A5C text24 CODE >97:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1A60 text24 CODE >100:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1A70 text24 CODE >101:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1A7A text24 CODE >102:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1A84 text24 CODE >103:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1A92 text24 CODE >104:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1A94 text24 CODE >105:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1A94 text24 CODE >106:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1A9E text24 CODE >112:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1ABC text24 CODE >115:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1ABE text24 CODE >116:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1ACE text24 CODE >118:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1AD0 text24 CODE >97:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1AD0 text24 CODE >119:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1AE0 text24 CODE >122:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1AF6 text24 CODE >123:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1AFC text24 CODE >128:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1B06 text24 CODE >129:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1B14 text24 CODE >130:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1B16 text24 CODE >131:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1B16 text24 CODE >132:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1B20 text24 CODE >133:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1B26 text24 CODE >127:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1B34 text24 CODE >139:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1B36 text24 CODE >140:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1B44 text24 CODE >141:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1B72 text24 CODE >142:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1B76 text24 CODE >143:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1B7A text24 CODE >144:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1B7A text24 CODE >145:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1B8C text24 CODE >149:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1B8C text24 CODE >150:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1B9C text24 CODE >151:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1BA8 text24 CODE >152:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1BB6 text24 CODE >153:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1BE0 text24 CODE >154:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1BE4 text24 CODE >159:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1BFE text24 CODE >160:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1C04 text24 CODE >161:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1C14 text24 CODE >165:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1C2E text24 CODE >166:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1C34 text24 CODE >167:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1C44 text24 CODE >169:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1C46 text24 CODE >173:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1C4A text24 CODE >175:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1C58 text24 CODE >176:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1C5A text24 CODE >177:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1C5E text24 CODE >180:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1C60 text24 CODE >182:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+1C6A text24 CODE >185:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+14B8 text23 CODE >8:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+14B8 text23 CODE >17:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+14BE text23 CODE >18:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+14C4 text23 CODE >19:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+14D2 text23 CODE >20:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+14D4 text23 CODE >24:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+14E4 text23 CODE >26:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+14F4 text23 CODE >28:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1504 text23 CODE >31:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1506 text23 CODE >33:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+150A text23 CODE >36:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+151A text23 CODE >39:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1520 text23 CODE >40:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1526 text23 CODE >41:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1534 text23 CODE >42:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1536 text23 CODE >45:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1546 text23 CODE >48:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1556 text23 CODE >50:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1566 text23 CODE >53:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1568 text23 CODE >54:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+156C text23 CODE >57:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+157C text23 CODE >58:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+157C text23 CODE >65:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+159C text23 CODE >66:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+15B0 text23 CODE >95:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+15BC text23 CODE >96:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+15C6 text23 CODE >97:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+15D0 text23 CODE >98:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+15DC text23 CODE >99:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+15E8 text23 CODE >100:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+15F4 text23 CODE >101:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1600 text23 CODE >102:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+160C text23 CODE >103:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1618 text23 CODE >104:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1626 text23 CODE >105:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1632 text23 CODE >106:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1642 text23 CODE >107:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+164E text23 CODE >108:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+165E text23 CODE >109:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+166C text23 CODE >110:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1678 text23 CODE >111:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1688 text23 CODE >112:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1694 text23 CODE >113:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+16A4 text23 CODE >114:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+16B0 text23 CODE >115:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+16C0 text23 CODE >116:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+16CC text23 CODE >117:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+16F6 text23 CODE >145:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+172C text23 CODE >146:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+173A text23 CODE >149:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1754 text23 CODE >152:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1758 text23 CODE >153:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1762 text23 CODE >154:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1770 text23 CODE >155:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1772 text23 CODE >156:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1772 text23 CODE >157:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+177C text23 CODE >158:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1782 text23 CODE >152:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1790 text23 CODE >163:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1792 text23 CODE >164:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+17A0 text23 CODE >165:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+17CE text23 CODE >166:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+17D2 text23 CODE >167:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+17D6 text23 CODE >168:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+17D6 text23 CODE >169:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+17E8 text23 CODE >173:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+17E8 text23 CODE >174:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+17F8 text23 CODE >175:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1804 text23 CODE >176:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1812 text23 CODE >177:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+183C text23 CODE >178:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1840 text23 CODE >183:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+185A text23 CODE >184:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+186A text23 CODE >185:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+186E text23 CODE >187:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1888 text23 CODE >188:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+1898 text23 CODE >190:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+189A text23 CODE >191:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+189E text23 CODE >192:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+189E text23 CODE >194:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+18A2 text23 CODE >195:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+18B2 text23 CODE >196:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+18C0 text23 CODE >197:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+18C2 text23 CODE >199:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+18C8 text23 CODE >201:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+18CC text23 CODE >203:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+18DC text23 CODE >205:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcmul.c
+2320 text22 CODE >43:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+2320 text22 CODE >47:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+2336 text22 CODE >48:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+234A text22 CODE >49:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+2374 text22 CODE >50:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+2376 text22 CODE >51:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+2386 text22 CODE >52:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+238A text22 CODE >53:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+2398 text22 CODE >54:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+23B0 text22 CODE >57:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+23C4 text22 CODE >60:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+23D8 text22 CODE >63:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+23E2 text22 CODE >64:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+23E4 text22 CODE >62:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+23F4 text22 CODE >67:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+2404 text22 CODE >68:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+2414 text22 CODE >69:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+2424 text22 CODE >70:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+1F3C text21 CODE >10:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+1F3E text21 CODE >15:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+1F5C text21 CODE >16:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+1F8E text21 CODE >17:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+1F92 text21 CODE >18:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+1F92 text21 CODE >19:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+1FA2 text21 CODE >21:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+1FB8 text21 CODE >22:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+1FCC text21 CODE >23:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+1FD0 text21 CODE >24:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+1FD4 text21 CODE >25:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+1FD6 text21 CODE >26:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+1FE0 text21 CODE >24:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+2012 text21 CODE >29:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+2014 text21 CODE >30:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+2020 text21 CODE >31:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+202A text21 CODE >28:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+202A text21 CODE >32:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+205C text21 CODE >34:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+205E text21 CODE >35:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+2068 text21 CODE >33:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+2086 text21 CODE >37:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+2094 text21 CODE >38:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+2096 text21 CODE >39:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+209A text21 CODE >40:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+20BE text21 CODE >41:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+20DC text21 CODE >42:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+20DE text21 CODE >43:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+20EE text21 CODE >44:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+2932 text20 CODE >4:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fabsf.c
+2932 text20 CODE >6:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fabsf.c
+2952 text20 CODE >7:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fabsf.c
+2954 text20 CODE >8:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fabsf.c
+2964 text20 CODE >9:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fabsf.c
+2426 text19 CODE >4:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\flge.c
+2426 text19 CODE >7:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\flge.c
+2454 text19 CODE >8:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\flge.c
+2464 text19 CODE >9:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\flge.c
+2492 text19 CODE >10:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\flge.c
+24A2 text19 CODE >12:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\flge.c
+24B0 text19 CODE >13:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\flge.c
+24C2 text19 CODE >14:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\flge.c
+24D0 text19 CODE >15:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\flge.c
+24E2 text19 CODE >16:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\flge.c
+24F2 text19 CODE >17:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\flge.c
+2502 text19 CODE >18:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\flge.c
+2528 text19 CODE >19:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\flge.c
+252A text18 CODE >4:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\__fpclassifyf.c
+252A text18 CODE >6:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\__fpclassifyf.c
+254A text18 CODE >7:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\__fpclassifyf.c
+2576 text18 CODE >8:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\__fpclassifyf.c
+25C4 text18 CODE >9:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\__fpclassifyf.c
+261A text18 CODE >10:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\__fpclassifyf.c
+2620 text18 CODE >11:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\__fpclassifyf.c
+2700 text17 CODE >4:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\__signbitf.c
+2700 text17 CODE >9:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\__signbitf.c
+2720 text17 CODE >10:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\__signbitf.c
+274E text17 CODE >11:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\__signbitf.c
+20F0 text16 CODE >3:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fmaxf.c
+20F0 text16 CODE >5:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fmaxf.c
+2116 text16 CODE >6:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fmaxf.c
+212A text16 CODE >7:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fmaxf.c
+2150 text16 CODE >8:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fmaxf.c
+2164 text16 CODE >10:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fmaxf.c
+21AC text16 CODE >11:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fmaxf.c
+21D6 text16 CODE >12:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fmaxf.c
+220C text16 CODE >13:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fmaxf.c
+1C6C text15 CODE >116:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+1C6C text15 CODE >117:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+1CB0 text15 CODE >118:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+1CF4 text15 CODE >121:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+1D50 text15 CODE >123:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+1D82 text15 CODE >125:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+1DB6 text15 CODE >126:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+1DEA text15 CODE >130:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+1DFE text15 CODE >131:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+1E12 text15 CODE >134:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+1E2E text15 CODE >136:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+1E96 text15 CODE >137:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+1E9A text15 CODE >140:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+1EA2 text15 CODE >144:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+1EBE text15 CODE >146:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+1F2A text15 CODE >147:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+1F2E text15 CODE >150:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+1F3A text15 CODE >152:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+28FE text14 CODE >1:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\abs.c
+28FE text14 CODE >3:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\abs.c
+2930 text14 CODE >4:c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\abs.c
+28BC text13 CODE >71:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+28BC text13 CODE >72:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+28FC text13 CODE >73:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2622 text12 CODE >75:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2624 text12 CODE >76:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+263C text12 CODE >77:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2652 text12 CODE >78:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2678 text12 CODE >79:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2686 text12 CODE >83:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+26A8 text12 CODE >85:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2A3E text10 CODE >5:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+2A3E text10 CODE >6:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+2A40 text10 CODE >7:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+2A42 text10 CODE >8:D:\PicProj\Proj1\lab4\lab4\default\src\interrupts.c
+2750 text9 CODE >88:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2754 text9 CODE >89:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2778 text9 CODE >90:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+279C text9 CODE >92:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+26AA text8 CODE >93:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+26AE text8 CODE >94:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+26D6 text8 CODE >95:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+26FE text8 CODE >96:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2A14 text7 CODE >10:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2A14 text7 CODE >12:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2A16 text7 CODE >13:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2A18 text7 CODE >16:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2A1A text7 CODE >17:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2A1C text7 CODE >19:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2A22 text7 CODE >20:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2A28 text7 CODE >21:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2878 text6 CODE >23:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2878 text6 CODE >25:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+287C text6 CODE >27:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2884 text6 CODE >28:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2888 text6 CODE >30:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+288A text6 CODE >31:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+288C text6 CODE >32:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+288E text6 CODE >35:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2896 text6 CODE >36:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+289E text6 CODE >37:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+28A2 text6 CODE >39:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+28AA text6 CODE >40:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+28B2 text6 CODE >41:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+28B6 text6 CODE >43:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+28B8 text6 CODE >44:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+28BA text6 CODE >45:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+29DC text5 CODE >48:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+29DC text5 CODE >49:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+29E0 text5 CODE >51:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+29E8 text5 CODE >52:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+29EC text5 CODE >53:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+29F0 text5 CODE >55:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+29F2 text5 CODE >56:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+29F4 text5 CODE >58:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+29F6 text5 CODE >59:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+29F8 text5 CODE >61:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+29FA text5 CODE >62:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2A2A text4 CODE >64:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2A2A text4 CODE >65:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2A2E text4 CODE >66:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2A32 text4 CODE >67:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+2A36 text4 CODE >68:D:\PicProj\Proj1\lab4\lab4\default\src\motor.c
+29BA text3 CODE >34:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+29BA text3 CODE >36:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+29BC text3 CODE >38:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+29C4 text3 CODE >39:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+29CC text3 CODE >41:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+29D0 text3 CODE >42:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+29D2 text3 CODE >44:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+29D4 text3 CODE >45:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+29D6 text3 CODE >47:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+29D8 text3 CODE >48:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+29DA text3 CODE >49:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+2966 text2 CODE >9:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+2966 text2 CODE >11:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+296A text2 CODE >14:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+2970 text2 CODE >17:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+2974 text2 CODE >19:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+2978 text2 CODE >20:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+297C text2 CODE >22:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+297E text2 CODE >24:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+2986 text2 CODE >26:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+298E text2 CODE >28:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+2990 text2 CODE >30:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+2992 text2 CODE >31:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+2996 text2 CODE >32:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+2A38 text1 CODE >51:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+2A38 text1 CODE >52:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+2A3A text1 CODE >53:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+2A3C text1 CODE >54:D:\PicProj\Proj1\lab4\lab4\default\src\measure.c
+29FC text0 CODE >12:D:\PicProj\Proj1\lab4\lab4\default\src\main.c
+29FC text0 CODE >14:D:\PicProj\Proj1\lab4\lab4\default\src\main.c
+2A00 text0 CODE >15:D:\PicProj\Proj1\lab4\lab4\default\src\main.c
+2A04 text0 CODE >16:D:\PicProj\Proj1\lab4\lab4\default\src\main.c
+2A08 text0 CODE >17:D:\PicProj\Proj1\lab4\lab4\default\src\main.c
+2A0C text0 CODE >19:D:\PicProj\Proj1\lab4\lab4\default\src\main.c
+2A0C text0 CODE >21:D:\PicProj\Proj1\lab4\lab4\default\src\main.c
+2998 cinit CODE >2284:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+2998 cinit CODE >2286:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+2998 cinit CODE >2289:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+2998 cinit CODE >2319:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+299C cinit CODE >2320:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+299E cinit CODE >2321:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+299E cinit CODE >2322:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+29A0 cinit CODE >2323:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+29A2 cinit CODE >2324:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+29A4 cinit CODE >2327:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+29A8 cinit CODE >2328:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+29AA cinit CODE >2329:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+29AA cinit CODE >2330:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+29AC cinit CODE >2331:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+29AE cinit CODE >2332:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+29B0 cinit CODE >2338:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+29B0 cinit CODE >2340:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+29B2 cinit CODE >2341:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+29B4 cinit CODE >2342:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+29B6 cinit CODE >2343:C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_1.s
+# %SYMTAB Section
+# An enumeration of all symbols in the program.
+# The beginning of the section is indicated by %SYMTAB.
+# Each line describes a single symbol as follows:
+#    <label> <value> [-]<load-adj> <class> <space> <psect> <file-name>
+# The value and load-adj are both in unqualified hexadecimal.
+# All other numeric values are in decimal.  The load-adj is the
+# quantity one needs to add to the symbol value in order to obtain the load
+# address of the symbol.  This value may be signed. If the symbol
+# was defined in a psect then <psect> will be "-". File-name
+# is the name of the object file in which the symbol was defined.
+%SYMTAB
+___fpclassifyf@e A 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fpclassifyf@u C 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fpclassifyf@x 2 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lmediumconst 0 0 MEDIUMCONST 0 mediumconst D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hspace_0 2A44 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hspace_1 74 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hspace_2 0 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hspace_4 60000E 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_startMeasure 2A3E 0 CODE 0 text1 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hibigdata 0 0 CODE 0 ibigdata D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__mediumconst 1000 0 SMALLCONST 0 smallconst D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Heeprom_data 0 0 EEDATA 0 eeprom_data D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__L__absolute__ 0 0 ABS 0 __absolute__ D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+?_abs 2 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_smoothSet 2622 0 CODE 0 text12 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lsmallconst 1000 0 SMALLCONST 0 smallconst D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_TMR2 FBC 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_TMR4 F53 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___sp 0 0 STACK 2 stack C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+_main 29FC 0 CODE 0 text0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_sign 28BC 0 CODE 0 text13 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+abs@a 2 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+btemp 1 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___stack_hi 0 0 STACK 2 stack C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+___stack_lo 0 0 STACK 2 stack C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+start 1F8 0 CODE 0 init C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+___flmul@aexp 21 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___flmul@bexp 22 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___flmul@prod 23 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___flmul@sign 1C 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___flmul@temp 27 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_measureTimerInit 29DC 0 CODE 0 text3 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_setMotorRightDirection 2700 0 CODE 0 text8 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__HbssCOMRAM 0 0 ABS 0 bssCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hpowerup 0 0 CODE 0 powerup D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+sign@x 2 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__accesstop 60 0 ABS 0 - C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+intlevel0 0 0 CODE 0 text C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+intlevel1 0 0 CODE 0 text C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+intlevel2 0 0 CODE 0 text C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+intlevel3 0 0 CODE 0 text C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+__LbssCOMRAM 0 0 ABS 0 bssCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_calculatePwmSet 1F3C 0 CODE 0 text15 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__LnvFARRAM 0 0 FARRAM 0 nvFARRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hifardata 0 0 CODE 0 ifardata D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hclrtext 0 0 ABS 0 clrtext D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+smoothSet@dif 8 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+smoothSet@set A 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___signbitf@x 2 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___signbitf@y A 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_ADRESH FC4 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_ADRESL FC3 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_ANSELA F38 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___inthi_sp 0 0 STACK 2 stack C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+___intlo_sp 0 0 STACK 2 stack C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+_CCPR1L FBE 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_CCPR2L F67 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_initSmoothSet 29FC 0 CODE 0 text5 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hintcode_body 0 0 ABS 0 intcode_body D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of___flge 252A 0 CODE 0 text19 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_initDirection 2A14 0 CODE 0 text7 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+calculatePwmSet@left 3C 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lintsave_regs 0 0 BIGRAM 1 intsave_regs D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_measureChannel 52 0 COMRAM 1 bssCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+setMotorLeftDirection@direction 73 0 BANK0 1 cstackBANK0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fldiv@aexp 28 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fldiv@bexp 27 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fldiv@sign 20 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hmediumconst 0 0 MEDIUMCONST 0 mediumconst D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hintcodelo 18 0 CODE 0 intcodelo D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of___fladd 14B8 0 CODE 0 text29 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of___fldiv 1C6C 0 CODE 0 text24 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of___flmul 18DE 0 CODE 0 text23 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of___flsub 2878 0 CODE 0 text28 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of___fltol 2426 0 CODE 0 text22 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+?___fpclassifyf 2 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_calculatePwmSet 1C6C 0 CODE 0 text15 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+?___signbitf 2 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+setMotorRightDirection@direction 73 0 BANK0 1 cstackBANK0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fladd@a 6 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fladd@b 2 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fldiv@a 14 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fldiv@b 10 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___flmul@a 14 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___flmul@b 10 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___flsub@a 16 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___flsub@b 12 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___signbitf@F521 60 0 BANK0 1 bssBANK0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lintcodelo 18 0 CODE 0 intcodelo D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+start_initialization 2998 0 CODE 0 cinit D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__HnvFARRAM 0 0 FARRAM 0 nvFARRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_applyMotorsDirection 220E 0 CODE 0 text25 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_TRISCbits F94 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_TRISDbits F95 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+i2_setMotorRightDirection 279E 0 CODE 0 text26 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___rparam_used 1 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__pcstackBANK0 72 0 BANK0 1 cstackBANK0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+applyMotorsDirection@leftDir 1D 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+isa$xinst 0 0 ABS 0 - C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+__end_of_initPwm 28BC 0 CODE 0 text6 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+i2setMotorLeftDirection@direction 3 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_measureInit 2966 0 CODE 0 text2 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbank0 0 0 ABS 0 bank0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbank1 0 0 ABS 0 bank1 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbank2 0 0 ABS 0 bank2 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbank3 0 0 ABS 0 bank3 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbank4 0 0 ABS 0 bank4 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbank5 0 0 ABS 0 bank5 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbank6 0 0 ABS 0 bank6 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbank7 0 0 ABS 0 bank7 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbank8 0 0 ABS 0 bank8 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbank9 0 0 ABS 0 bank9 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hcinit 0 0 ABS 0 cinit D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hconst 0 0 CONST 0 const D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hidata 0 0 CODE 0 idata D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hidloc 0 0 ABS 0 idloc D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hnvbit 0 0 COMRAM 1 nvbit D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hparam 0 0 COMRAM 1 rparam D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hrdata 0 0 COMRAM 1 rdata D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hstack 0 0 STACK 2 stack D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext0 0 0 ABS 0 text0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext1 0 0 ABS 0 text1 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext2 0 0 ABS 0 text2 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext3 0 0 ABS 0 text3 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext4 0 0 ABS 0 text4 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext5 0 0 ABS 0 text5 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext6 0 0 ABS 0 text6 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext7 0 0 ABS 0 text7 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext8 0 0 ABS 0 text8 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext9 0 0 ABS 0 text9 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbank10 0 0 ABS 0 bank10 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbank11 0 0 ABS 0 bank11 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbank12 0 0 ABS 0 bank12 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbank13 0 0 ABS 0 bank13 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbank14 0 0 ABS 0 bank14 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbank15 0 0 ABS 0 bank15 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbigbss 0 0 BIGRAM 1 bigbss D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbigram 0 0 ABS 0 bigram D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbigsfr 0 0 ABS 0 bigsfr D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__smallconst 1000 0 SMALLCONST 0 smallconst D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___xxtofl@arg C 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___xxtofl@exp B 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___xxtofl@val 2 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hcomram 0 0 ABS 0 comram D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hconfig 30000E 0 CONFIG 4 config D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+calculatePwmSet@leftDir 36 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbank0 0 0 ABS 0 bank0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbank1 0 0 ABS 0 bank1 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbank2 0 0 ABS 0 bank2 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbank3 0 0 ABS 0 bank3 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbank4 0 0 ABS 0 bank4 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbank5 0 0 ABS 0 bank5 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbank6 0 0 ABS 0 bank6 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbank7 0 0 ABS 0 bank7 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbank8 0 0 ABS 0 bank8 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbank9 0 0 ABS 0 bank9 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lcinit 0 0 ABS 0 cinit D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lconst 0 0 CONST 0 const D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lidata 0 0 CODE 0 idata D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lidloc 0 0 ABS 0 idloc D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lnvbit 0 0 COMRAM 1 nvbit D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lparam 0 0 COMRAM 1 rparam D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lrdata 0 0 COMRAM 1 rdata D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lstack 0 0 STACK 2 stack D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext0 0 0 ABS 0 text0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext1 0 0 ABS 0 text1 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext2 0 0 ABS 0 text2 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext3 0 0 ABS 0 text3 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext4 0 0 ABS 0 text4 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext5 0 0 ABS 0 text5 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext6 0 0 ABS 0 text6 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext7 0 0 ABS 0 text7 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext8 0 0 ABS 0 text8 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext9 0 0 ABS 0 text9 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hfarbss 0 0 FARRAM 0 farbss D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___flmul@grs 1D 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lintcode_body 0 0 ABS 0 intcode_body D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_INTCONbits FF2 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Habs1 0 0 ABS 0 abs1 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hdata 0 0 ABS 0 data D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hheap 0 0 HEAP 7 heap D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hinit 1FC 0 CODE 0 init D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hrbit 0 0 COMRAM 1 rbit D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hrbss 0 0 COMRAM 1 rbss D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htemp 0 0 COMRAM 1 temp D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext 0 0 ABS 0 text D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Labs1 0 0 ABS 0 abs1 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ldata 0 0 ABS 0 data D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lheap 0 0 HEAP 7 heap D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Linit 1F8 0 CODE 0 init D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lrbit 0 0 COMRAM 1 rbit D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lrbss 0 0 COMRAM 1 rbss D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltemp 0 0 COMRAM 1 temp D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext 0 0 ABS 0 text D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___flge 2426 0 CODE 0 text19 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__LcstackBANK0 0 0 ABS 0 cstackBANK0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+int$flags 1 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__HcstackCOMRAM 0 0 ABS 0 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hintret 0 0 ABS 0 intret D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hirdata 0 0 CODE 0 irdata D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_ISR 8 0 CODE 0 intcode D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_PR2 FBB 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_PR4 F52 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_PR6 F4B 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__S0 2A44 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__S1 74 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__S4 0 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__S5 0 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_abs 28FE 0 CODE 0 text14 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_initDirection 2A2A 0 CODE 0 text7 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fpclassifyf 252A 0 CODE 0 text18 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbigdata 0 0 BIGRAM 1 bigdata D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hnvrram 0 0 COMRAM 1 nvrram D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+calculatePwmSet@right 40 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___xxtofl 1F3C 0 CODE 0 text21 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_ISR 1F8 0 CODE 0 intcode D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_abs 2932 0 CODE 0 text14 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lintentry 0 0 ABS 0 intentry D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hramtop 1000 0 RAM 0 ramtop D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hrparam 0 0 COMRAM 1 rparam D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_CCPTMRS0bits F49 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of___xxtofl 20F0 0 CODE 0 text21 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+calculatePwmSet@motors 34 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__activetblptr 0 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hstruct 0 0 COMRAM 1 struct D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__LbssBANK0 0 0 ABS 0 bssBANK0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext10 0 0 ABS 0 text10 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext12 0 0 ABS 0 text12 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext13 0 0 ABS 0 text13 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext14 0 0 ABS 0 text14 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext15 0 0 ABS 0 text15 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext16 0 0 ABS 0 text16 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext17 0 0 ABS 0 text17 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext18 0 0 ABS 0 text18 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext19 0 0 ABS 0 text19 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext20 0 0 ABS 0 text20 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext21 0 0 ABS 0 text21 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext22 0 0 ABS 0 text22 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext23 0 0 ABS 0 text23 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext24 0 0 ABS 0 text24 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext25 0 0 ABS 0 text25 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext26 0 0 ABS 0 text26 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext27 0 0 ABS 0 text27 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext28 0 0 ABS 0 text28 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Htext29 0 0 ABS 0 text29 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_PIE1bits F9D 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+fabsf@u 6 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+fabsf@x 2 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_PIE5bits F7D 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+applyMotorsDirection@motors 1B 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_motors 6C 0 BANK0 1 bssBANK0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fladd@signs E 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext10 2A3E 0 CODE 0 text10 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext12 2622 0 CODE 0 text12 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext13 28BC 0 CODE 0 text13 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext14 28FE 0 CODE 0 text14 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext15 1C6C 0 CODE 0 text15 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext16 20F0 0 CODE 0 text16 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext17 2700 0 CODE 0 text17 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext18 252A 0 CODE 0 text18 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext19 2426 0 CODE 0 text19 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext20 2932 0 CODE 0 text20 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext21 1F3C 0 CODE 0 text21 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext22 2320 0 CODE 0 text22 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext23 14B8 0 CODE 0 text23 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext24 18DE 0 CODE 0 text24 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext25 220E 0 CODE 0 text25 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext26 279E 0 CODE 0 text26 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext27 27EC 0 CODE 0 text27 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext28 2832 0 CODE 0 text28 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext29 1002 0 CODE 0 text29 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fladd 1002 0 CODE 0 text29 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fldiv 18DE 0 CODE 0 text24 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___flmul 14B8 0 CODE 0 text23 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___flsub 2832 0 CODE 0 text28 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fltol 2320 0 CODE 0 text22 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbank10 0 0 ABS 0 bank10 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbank11 0 0 ABS 0 bank11 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbank12 0 0 ABS 0 bank12 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbank13 0 0 ABS 0 bank13 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbank14 0 0 ABS 0 bank14 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbank15 0 0 ABS 0 bank15 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbigbss 0 0 BIGRAM 1 bigbss D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbigram 0 0 ABS 0 bigram D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbigsfr 0 0 ABS 0 bigsfr D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+?_sign 2 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lcomram 0 0 ABS 0 comram D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lconfig 0 0 CONFIG 4 config D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_initMotors 2A2A 0 CODE 0 text4 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_LATDbits F8C 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fldiv@grs 23 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fldiv@rem 1C 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lsivt_hi 0 0 CODE 0 sivt_hi D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lsivt_lo 18 0 CODE 0 sivt_lo D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_T6CONbits F4A 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lfarbss 0 0 FARRAM 0 farbss D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___inthi_stack_hi 0 0 STACK 2 stack C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+___inthi_stack_lo 0 0 STACK 2 stack C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+i2setMotorRightDirection@direction 3 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lfardata 0 0 FARRAM 0 fardata D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+isa$std 1 0 ABS 0 - C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+___fldiv@new_exp 21 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+stackhi 0 0 ABS 0 - C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+stacklo 0 0 ABS 0 - C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+__Lintcode 8 0 CODE 0 intcode D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lintret 0 0 ABS 0 intret D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lirdata 0 0 CODE 0 irdata D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_ADCON0bits FC2 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_ADCON1bits FC1 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_ADCON2bits FC0 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fladd@grs 11 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lspace_0 0 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lspace_1 0 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lspace_2 0 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lspace_4 0 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__pbssCOMRAM 4E 0 COMRAM 1 bssCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+fmaxf@x 10 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+fmaxf@y 14 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__HcstackBANK0 0 0 ABS 0 cstackBANK0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___flge@ff1 2 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___flge@ff2 6 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_PIR1bits F9E 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_PIR5bits F7E 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__LcstackCOMRAM 0 0 ABS 0 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fltol@exp1 32 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_measureResults 4E 0 COMRAM 1 bssCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+end_of_initialization 29B0 0 CODE 0 cinit D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lnvrram 0 0 COMRAM 1 nvrram D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hintentry 0 0 ABS 0 intentry D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_enableInterrupts 2A3E 0 CODE 0 text10 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+?___fladd 2 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+?___fldiv 10 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+?___flmul 10 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+?___flsub 12 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+?___fltol 29 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+applyMotorsDirection@control 1A 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_ofi2_setMotorRightDirection 27EC 0 CODE 0 text26 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hreset_vec 4 0 CODE 0 reset_vec D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__HbssBANK0 0 0 ABS 0 bssBANK0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_initPwm 2878 0 CODE 0 text6 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lramtop 1000 0 RAM 0 ramtop D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_setMotorRightDirection 26AA 0 CODE 0 text8 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_initMotors 2A38 0 CODE 0 text4 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lrparam 0 0 COMRAM 1 rparam D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__pcinit 2998 0 CODE 0 cinit D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext0 29FC 0 CODE 0 text0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext1 2A38 0 CODE 0 text1 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext2 2966 0 CODE 0 text2 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext3 29BA 0 CODE 0 text3 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext4 2A2A 0 CODE 0 text4 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext5 29DC 0 CODE 0 text5 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext6 2878 0 CODE 0 text6 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext7 2A14 0 CODE 0 text7 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext8 26AA 0 CODE 0 text8 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ptext9 2750 0 CODE 0 text9 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lstruct 0 0 COMRAM 1 struct D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext10 0 0 ABS 0 text10 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext12 0 0 ABS 0 text12 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext13 0 0 ABS 0 text13 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext14 0 0 ABS 0 text14 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext15 0 0 ABS 0 text15 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext16 0 0 ABS 0 text16 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext17 0 0 ABS 0 text17 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext18 0 0 ABS 0 text18 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext19 0 0 ABS 0 text19 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext20 0 0 ABS 0 text20 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext21 0 0 ABS 0 text21 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext22 0 0 ABS 0 text22 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext23 0 0 ABS 0 text23 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext24 0 0 ABS 0 text24 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext25 0 0 ABS 0 text25 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext26 0 0 ABS 0 text26 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext27 0 0 ABS 0 text27 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext28 0 0 ABS 0 text28 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Ltext29 0 0 ABS 0 text29 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__ramtop 1000 0 RAM 0 ramtop C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+__Lpowerup 0 0 CODE 0 powerup D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+?___xxtofl 2 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Leeprom_data 0 0 EEDATA 0 eeprom_data D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of___fpclassifyf 2622 0 CODE 0 text18 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_measureInit 2998 0 CODE 0 text2 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__H__absolute__ 0 0 ABS 0 __absolute__ D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fladd@aexp F 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fladd@bexp 10 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_T4CONbits F51 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fltol@sign1 31 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___signbitf 2700 0 CODE 0 text17 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__psmallconst 1000 0 SMALLCONST 0 smallconst D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_setMotorLeftDirection 279E 0 CODE 0 text9 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lreset_vec 0 0 CODE 0 reset_vec D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+calculatePwmSet@control 33 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+applyMotorsDirection@rightDir 1E 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___heap_hi 0 0 ABS 0 - C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+___heap_lo 0 0 ABS 0 - C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+___fltol@f1 29 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___param_bank 0 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___intlo_stack_hi 0 0 STACK 2 stack C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+___intlo_stack_lo 0 0 STACK 2 stack C:\Users\Shash\AppData\Local\Temp\xcAs75c.0\driver_tmp_9.o
+__Hbigdata 0 0 BIGRAM 1 bigdata D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of__initialization 29B0 0 CODE 0 cinit D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Libigdata 0 0 CODE 0 ibigdata D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+?_fabsf 2 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+?_fmaxf 10 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_startMeasure 2A38 0 CODE 0 text1 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lclrtext 0 0 ABS 0 clrtext D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_setMotorLeftDirection 2750 0 CODE 0 text9 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+smoothSet@smoothSet 6 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__pcstackCOMRAM 2 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+calculatePwmSet@max 38 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+i2_setMotorLeftDirection 27EC 0 CODE 0 text27 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_ISR$307 4C 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___fpclassifyf@F465 64 0 BANK0 1 bssBANK0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_measureTimerInit 29BA 0 CODE 0 text3 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_ofi2_setMotorLeftDirection 2832 0 CODE 0 text27 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_applyMotorsDirection 2320 0 CODE 0 text25 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_main 2A14 0 CODE 0 text0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_sign 28FE 0 CODE 0 text13 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_CCP2CONbits F66 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__pintcode 8 0 CODE 0 intcode D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_enableInterrupts 2A44 0 CODE 0 text10 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_fabsf 2966 0 CODE 0 text20 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_fmaxf 220E 0 CODE 0 text16 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_TRISA F92 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__HRAM 0 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hbss 0 0 RAM 1 bss D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hram 0 0 ABS 0 ram D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hsfr 0 0 ABS 0 sfr D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__LRAM 1 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lbss 0 0 RAM 1 bss D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lram 0 0 ABS 0 ram D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lsfr 0 0 ABS 0 sfr D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_fabsf 2932 0 CODE 0 text20 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_fmaxf 20F0 0 CODE 0 text16 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+fabsf@F465 68 0 BANK0 1 bssBANK0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_initSmoothSet 29DC 0 CODE 0 text5 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of___signbitf 2750 0 CODE 0 text17 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hsivt_hi 0 0 CODE 0 sivt_hi D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hsivt_lo 18 0 CODE 0 sivt_lo D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__initialization 2998 0 CODE 0 cinit D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+btemp0 1 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+btemp1 2 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+___xxtofl@sign A 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__pbssBANK0 60 0 BANK0 1 bssBANK0 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_T2CONbits FBA 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_control 53 0 COMRAM 1 bssCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hfardata 0 0 FARRAM 0 fardata D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hsmallconst 1002 0 SMALLCONST 0 smallconst D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Lifardata 0 0 CODE 0 ifardata D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+_CCP1CONbits FBD 0 ABS 0 - D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hintsave_regs 0 0 BIGRAM 1 intsave_regs D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+calculatePwmSet@rightDir 37 0 COMRAM 1 cstackCOMRAM D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__Hintcode 1F8 0 CODE 0 intcode D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+__end_of_smoothSet 26AA 0 CODE 0 text12 D:\PicProj\Proj1\lab4\lab4\out\lab4\default.o
+# %SPLITSTAB Section
+# This section enumerates all the psect splits performed by the assembler.
+# The beginning of the section is indicated by %SPLITSTAB.
+# Each line is a record a particular split, where the parent psect is on
+# the left and the child on the right.  Note that a child psect is always
+# split form the top of the parent psect. All splits from a given parent
+# are listed in the order in which they occurred.
+%SPLITSTAB
+# %DABS Section
+# This section contains a table of all usuage of the assember
+# directive DABS in the program. Each line has the following format:
+#   <name> <space> <address> <size>
+# If the DABS was originally labelled then that shall be <name>,
+# otherwise name will be "-".  The <space> number is in decimal.
+# <address> and <size> are in byte units as unqaulified hexadecimal
+%DABS
+- 1 1 1
+# %SEGMENTS Section
+# This sections enumerates the segments of the program.  Each segment
+# is described on a single line as follows:
+#    <name> <space> <link address> <file address> <size> <delta>
+# Addresses and size are in unqualified hexadecimal.  The link address
+# and size are in units of delta. The file address is in units of bytes.
+# All other numeric quantities are in decimal.
+%SEGMENTS
+text29 0 1002 1002 1A42 1
+cstackCOMRAM 1 2 2 59 1
+reset_vec 0 0 0 4 1
+bssBANK0 1 60 60 14 1
+intcode 0 8 8 1F4 1
+smallconst 0 1000 1000 2 1
+# %NOTES Section
+# This section contains data of all the note-psects.  The beginning of the section
+# is indicated by %NOTES. The first line indicates the name and decimal
+# byte-length of the first note-psect, e.g.
+#   $codecov_info_hdr 16
+# Each line that follows contains the byte-data of the psect in hexadecimal as a
+# space-separated list. These lines are limited to 16 bytes of data.
+%NOTES

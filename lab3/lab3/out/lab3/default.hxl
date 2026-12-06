@@ -1,0 +1,30 @@
+### HEXMate logfile and output summary ###
+
+### Command-line arguments ###
+ C:\Users\Shash\AppData\Local\Temp\xcAsg8w.0\driver_tmp_3.o
+ -OD:\PicProj\Proj1\lab3\lab3\out\lab3\default.hex
+ -logfile=D:\PicProj\Proj1\lab3\lab3\out\lab3\default.hxl
+ -addressing=1
+ -break=300000
+
+### Memory Usage ###
+ Input file ranges:
+  0h - 3h		(C:\Users\Shash\AppData\Local\Temp\xcAsg8w.0\driver_tmp_3.o)
+  1000h - 100Fh		(C:\Users\Shash\AppData\Local\Temp\xcAsg8w.0\driver_tmp_3.o)
+  FFFCh - FFFFh		(C:\Users\Shash\AppData\Local\Temp\xcAsg8w.0\driver_tmp_3.o)
+ Unused ranges:
+  4h - FFFh
+  1010h - FFFBh
+
+### Hex Memory Map ###
+ Legend:
+  -- = Unused memory
+  H1 = Input file             (C:\Users\Shash\AppData\Local\Temp\xcAsg8w.0\driver_tmp_3.o)
+----------------------------------------------------------
+         | 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
+----------------------------------------------------------
+00000000 | H1 H1 H1 H1 -- -- -- -- -- -- -- -- -- -- -- --
+----------------------------------------------------------
+00001000 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+----------------------------------------------------------
+0000FFF0 | -- -- -- -- -- -- -- -- -- -- -- -- H1 H1 H1 H1

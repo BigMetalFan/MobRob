@@ -1,0 +1,33 @@
+
+default.elf:	file format elf32-pic
+
+Sections:
+Idx Name                       Size     VMA      Type
+  0                            00000000 00000000 
+  1 text0                      0000000e 00001002 TEXT
+  2 init                       00000004 0000fffc DATA
+  3 reset_vec                  00000004 00000000 DATA
+  4 smallconst                 00000002 00001000 DATA
+  5 .strtab                    0000026c 00000000 
+  6 .symtab                    00000360 00000000 
+  7 .debug_abbrev              0000004c 00000000 DEBUG
+  8 .debug_info                00000eca 00000000 DEBUG
+  9 .debug_line                00000c58 00000000 DEBUG
+ 10 .debug_pubnames            0000001b 00000000 DEBUG
+ 11 .debug_aranges             000002f0 00000000 DEBUG
+ 12 .note.microchip.deviceinfo 00000024 00000000 
+ 13 .shstrtab                  0000009b 00000000 
+
+Disassembly of section text0:
+
+00001002 <_main>:
+; __ptext0():
+; D:\PicProj\Proj1\lab3\lab3/main.c:12
+;     }
+    1002: 01 ef 08 f0  	goto	0x1002
+    1006: fe ef 7f f0  	goto	0xfffc
+
+0000100a <start_initialization>:
+; __initialization():
+    100a: 00 01        	movlb	0x0
+    100c: 01 ef 08 f0  	goto	0x1002
