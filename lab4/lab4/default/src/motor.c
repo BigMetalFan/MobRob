@@ -84,7 +84,6 @@ void smoothSet(uint8_t set, volatile uint8_t *smoothSet){
     }
 }
 
-
 static void setMotorLeftDirection(uint8_t direction){
     LATDbits.LATD0 = direction==0;
     LATDbits.LATD1 = direction!=0;

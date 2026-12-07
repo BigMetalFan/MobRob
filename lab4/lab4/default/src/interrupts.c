@@ -30,8 +30,8 @@ void __interrupt() ISR(void)
     if (PIR5bits.TMR6IF &&
     PIE5bits.TMR6IE){
         PIR5bits.TMR6IF = 0;
-        control.power = ((int16_t)measureResults[0]-512)/512.f;
-        control.steering = ((int16_t)measureResults[1]-512)/512.f;
+        control.power = (((int16_t)measureResults[0])-512)/512.f;
+        control.steering = (((int16_t)measureResults[1])-512)/512.f;
 
         calculatePwmSet(&control, &motors);
         applyMotorsDirection(&control, &motors);

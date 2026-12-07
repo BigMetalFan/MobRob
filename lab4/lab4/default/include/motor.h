@@ -2,6 +2,8 @@
 #include <xc.h>
 
 
+#define SMOOTH_VEL 5
+
 typedef struct{
     float power;
     float steering;
@@ -26,8 +28,3 @@ void applyMotorsDirection(control_t *control, motors_t *motors);
 extern volatile control_t control;
 extern volatile motors_t motors;
 
-
-
-
-
-#define SMOOTH_VEL 1
