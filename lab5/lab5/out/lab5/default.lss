@@ -1,0 +1,4301 @@
+
+default.elf:	file format elf32-pic
+
+Sections:
+Idx Name                       Size     VMA      Type
+  0                            00000000 00000000 
+  1 text31                     000020b0 00000602 TEXT
+  2 cstackCOMRAM               0000007b 00000002 BSS
+  3 reset_vec                  00000004 00000000 DATA
+  4 bssBANK0                   00000046 00000080 BSS
+  5 intcode                    00000006 00000008 TEXT
+  6 init                       00000004 0000000e DATA
+  7 smallconst                 00000002 00000600 DATA
+  8 dabs$0                     00000001 00000001 BSS
+  9 _stray_data_0_             0000000e 00300000 DATA
+ 10 .strtab                    000010b5 00000000 
+ 11 .symtab                    000012c0 00000000 
+ 12 .debug_abbrev              0000017d 00000000 DEBUG
+ 13 .debug_info                00003b6c 00000000 DEBUG
+ 14 .debug_line                000015b3 00000000 DEBUG
+ 15 .debug_ranges              00000128 00000000 DEBUG
+ 16 .debug_pubnames            000004a3 00000000 DEBUG
+ 17 .debug_aranges             00000568 00000000 DEBUG
+ 18 .note.microchip.deviceinfo 00000020 00000000 
+ 19 .shstrtab                  000000de 00000000 
+
+Disassembly of section text31:
+
+00000602 <__ptext31>:
+; ___fladd():
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:21
+; 	signs = B_FRACTION.fAsBytes.d & 0x80;
+     602: 2c 50        	movf	0x2c, w, a
+     604: 80 0b        	andlw	0x80
+     606: 35 6e        	movwf	0x35, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:22
+; 	bexp = (unsigned char)(B_FRACTION.fAsBytes.d << 1);
+     608: 2c 50        	movf	0x2c, w, a
+     60a: 2c 24        	addwf	0x2c, w, a
+     60c: 37 6e        	movwf	0x37, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:23
+; 	if (B_FRACTION.fAsBytes.c & 0x80) {
+     60e: 2b ae        	btfss	0x2b, 0x7, a
+     610: 0c ef 03 f0  	goto	0x618
+     614: 0e ef 03 f0  	goto	0x61c
+     618: 0f ef 03 f0  	goto	0x61e
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:24
+; 		bexp |= 0x1;
+     61c: 37 80        	bsf	0x37, 0x0, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:28
+; 	if (bexp) {
+     61e: 37 50        	movf	0x37, w, a
+     620: d8 b4        	btfsc	0xd8, 0x2, a
+     622: 15 ef 03 f0  	goto	0x62a
+     626: 17 ef 03 f0  	goto	0x62e
+     62a: 2b ef 03 f0  	goto	0x656
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:30
+; 		if (bexp == 0xFF) {
+     62e: 37 28        	incf	0x37, w, a
+     630: d8 a4        	btfss	0xd8, 0x2, a
+     632: 1d ef 03 f0  	goto	0x63a
+     636: 1f ef 03 f0  	goto	0x63e
+     63a: 27 ef 03 f0  	goto	0x64e
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:32
+; 			b = 0;
+     63e: 00 0e        	movlw	0x0
+     640: 29 6e        	movwf	0x29, a
+     642: 00 0e        	movlw	0x0
+     644: 2a 6e        	movwf	0x2a, a
+     646: 00 0e        	movlw	0x0
+     648: 2b 6e        	movwf	0x2b, a
+     64a: 00 0e        	movlw	0x0
+     64c: 2c 6e        	movwf	0x2c, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:35
+; 		B_FRACTION.i |= (int32_t) 1 << SPFRCB;
+     64e: 2b 8e        	bsf	0x2b, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:37
+; 		B_FRACTION.fAsBytes.d = 0;
+     650: 2c 6a        	clrf	0x2c, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:38
+; 	}
+     652: 33 ef 03 f0  	goto	0x666
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:41
+; 		b = 0;
+     656: 00 0e        	movlw	0x0
+     658: 29 6e        	movwf	0x29, a
+     65a: 00 0e        	movlw	0x0
+     65c: 2a 6e        	movwf	0x2a, a
+     65e: 00 0e        	movlw	0x0
+     660: 2b 6e        	movwf	0x2b, a
+     662: 00 0e        	movlw	0x0
+     664: 2c 6e        	movwf	0x2c, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:44
+; 	aexp = A_FRACTION.fAsBytes.d & 0x80;
+     666: 30 50        	movf	0x30, w, a
+     668: 80 0b        	andlw	0x80
+     66a: 36 6e        	movwf	0x36, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:46
+; 	if (aexp != signs) {
+     66c: 35 50        	movf	0x35, w, a
+     66e: 36 18        	xorwf	0x36, w, a
+     670: d8 b4        	btfsc	0xd8, 0x2, a
+     672: 3d ef 03 f0  	goto	0x67a
+     676: 3f ef 03 f0  	goto	0x67e
+     67a: 40 ef 03 f0  	goto	0x680
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:47
+; 		signs |= 0x40;
+     67e: 35 8c        	bsf	0x35, 0x6, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:49
+; 	aexp = (unsigned char)(A_FRACTION.fAsBytes.d << 1);
+     680: 30 50        	movf	0x30, w, a
+     682: 30 24        	addwf	0x30, w, a
+     684: 36 6e        	movwf	0x36, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:50
+; 	if (A_FRACTION.fAsBytes.c & 0x80) {
+     686: 2f ae        	btfss	0x2f, 0x7, a
+     688: 48 ef 03 f0  	goto	0x690
+     68c: 4a ef 03 f0  	goto	0x694
+     690: 4b ef 03 f0  	goto	0x696
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:51
+; 		aexp |= 0x1;
+     694: 36 80        	bsf	0x36, 0x0, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:55
+; 	if (aexp) {
+     696: 36 50        	movf	0x36, w, a
+     698: d8 b4        	btfsc	0xd8, 0x2, a
+     69a: 51 ef 03 f0  	goto	0x6a2
+     69e: 53 ef 03 f0  	goto	0x6a6
+     6a2: 67 ef 03 f0  	goto	0x6ce
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:57
+; 		if (aexp == 0xFF) {
+     6a6: 36 28        	incf	0x36, w, a
+     6a8: d8 a4        	btfss	0xd8, 0x2, a
+     6aa: 59 ef 03 f0  	goto	0x6b2
+     6ae: 5b ef 03 f0  	goto	0x6b6
+     6b2: 63 ef 03 f0  	goto	0x6c6
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:59
+; 			a = 0;
+     6b6: 00 0e        	movlw	0x0
+     6b8: 2d 6e        	movwf	0x2d, a
+     6ba: 00 0e        	movlw	0x0
+     6bc: 2e 6e        	movwf	0x2e, a
+     6be: 00 0e        	movlw	0x0
+     6c0: 2f 6e        	movwf	0x2f, a
+     6c2: 00 0e        	movlw	0x0
+     6c4: 30 6e        	movwf	0x30, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:62
+; 		A_FRACTION.i |= (int32_t) 1 << SPFRCB;
+     6c6: 2f 8e        	bsf	0x2f, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:64
+; 		A_FRACTION.fAsBytes.d = 0;
+     6c8: 30 6a        	clrf	0x30, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:65
+; 	}
+     6ca: 6f ef 03 f0  	goto	0x6de
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:68
+; 		a = 0;
+     6ce: 00 0e        	movlw	0x0
+     6d0: 2d 6e        	movwf	0x2d, a
+     6d2: 00 0e        	movlw	0x0
+     6d4: 2e 6e        	movwf	0x2e, a
+     6d6: 00 0e        	movlw	0x0
+     6d8: 2f 6e        	movwf	0x2f, a
+     6da: 00 0e        	movlw	0x0
+     6dc: 30 6e        	movwf	0x30, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:75
+; 	if (aexp < bexp) {
+     6de: 37 50        	movf	0x37, w, a
+     6e0: 36 5c        	subwf	0x36, w, a
+     6e2: d8 b0        	btfsc	0xd8, 0x0, a
+     6e4: 76 ef 03 f0  	goto	0x6ec
+     6e8: 78 ef 03 f0  	goto	0x6f0
+     6ec: 9f ef 03 f0  	goto	0x73e
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:77
+; 		if (signs & 0x40) {
+     6f0: 35 ac        	btfss	0x35, 0x6, a
+     6f2: 7d ef 03 f0  	goto	0x6fa
+     6f6: 7f ef 03 f0  	goto	0x6fe
+     6fa: 81 ef 03 f0  	goto	0x702
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:78
+; 			signs ^= 0x80;
+     6fe: 80 0e        	movlw	0x80
+     700: 35 1a        	xorwf	0x35, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:81
+; 		grs = bexp;
+     702: 37 c0 38 f0  	movff	0x37, 0x38
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:82
+; 		bexp = aexp;
+     706: 36 c0 37 f0  	movff	0x36, 0x37
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:83
+; 		aexp = grs;
+     70a: 38 c0 36 f0  	movff	0x38, 0x36
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:84
+; 		grs = B_FRACTION.fAsBytes.a;
+     70e: 29 c0 38 f0  	movff	0x29, 0x38
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:85
+; 		B_FRACTION.fAsBytes.a = A_FRACTION.fAsBytes.a;
+     712: 2d c0 29 f0  	movff	0x2d, 0x29
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:86
+; 		A_FRACTION.fAsBytes.a = grs;
+     716: 38 c0 2d f0  	movff	0x38, 0x2d
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:87
+; 		grs = B_FRACTION.fAsBytes.b;
+     71a: 2a c0 38 f0  	movff	0x2a, 0x38
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:88
+; 		B_FRACTION.fAsBytes.b = A_FRACTION.fAsBytes.b;
+     71e: 2e c0 2a f0  	movff	0x2e, 0x2a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:89
+; 		A_FRACTION.fAsBytes.b = grs;
+     722: 38 c0 2e f0  	movff	0x38, 0x2e
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:90
+; 		grs = B_FRACTION.fAsBytes.c;
+     726: 2b c0 38 f0  	movff	0x2b, 0x38
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:91
+; 		B_FRACTION.fAsBytes.c = A_FRACTION.fAsBytes.c;
+     72a: 2f c0 2b f0  	movff	0x2f, 0x2b
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:92
+; 		A_FRACTION.fAsBytes.c = grs;
+     72e: 38 c0 2f f0  	movff	0x38, 0x2f
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:93
+; 		grs = B_FRACTION.fAsBytes.d;
+     732: 2c c0 38 f0  	movff	0x2c, 0x38
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:94
+; 		B_FRACTION.fAsBytes.d = A_FRACTION.fAsBytes.d;
+     736: 30 c0 2c f0  	movff	0x30, 0x2c
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:95
+; 		A_FRACTION.fAsBytes.d = grs;
+     73a: 38 c0 30 f0  	movff	0x38, 0x30
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:98
+; 	grs = 0;
+     73e: 38 6a        	clrf	0x38, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:100
+; 	if ((aexp - bexp) > (SPFRCB + 2)) {
+     740: 37 50        	movf	0x37, w, a
+     742: 36 c0 31 f0  	movff	0x36, 0x31
+     746: 32 6a        	clrf	0x32, a
+     748: 31 5e        	subwf	0x31, f, a
+     74a: 00 0e        	movlw	0x0
+     74c: 32 5a        	subwfb	0x32, f, a
+     74e: 32 be        	btfsc	0x32, 0x7, a
+     750: b3 ef 03 f0  	goto	0x766
+     754: 32 50        	movf	0x32, w, a
+     756: 09 e1        	bnz	0x76a
+     758: 1a 0e        	movlw	0x1a
+     75a: 31 5c        	subwf	0x31, w, a
+     75c: d8 a0        	btfss	0xd8, 0x0, a
+     75e: b3 ef 03 f0  	goto	0x766
+     762: b5 ef 03 f0  	goto	0x76a
+     766: ec ef 03 f0  	goto	0x7d8
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:101
+; 		grs = B_FRACTION.i ? 1 : 0;
+     76a: 29 50        	movf	0x29, w, a
+     76c: 2a 10        	iorwf	0x2a, w, a
+     76e: 2b 10        	iorwf	0x2b, w, a
+     770: 2c 10        	iorwf	0x2c, w, a
+     772: d8 a4        	btfss	0xd8, 0x2, a
+     774: be ef 03 f0  	goto	0x77c
+     778: c1 ef 03 f0  	goto	0x782
+     77c: 01 0e        	movlw	0x1
+     77e: c2 ef 03 f0  	goto	0x784
+     782: 00 0e        	movlw	0x0
+     784: 38 6e        	movwf	0x38, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:102
+; 		B_FRACTION.i = 0;
+     786: 00 0e        	movlw	0x0
+     788: 29 6e        	movwf	0x29, a
+     78a: 00 0e        	movlw	0x0
+     78c: 2a 6e        	movwf	0x2a, a
+     78e: 00 0e        	movlw	0x0
+     790: 2b 6e        	movwf	0x2b, a
+     792: 00 0e        	movlw	0x0
+     794: 2c 6e        	movwf	0x2c, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:103
+; 		bexp = aexp;
+     796: 36 c0 37 f0  	movff	0x36, 0x37
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:104
+; 	}
+     79a: f5 ef 03 f0  	goto	0x7ea
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:109
+; 			if (grs & 1) {
+     79e: 38 a0        	btfss	0x38, 0x0, a
+     7a0: d4 ef 03 f0  	goto	0x7a8
+     7a4: d6 ef 03 f0  	goto	0x7ac
+     7a8: dc ef 03 f0  	goto	0x7b8
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:110
+; 				grs = (grs >> 1) | 0x1;
+     7ac: d8 90        	bcf	0xd8, 0x0, a
+     7ae: 38 30        	rrcf	0x38, w, a
+     7b0: 01 09        	iorlw	0x1
+     7b2: 38 6e        	movwf	0x38, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:111
+; 			}
+     7b4: de ef 03 f0  	goto	0x7bc
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:113
+; 				grs >>= 1;
+     7b8: d8 90        	bcf	0xd8, 0x0, a
+     7ba: 38 32        	rrcf	0x38, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:115
+; 			if (B_FRACTION.i & 0x1) {
+     7bc: 29 a0        	btfss	0x29, 0x0, a
+     7be: e3 ef 03 f0  	goto	0x7c6
+     7c2: e5 ef 03 f0  	goto	0x7ca
+     7c6: e6 ef 03 f0  	goto	0x7cc
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:116
+; 				grs |= 0x80;
+     7ca: 38 8e        	bsf	0x38, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:118
+; 			B_FRACTION.i >>= 1;
+     7cc: 2c 34        	rlcf	0x2c, w, a
+     7ce: 2c 32        	rrcf	0x2c, f, a
+     7d0: 2b 32        	rrcf	0x2b, f, a
+     7d2: 2a 32        	rrcf	0x2a, f, a
+     7d4: 29 32        	rrcf	0x29, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:119
+; 			bexp++;
+     7d6: 37 2a        	incf	0x37, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:120
+; 		}
+     7d8: 36 50        	movf	0x36, w, a
+     7da: 37 5c        	subwf	0x37, w, a
+     7dc: d8 a0        	btfss	0xd8, 0x0, a
+     7de: f3 ef 03 f0  	goto	0x7e6
+     7e2: f5 ef 03 f0  	goto	0x7ea
+     7e6: cf ef 03 f0  	goto	0x79e
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:124
+; 	if (!(signs & 0x40)) {
+     7ea: 35 bc        	btfsc	0x35, 0x6, a
+     7ec: fa ef 03 f0  	goto	0x7f4
+     7f0: fc ef 03 f0  	goto	0x7f8
+     7f4: 3c ef 04 f0  	goto	0x878
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:127
+; 		if (!bexp) {
+     7f8: 37 50        	movf	0x37, w, a
+     7fa: d8 a4        	btfss	0xd8, 0x2, a
+     7fc: 02 ef 04 f0  	goto	0x804
+     800: 04 ef 04 f0  	goto	0x808
+     804: 0e ef 04 f0  	goto	0x81c
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:128
+; 			return 0.0;
+     808: 00 0e        	movlw	0x0
+     80a: 29 6e        	movwf	0x29, a
+     80c: 00 0e        	movlw	0x0
+     80e: 2a 6e        	movwf	0x2a, a
+     810: 00 0e        	movlw	0x0
+     812: 2b 6e        	movwf	0x2b, a
+     814: 00 0e        	movlw	0x0
+     816: 2c 6e        	movwf	0x2c, a
+     818: 5b ef 05 f0  	goto	0xab6
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:132
+; 		B_FRACTION.i += A_FRACTION.i;
+     81c: 2d 50        	movf	0x2d, w, a
+     81e: 29 26        	addwf	0x29, f, a
+     820: 2e 50        	movf	0x2e, w, a
+     822: 2a 22        	addwfc	0x2a, f, a
+     824: 2f 50        	movf	0x2f, w, a
+     826: 2b 22        	addwfc	0x2b, f, a
+     828: 30 50        	movf	0x30, w, a
+     82a: 2c 22        	addwfc	0x2c, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:134
+; 		if (B_FRACTION.i & ((int32_t) 1 << (SPFRCB + 1))) {
+     82c: 2c a0        	btfss	0x2c, 0x0, a
+     82e: 1b ef 04 f0  	goto	0x836
+     832: 1d ef 04 f0  	goto	0x83a
+     836: c9 ef 04 f0  	goto	0x992
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:135
+; 			if (grs & 1) {
+     83a: 38 a0        	btfss	0x38, 0x0, a
+     83c: 22 ef 04 f0  	goto	0x844
+     840: 24 ef 04 f0  	goto	0x848
+     844: 2a ef 04 f0  	goto	0x854
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:136
+; 				grs = (grs >> 1) | 0x1;
+     848: d8 90        	bcf	0xd8, 0x0, a
+     84a: 38 30        	rrcf	0x38, w, a
+     84c: 01 09        	iorlw	0x1
+     84e: 38 6e        	movwf	0x38, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:137
+; 			}
+     850: 2c ef 04 f0  	goto	0x858
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:139
+; 				grs >>= 1;
+     854: d8 90        	bcf	0xd8, 0x0, a
+     856: 38 32        	rrcf	0x38, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:141
+; 			if (B_FRACTION.i & 1) {
+     858: 29 a0        	btfss	0x29, 0x0, a
+     85a: 31 ef 04 f0  	goto	0x862
+     85e: 33 ef 04 f0  	goto	0x866
+     862: 34 ef 04 f0  	goto	0x868
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:142
+; 				grs |= 0x80;
+     866: 38 8e        	bsf	0x38, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:144
+; 			B_FRACTION.i >>= 1;
+     868: 2c 34        	rlcf	0x2c, w, a
+     86a: 2c 32        	rrcf	0x2c, f, a
+     86c: 2b 32        	rrcf	0x2b, f, a
+     86e: 2a 32        	rrcf	0x2a, f, a
+     870: 29 32        	rrcf	0x29, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:145
+; 			++bexp;
+     872: 37 2a        	incf	0x37, f, a
+     874: c9 ef 04 f0  	goto	0x992
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:153
+; 		if (B_FRACTION.i < A_FRACTION.i) {
+     878: 2d 50        	movf	0x2d, w, a
+     87a: 29 5c        	subwf	0x29, w, a
+     87c: 2e 50        	movf	0x2e, w, a
+     87e: 2a 58        	subwfb	0x2a, w, a
+     880: 2f 50        	movf	0x2f, w, a
+     882: 2b 58        	subwfb	0x2b, w, a
+     884: 2c 50        	movf	0x2c, w, a
+     886: 80 0a        	xorlw	0x80
+     888: 31 6e        	movwf	0x31, a
+     88a: 30 50        	movf	0x30, w, a
+     88c: 80 0a        	xorlw	0x80
+     88e: 31 58        	subwfb	0x31, w, a
+     890: d8 b0        	btfsc	0xd8, 0x0, a
+     892: 4d ef 04 f0  	goto	0x89a
+     896: 4f ef 04 f0  	goto	0x89e
+     89a: 7a ef 04 f0  	goto	0x8f4
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:154
+; 			B_FRACTION.i = A_FRACTION.i - B_FRACTION.i - 1;
+     89e: 29 50        	movf	0x29, w, a
+     8a0: 2d 5c        	subwf	0x2d, w, a
+     8a2: 31 6e        	movwf	0x31, a
+     8a4: 2a 50        	movf	0x2a, w, a
+     8a6: 2e 58        	subwfb	0x2e, w, a
+     8a8: 32 6e        	movwf	0x32, a
+     8aa: 2b 50        	movf	0x2b, w, a
+     8ac: 2f 58        	subwfb	0x2f, w, a
+     8ae: 33 6e        	movwf	0x33, a
+     8b0: 2c 50        	movf	0x2c, w, a
+     8b2: 30 58        	subwfb	0x30, w, a
+     8b4: 34 6e        	movwf	0x34, a
+     8b6: ff 0e        	movlw	0xff
+     8b8: 31 24        	addwf	0x31, w, a
+     8ba: 29 6e        	movwf	0x29, a
+     8bc: ff 0e        	movlw	0xff
+     8be: 32 20        	addwfc	0x32, w, a
+     8c0: 2a 6e        	movwf	0x2a, a
+     8c2: ff 0e        	movlw	0xff
+     8c4: 33 20        	addwfc	0x33, w, a
+     8c6: 2b 6e        	movwf	0x2b, a
+     8c8: ff 0e        	movlw	0xff
+     8ca: 34 20        	addwfc	0x34, w, a
+     8cc: 2c 6e        	movwf	0x2c, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:155
+; 			signs ^= 0x80;
+     8ce: 80 0e        	movlw	0x80
+     8d0: 35 1a        	xorwf	0x35, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:156
+; 			grs = ~grs + 1;
+     8d2: 38 6c        	negf	0x38, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:157
+; 			if (!grs) {
+     8d4: 38 50        	movf	0x38, w, a
+     8d6: d8 a4        	btfss	0xd8, 0x2, a
+     8d8: 70 ef 04 f0  	goto	0x8e0
+     8dc: 72 ef 04 f0  	goto	0x8e4
+     8e0: 82 ef 04 f0  	goto	0x904
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:158
+; 				++B_FRACTION.i;
+     8e4: 01 0e        	movlw	0x1
+     8e6: 29 26        	addwf	0x29, f, a
+     8e8: 00 0e        	movlw	0x0
+     8ea: 2a 22        	addwfc	0x2a, f, a
+     8ec: 2b 22        	addwfc	0x2b, f, a
+     8ee: 2c 22        	addwfc	0x2c, f, a
+     8f0: 82 ef 04 f0  	goto	0x904
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:162
+; 			B_FRACTION.i -= A_FRACTION.i;
+     8f4: 2d 50        	movf	0x2d, w, a
+     8f6: 29 5e        	subwf	0x29, f, a
+     8f8: 2e 50        	movf	0x2e, w, a
+     8fa: 2a 5a        	subwfb	0x2a, f, a
+     8fc: 2f 50        	movf	0x2f, w, a
+     8fe: 2b 5a        	subwfb	0x2b, f, a
+     900: 30 50        	movf	0x30, w, a
+     902: 2c 5a        	subwfb	0x2c, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:166
+; 		if (!B_FRACTION.i && !grs) {
+     904: 29 50        	movf	0x29, w, a
+     906: 2a 10        	iorwf	0x2a, w, a
+     908: 2b 10        	iorwf	0x2b, w, a
+     90a: 2c 10        	iorwf	0x2c, w, a
+     90c: d8 a4        	btfss	0xd8, 0x2, a
+     90e: 8b ef 04 f0  	goto	0x916
+     912: 8d ef 04 f0  	goto	0x91a
+     916: c2 ef 04 f0  	goto	0x984
+     91a: 38 50        	movf	0x38, w, a
+     91c: d8 a4        	btfss	0xd8, 0x2, a
+     91e: 93 ef 04 f0  	goto	0x926
+     922: 95 ef 04 f0  	goto	0x92a
+     926: c2 ef 04 f0  	goto	0x984
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:167
+; 			return 0.0;
+     92a: 00 0e        	movlw	0x0
+     92c: 29 6e        	movwf	0x29, a
+     92e: 00 0e        	movlw	0x0
+     930: 2a 6e        	movwf	0x2a, a
+     932: 00 0e        	movlw	0x0
+     934: 2b 6e        	movwf	0x2b, a
+     936: 00 0e        	movlw	0x0
+     938: 2c 6e        	movwf	0x2c, a
+     93a: 5b ef 05 f0  	goto	0xab6
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:172
+; 			B_FRACTION.i <<= 1;
+     93e: d8 90        	bcf	0xd8, 0x0, a
+     940: 29 36        	rlcf	0x29, f, a
+     942: 2a 36        	rlcf	0x2a, f, a
+     944: 2b 36        	rlcf	0x2b, f, a
+     946: 2c 36        	rlcf	0x2c, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:173
+; 			if (grs & 0x80) {
+     948: 38 ae        	btfss	0x38, 0x7, a
+     94a: a9 ef 04 f0  	goto	0x952
+     94e: ab ef 04 f0  	goto	0x956
+     952: ac ef 04 f0  	goto	0x958
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:174
+; 				B_FRACTION.i |= 0x1;
+     956: 29 80        	bsf	0x29, 0x0, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:176
+; 			if (grs & 1) {
+     958: 38 a0        	btfss	0x38, 0x0, a
+     95a: b1 ef 04 f0  	goto	0x962
+     95e: b3 ef 04 f0  	goto	0x966
+     962: b7 ef 04 f0  	goto	0x96e
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:177
+; 				grs = (unsigned char)((grs << 1) | 0x1);
+     966: d8 80        	bsf	0xd8, 0x0, a
+     968: 38 36        	rlcf	0x38, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:178
+; 			}
+     96a: b9 ef 04 f0  	goto	0x972
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:180
+; 				grs <<= 1;
+     96e: d8 90        	bcf	0xd8, 0x0, a
+     970: 38 36        	rlcf	0x38, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:182
+; 			if (bexp) {
+     972: 37 50        	movf	0x37, w, a
+     974: d8 b4        	btfsc	0xd8, 0x2, a
+     976: bf ef 04 f0  	goto	0x97e
+     97a: c1 ef 04 f0  	goto	0x982
+     97e: c2 ef 04 f0  	goto	0x984
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:183
+; 				--bexp;
+     982: 37 06        	decf	0x37, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:171
+; 		while (!(B_FRACTION.i & ((int32_t) 1 << SPFRCB))) {
+     984: 2b ae        	btfss	0x2b, 0x7, a
+     986: c7 ef 04 f0  	goto	0x98e
+     98a: c9 ef 04 f0  	goto	0x992
+     98e: 9f ef 04 f0  	goto	0x93e
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:192
+; 	aexp = 0;
+     992: 36 6a        	clrf	0x36, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:193
+; 	if (grs & 0x80) {
+     994: 38 ae        	btfss	0x38, 0x7, a
+     996: cf ef 04 f0  	goto	0x99e
+     99a: d1 ef 04 f0  	goto	0x9a2
+     99e: e9 ef 04 f0  	goto	0x9d2
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:194
+; 		if (grs & 0x7f) {
+     9a2: 38 c0 31 f0  	movff	0x38, 0x31
+     9a6: 7f 0e        	movlw	0x7f
+     9a8: 31 16        	andwf	0x31, f, a
+     9aa: d8 b4        	btfsc	0xd8, 0x2, a
+     9ac: da ef 04 f0  	goto	0x9b4
+     9b0: dc ef 04 f0  	goto	0x9b8
+     9b4: e0 ef 04 f0  	goto	0x9c0
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:195
+; 			aexp = 1;
+     9b8: 01 0e        	movlw	0x1
+     9ba: 36 6e        	movwf	0x36, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:196
+; 		}
+     9bc: e9 ef 04 f0  	goto	0x9d2
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:198
+; 			if (B_FRACTION.i & 1) {
+     9c0: 29 a0        	btfss	0x29, 0x0, a
+     9c2: e5 ef 04 f0  	goto	0x9ca
+     9c6: e7 ef 04 f0  	goto	0x9ce
+     9ca: e9 ef 04 f0  	goto	0x9d2
+     9ce: dc ef 04 f0  	goto	0x9b8
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:203
+; 	if (aexp) {
+     9d2: 36 50        	movf	0x36, w, a
+     9d4: d8 b4        	btfsc	0xd8, 0x2, a
+     9d6: ef ef 04 f0  	goto	0x9de
+     9da: f1 ef 04 f0  	goto	0x9e2
+     9de: 1c ef 05 f0  	goto	0xa38
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:204
+; 		++B_FRACTION.i;
+     9e2: 01 0e        	movlw	0x1
+     9e4: 29 26        	addwf	0x29, f, a
+     9e6: 00 0e        	movlw	0x0
+     9e8: 2a 22        	addwfc	0x2a, f, a
+     9ea: 2b 22        	addwfc	0x2b, f, a
+     9ec: 2c 22        	addwfc	0x2c, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:205
+; 		if (B_FRACTION.i & ((int32_t) 1 << (SPFRCB + 1))) {
+     9ee: 2c a0        	btfss	0x2c, 0x0, a
+     9f0: fc ef 04 f0  	goto	0x9f8
+     9f4: fe ef 04 f0  	goto	0x9fc
+     9f8: 1c ef 05 f0  	goto	0xa38
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:206
+; 			B_FRACTION.i = B_FRACTION.i >> 1;
+     9fc: 29 c0 31 f0  	movff	0x29, 0x31
+     a00: 2a c0 32 f0  	movff	0x2a, 0x32
+     a04: 2b c0 33 f0  	movff	0x2b, 0x33
+     a08: 2c c0 34 f0  	movff	0x2c, 0x34
+     a0c: 34 34        	rlcf	0x34, w, a
+     a0e: 34 32        	rrcf	0x34, f, a
+     a10: 33 32        	rrcf	0x33, f, a
+     a12: 32 32        	rrcf	0x32, f, a
+     a14: 31 32        	rrcf	0x31, f, a
+     a16: 31 c0 29 f0  	movff	0x31, 0x29
+     a1a: 32 c0 2a f0  	movff	0x32, 0x2a
+     a1e: 33 c0 2b f0  	movff	0x33, 0x2b
+     a22: 34 c0 2c f0  	movff	0x34, 0x2c
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:207
+; 			if (!(bexp == 0xFF)) {
+     a26: 37 28        	incf	0x37, w, a
+     a28: d8 b4        	btfsc	0xd8, 0x2, a
+     a2a: 19 ef 05 f0  	goto	0xa32
+     a2e: 1b ef 05 f0  	goto	0xa36
+     a32: 1c ef 05 f0  	goto	0xa38
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:208
+; 				++bexp;
+     a36: 37 2a        	incf	0x37, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:215
+; 	if (bexp == 0xFF || bexp == 0) {
+     a38: 37 28        	incf	0x37, w, a
+     a3a: d8 b4        	btfsc	0xd8, 0x2, a
+     a3c: 22 ef 05 f0  	goto	0xa44
+     a40: 24 ef 05 f0  	goto	0xa48
+     a44: 2c ef 05 f0  	goto	0xa58
+     a48: 37 50        	movf	0x37, w, a
+     a4a: d8 a4        	btfss	0xd8, 0x2, a
+     a4c: 2a ef 05 f0  	goto	0xa54
+     a50: 2c ef 05 f0  	goto	0xa58
+     a54: 3d ef 05 f0  	goto	0xa7a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:216
+; 		B_FRACTION.i = 0;
+     a58: 00 0e        	movlw	0x0
+     a5a: 29 6e        	movwf	0x29, a
+     a5c: 00 0e        	movlw	0x0
+     a5e: 2a 6e        	movwf	0x2a, a
+     a60: 00 0e        	movlw	0x0
+     a62: 2b 6e        	movwf	0x2b, a
+     a64: 00 0e        	movlw	0x0
+     a66: 2c 6e        	movwf	0x2c, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:218
+;                 if (bexp == 0) {
+     a68: 37 50        	movf	0x37, w, a
+     a6a: d8 a4        	btfss	0xd8, 0x2, a
+     a6c: 3a ef 05 f0  	goto	0xa74
+     a70: 3c ef 05 f0  	goto	0xa78
+     a74: 3d ef 05 f0  	goto	0xa7a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:219
+; 		        signs=0;
+     a78: 35 6a        	clrf	0x35, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:225
+; 	if (bexp & 0x1) {
+     a7a: 37 a0        	btfss	0x37, 0x0, a
+     a7c: 42 ef 05 f0  	goto	0xa84
+     a80: 44 ef 05 f0  	goto	0xa88
+     a84: 47 ef 05 f0  	goto	0xa8e
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:226
+; 		B_FRACTION.fAsBytes.c |= 0x80;
+     a88: 2b 8e        	bsf	0x2b, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:227
+; 	}
+     a8a: 48 ef 05 f0  	goto	0xa90
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:230
+; 		B_FRACTION.fAsBytes.c &= 0x7F;
+     a8e: 2b 9e        	bcf	0x2b, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:232
+; 	B_FRACTION.fAsBytes.d = bexp >> 1;
+     a90: d8 90        	bcf	0xd8, 0x0, a
+     a92: 37 30        	rrcf	0x37, w, a
+     a94: 2c 6e        	movwf	0x2c, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:233
+; 	if (signs & 0x80) {
+     a96: 35 ae        	btfss	0x35, 0x7, a
+     a98: 50 ef 05 f0  	goto	0xaa0
+     a9c: 52 ef 05 f0  	goto	0xaa4
+     aa0: 53 ef 05 f0  	goto	0xaa6
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:234
+; 		B_FRACTION.fAsBytes.d |= 0x80;
+     aa4: 2c 8e        	bsf	0x2c, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:236
+; 	return b;
+     aa6: 29 c0 29 f0  	movff	0x29, 0x29
+     aaa: 2a c0 2a f0  	movff	0x2a, 0x2a
+     aae: 2b c0 2b f0  	movff	0x2b, 0x2b
+     ab2: 2c c0 2c f0  	movff	0x2c, 0x2c
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:237
+; }
+     ab6: 12 00        	return
+
+00000ab8 <__ptext32>:
+; ___flmul():
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:17
+; 	sign = (*(SFP *) & b).fAsBytes.d & 0x80;
+     ab8: 13 50        	movf	0x13, w, a
+     aba: 80 0b        	andlw	0x80
+     abc: 1c 6e        	movwf	0x1c, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:18
+; 	bexp = (unsigned char)(((*(SFP *) & b).fAsBytes.d) << 1);
+     abe: 13 50        	movf	0x13, w, a
+     ac0: 13 24        	addwf	0x13, w, a
+     ac2: 22 6e        	movwf	0x22, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:19
+; 	if ((*(SFP *) & b).fAsBytes.c & 0x80) {
+     ac4: 12 ae        	btfss	0x12, 0x7, a
+     ac6: 67 ef 05 f0  	goto	0xace
+     aca: 69 ef 05 f0  	goto	0xad2
+     ace: 6a ef 05 f0  	goto	0xad4
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:20
+; 		bexp |= 0x1;
+     ad2: 22 80        	bsf	0x22, 0x0, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:24
+; 	if (bexp) {
+     ad4: 22 50        	movf	0x22, w, a
+     ad6: d8 b4        	btfsc	0xd8, 0x2, a
+     ad8: 70 ef 05 f0  	goto	0xae0
+     adc: 72 ef 05 f0  	goto	0xae4
+     ae0: 85 ef 05 f0  	goto	0xb0a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:26
+; 		if (bexp == 0xFF) {
+     ae4: 22 28        	incf	0x22, w, a
+     ae6: d8 a4        	btfss	0xd8, 0x2, a
+     ae8: 78 ef 05 f0  	goto	0xaf0
+     aec: 7a ef 05 f0  	goto	0xaf4
+     af0: 82 ef 05 f0  	goto	0xb04
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:28
+; 			b = 0;
+     af4: 00 0e        	movlw	0x0
+     af6: 10 6e        	movwf	0x10, a
+     af8: 00 0e        	movlw	0x0
+     afa: 11 6e        	movwf	0x11, a
+     afc: 00 0e        	movlw	0x0
+     afe: 12 6e        	movwf	0x12, a
+     b00: 00 0e        	movlw	0x0
+     b02: 13 6e        	movwf	0x13, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:31
+; 		(*(SFP *) & b).i |= (int32_t) 1 << SPFRCB;
+     b04: 12 8e        	bsf	0x12, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:33
+; 	}
+     b06: 8d ef 05 f0  	goto	0xb1a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:36
+; 		b = 0;
+     b0a: 00 0e        	movlw	0x0
+     b0c: 10 6e        	movwf	0x10, a
+     b0e: 00 0e        	movlw	0x0
+     b10: 11 6e        	movwf	0x11, a
+     b12: 00 0e        	movlw	0x0
+     b14: 12 6e        	movwf	0x12, a
+     b16: 00 0e        	movlw	0x0
+     b18: 13 6e        	movwf	0x13, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:39
+; 	sign ^= (*(SFP *) & a).fAsBytes.d & 0x80;
+     b1a: 17 50        	movf	0x17, w, a
+     b1c: 80 0b        	andlw	0x80
+     b1e: 1c 1a        	xorwf	0x1c, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:40
+; 	aexp = (unsigned char)(((*(SFP *) & a).fAsBytes.d) << 1);
+     b20: 17 50        	movf	0x17, w, a
+     b22: 17 24        	addwf	0x17, w, a
+     b24: 21 6e        	movwf	0x21, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:41
+; 	if ((*(SFP *) & a).fAsBytes.c & 0x80) {
+     b26: 16 ae        	btfss	0x16, 0x7, a
+     b28: 98 ef 05 f0  	goto	0xb30
+     b2c: 9a ef 05 f0  	goto	0xb34
+     b30: 9b ef 05 f0  	goto	0xb36
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:42
+; 		aexp |= 0x1;
+     b34: 21 80        	bsf	0x21, 0x0, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:45
+; 	if (aexp) {
+     b36: 21 50        	movf	0x21, w, a
+     b38: d8 b4        	btfsc	0xd8, 0x2, a
+     b3a: a1 ef 05 f0  	goto	0xb42
+     b3e: a3 ef 05 f0  	goto	0xb46
+     b42: b6 ef 05 f0  	goto	0xb6c
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:48
+; 		if (aexp == 0xFF) {
+     b46: 21 28        	incf	0x21, w, a
+     b48: d8 a4        	btfss	0xd8, 0x2, a
+     b4a: a9 ef 05 f0  	goto	0xb52
+     b4e: ab ef 05 f0  	goto	0xb56
+     b52: b3 ef 05 f0  	goto	0xb66
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:50
+; 			a = 0;
+     b56: 00 0e        	movlw	0x0
+     b58: 14 6e        	movwf	0x14, a
+     b5a: 00 0e        	movlw	0x0
+     b5c: 15 6e        	movwf	0x15, a
+     b5e: 00 0e        	movlw	0x0
+     b60: 16 6e        	movwf	0x16, a
+     b62: 00 0e        	movlw	0x0
+     b64: 17 6e        	movwf	0x17, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:53
+; 		(*(SFP *) & a).i |= (int32_t) 1 << SPFRCB;
+     b66: 16 8e        	bsf	0x16, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:54
+; 	}
+     b68: be ef 05 f0  	goto	0xb7c
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:57
+; 		a = 0;
+     b6c: 00 0e        	movlw	0x0
+     b6e: 14 6e        	movwf	0x14, a
+     b70: 00 0e        	movlw	0x0
+     b72: 15 6e        	movwf	0x15, a
+     b74: 00 0e        	movlw	0x0
+     b76: 16 6e        	movwf	0x16, a
+     b78: 00 0e        	movlw	0x0
+     b7a: 17 6e        	movwf	0x17, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:65
+; 	if (aexp == 0 || bexp == 0) {
+     b7c: 21 50        	movf	0x21, w, a
+     b7e: d8 b4        	btfsc	0xd8, 0x2, a
+     b80: c4 ef 05 f0  	goto	0xb88
+     b84: c6 ef 05 f0  	goto	0xb8c
+     b88: ce ef 05 f0  	goto	0xb9c
+     b8c: 22 50        	movf	0x22, w, a
+     b8e: d8 a4        	btfss	0xd8, 0x2, a
+     b90: cc ef 05 f0  	goto	0xb98
+     b94: ce ef 05 f0  	goto	0xb9c
+     b98: d8 ef 05 f0  	goto	0xbb0
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:66
+; 		return 0.0;
+     b9c: 00 0e        	movlw	0x0
+     b9e: 10 6e        	movwf	0x10, a
+     ba0: 00 0e        	movlw	0x0
+     ba2: 11 6e        	movwf	0x11, a
+     ba4: 00 0e        	movlw	0x0
+     ba6: 12 6e        	movwf	0x12, a
+     ba8: 00 0e        	movlw	0x0
+     baa: 13 6e        	movwf	0x13, a
+     bac: 6e ef 07 f0  	goto	0xedc
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:95
+; 	temp.n = HIGHBYTE(a) * LOWBYTE(b);
+     bb0: 16 50        	movf	0x16, w, a
+     bb2: 10 02        	mulwf	0x10, a
+     bb4: f3 cf 27 f0  	movff	0xff3, 0x27
+     bb8: f4 cf 28 f0  	movff	0xff4, 0x28
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:96
+; 	grs = temp.nAsBytes.a;
+     bbc: 27 50        	movf	0x27, w, a
+     bbe: 1d 6e        	movwf	0x1d, a
+     bc0: 1e 6a        	clrf	0x1e, a
+     bc2: 1f 6a        	clrf	0x1f, a
+     bc4: 20 6a        	clrf	0x20, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:97
+; 	prod.i = temp.nAsBytes.b;
+     bc6: 28 50        	movf	0x28, w, a
+     bc8: 23 6e        	movwf	0x23, a
+     bca: 24 6a        	clrf	0x24, a
+     bcc: 25 6a        	clrf	0x25, a
+     bce: 26 6a        	clrf	0x26, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:98
+; 	temp.n = MIDBYTE(a) * MIDBYTE(b);
+     bd0: 15 50        	movf	0x15, w, a
+     bd2: 11 02        	mulwf	0x11, a
+     bd4: f3 cf 27 f0  	movff	0xff3, 0x27
+     bd8: f4 cf 28 f0  	movff	0xff4, 0x28
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:99
+; 	grs += temp.nAsBytes.a;
+     bdc: 27 50        	movf	0x27, w, a
+     bde: 1d 26        	addwf	0x1d, f, a
+     be0: 00 0e        	movlw	0x0
+     be2: 1e 22        	addwfc	0x1e, f, a
+     be4: 1f 22        	addwfc	0x1f, f, a
+     be6: 20 22        	addwfc	0x20, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:100
+; 	prod.i += temp.nAsBytes.b;
+     be8: 28 50        	movf	0x28, w, a
+     bea: 23 26        	addwf	0x23, f, a
+     bec: 00 0e        	movlw	0x0
+     bee: 24 22        	addwfc	0x24, f, a
+     bf0: 25 22        	addwfc	0x25, f, a
+     bf2: 26 22        	addwfc	0x26, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:101
+; 	temp.n = LOWBYTE(a) * HIGHBYTE(b);
+     bf4: 14 50        	movf	0x14, w, a
+     bf6: 12 02        	mulwf	0x12, a
+     bf8: f3 cf 27 f0  	movff	0xff3, 0x27
+     bfc: f4 cf 28 f0  	movff	0xff4, 0x28
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:102
+; 	grs += temp.nAsBytes.a;
+     c00: 27 50        	movf	0x27, w, a
+     c02: 1d 26        	addwf	0x1d, f, a
+     c04: 00 0e        	movlw	0x0
+     c06: 1e 22        	addwfc	0x1e, f, a
+     c08: 1f 22        	addwfc	0x1f, f, a
+     c0a: 20 22        	addwfc	0x20, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:103
+; 	prod.i += temp.nAsBytes.b;
+     c0c: 28 50        	movf	0x28, w, a
+     c0e: 23 26        	addwf	0x23, f, a
+     c10: 00 0e        	movlw	0x0
+     c12: 24 22        	addwfc	0x24, f, a
+     c14: 25 22        	addwfc	0x25, f, a
+     c16: 26 22        	addwfc	0x26, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:104
+; 	grs <<= 8;
+     c18: 1f c0 20 f0  	movff	0x1f, 0x20
+     c1c: 1e c0 1f f0  	movff	0x1e, 0x1f
+     c20: 1d c0 1e f0  	movff	0x1d, 0x1e
+     c24: 1d 6a        	clrf	0x1d, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:105
+; 	temp.n = LOWBYTE(a) * MIDBYTE(b);
+     c26: 14 50        	movf	0x14, w, a
+     c28: 11 02        	mulwf	0x11, a
+     c2a: f3 cf 27 f0  	movff	0xff3, 0x27
+     c2e: f4 cf 28 f0  	movff	0xff4, 0x28
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:106
+; 	grs += (unsigned long)temp.n;
+     c32: 27 50        	movf	0x27, w, a
+     c34: 1d 26        	addwf	0x1d, f, a
+     c36: 28 50        	movf	0x28, w, a
+     c38: 1e 22        	addwfc	0x1e, f, a
+     c3a: 00 0e        	movlw	0x0
+     c3c: 1f 22        	addwfc	0x1f, f, a
+     c3e: 00 0e        	movlw	0x0
+     c40: 20 22        	addwfc	0x20, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:107
+; 	temp.n = MIDBYTE(a) * LOWBYTE(b);
+     c42: 15 50        	movf	0x15, w, a
+     c44: 10 02        	mulwf	0x10, a
+     c46: f3 cf 27 f0  	movff	0xff3, 0x27
+     c4a: f4 cf 28 f0  	movff	0xff4, 0x28
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:108
+; 	grs += (unsigned long)temp.n;
+     c4e: 27 50        	movf	0x27, w, a
+     c50: 1d 26        	addwf	0x1d, f, a
+     c52: 28 50        	movf	0x28, w, a
+     c54: 1e 22        	addwfc	0x1e, f, a
+     c56: 00 0e        	movlw	0x0
+     c58: 1f 22        	addwfc	0x1f, f, a
+     c5a: 00 0e        	movlw	0x0
+     c5c: 20 22        	addwfc	0x20, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:109
+; 	grs <<= 8;
+     c5e: 1f c0 20 f0  	movff	0x1f, 0x20
+     c62: 1e c0 1f f0  	movff	0x1e, 0x1f
+     c66: 1d c0 1e f0  	movff	0x1d, 0x1e
+     c6a: 1d 6a        	clrf	0x1d, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:110
+; 	temp.n = LOWBYTE(a) * LOWBYTE(b);
+     c6c: 14 50        	movf	0x14, w, a
+     c6e: 10 02        	mulwf	0x10, a
+     c70: f3 cf 27 f0  	movff	0xff3, 0x27
+     c74: f4 cf 28 f0  	movff	0xff4, 0x28
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:111
+; 	grs += (unsigned long)temp.n;
+     c78: 27 50        	movf	0x27, w, a
+     c7a: 1d 26        	addwf	0x1d, f, a
+     c7c: 28 50        	movf	0x28, w, a
+     c7e: 1e 22        	addwfc	0x1e, f, a
+     c80: 00 0e        	movlw	0x0
+     c82: 1f 22        	addwfc	0x1f, f, a
+     c84: 00 0e        	movlw	0x0
+     c86: 20 22        	addwfc	0x20, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:112
+; 	temp.n = HIGHBYTE(a) * MIDBYTE(b);
+     c88: 16 50        	movf	0x16, w, a
+     c8a: 11 02        	mulwf	0x11, a
+     c8c: f3 cf 27 f0  	movff	0xff3, 0x27
+     c90: f4 cf 28 f0  	movff	0xff4, 0x28
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:113
+; 	prod.i += (unsigned long)temp.n;
+     c94: 27 50        	movf	0x27, w, a
+     c96: 23 26        	addwf	0x23, f, a
+     c98: 28 50        	movf	0x28, w, a
+     c9a: 24 22        	addwfc	0x24, f, a
+     c9c: 00 0e        	movlw	0x0
+     c9e: 25 22        	addwfc	0x25, f, a
+     ca0: 00 0e        	movlw	0x0
+     ca2: 26 22        	addwfc	0x26, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:114
+; 	temp.n = MIDBYTE(a) * HIGHBYTE(b);
+     ca4: 15 50        	movf	0x15, w, a
+     ca6: 12 02        	mulwf	0x12, a
+     ca8: f3 cf 27 f0  	movff	0xff3, 0x27
+     cac: f4 cf 28 f0  	movff	0xff4, 0x28
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:115
+; 	prod.i += (unsigned long)temp.n;
+     cb0: 27 50        	movf	0x27, w, a
+     cb2: 23 26        	addwf	0x23, f, a
+     cb4: 28 50        	movf	0x28, w, a
+     cb6: 24 22        	addwfc	0x24, f, a
+     cb8: 00 0e        	movlw	0x0
+     cba: 25 22        	addwfc	0x25, f, a
+     cbc: 00 0e        	movlw	0x0
+     cbe: 26 22        	addwfc	0x26, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:116
+; 	temp.n = HIGHBYTE(a) * HIGHBYTE(b);
+     cc0: 16 50        	movf	0x16, w, a
+     cc2: 12 02        	mulwf	0x12, a
+     cc4: f3 cf 27 f0  	movff	0xff3, 0x27
+     cc8: f4 cf 28 f0  	movff	0xff4, 0x28
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:117
+; 	prod.i += (((unsigned long)temp.n) << 8);
+     ccc: 27 50        	movf	0x27, w, a
+     cce: 18 6e        	movwf	0x18, a
+     cd0: 28 50        	movf	0x28, w, a
+     cd2: 19 6e        	movwf	0x19, a
+     cd4: 1a 6a        	clrf	0x1a, a
+     cd6: 1b 6a        	clrf	0x1b, a
+     cd8: 1a c0 1b f0  	movff	0x1a, 0x1b
+     cdc: 19 c0 1a f0  	movff	0x19, 0x1a
+     ce0: 18 c0 19 f0  	movff	0x18, 0x19
+     ce4: 18 6a        	clrf	0x18, a
+     ce6: 18 50        	movf	0x18, w, a
+     ce8: 23 26        	addwf	0x23, f, a
+     cea: 19 50        	movf	0x19, w, a
+     cec: 24 22        	addwfc	0x24, f, a
+     cee: 1a 50        	movf	0x1a, w, a
+     cf0: 25 22        	addwfc	0x25, f, a
+     cf2: 1b 50        	movf	0x1b, w, a
+     cf4: 26 22        	addwfc	0x26, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:145
+; 	prod.i += (grs >> 24);
+     cf6: 1d c0 18 f0  	movff	0x1d, 0x18
+     cfa: 1e c0 19 f0  	movff	0x1e, 0x19
+     cfe: 1f c0 1a f0  	movff	0x1f, 0x1a
+     d02: 20 c0 1b f0  	movff	0x20, 0x1b
+     d06: 19 0e        	movlw	0x19
+     d08: 8b ef 06 f0  	goto	0xd16
+     d0c: d8 90        	bcf	0xd8, 0x0, a
+     d0e: 1b 32        	rrcf	0x1b, f, a
+     d10: 1a 32        	rrcf	0x1a, f, a
+     d12: 19 32        	rrcf	0x19, f, a
+     d14: 18 32        	rrcf	0x18, f, a
+     d16: e8 2e        	decfsz	0xe8, f, a
+     d18: 86 ef 06 f0  	goto	0xd0c
+     d1c: 18 50        	movf	0x18, w, a
+     d1e: 23 26        	addwf	0x23, f, a
+     d20: 19 50        	movf	0x19, w, a
+     d22: 24 22        	addwfc	0x24, f, a
+     d24: 1a 50        	movf	0x1a, w, a
+     d26: 25 22        	addwfc	0x25, f, a
+     d28: 1b 50        	movf	0x1b, w, a
+     d2a: 26 22        	addwfc	0x26, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:146
+; 	grs <<= 8;
+     d2c: 1f c0 20 f0  	movff	0x1f, 0x20
+     d30: 1e c0 1f f0  	movff	0x1e, 0x1f
+     d34: 1d c0 1e f0  	movff	0x1d, 0x1e
+     d38: 1d 6a        	clrf	0x1d, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:149
+; 	temp.i = bexp + aexp - 126;
+     d3a: 21 50        	movf	0x21, w, a
+     d3c: 22 c0 18 f0  	movff	0x22, 0x18
+     d40: 19 6a        	clrf	0x19, a
+     d42: 18 26        	addwf	0x18, f, a
+     d44: 00 0e        	movlw	0x0
+     d46: 19 22        	addwfc	0x19, f, a
+     d48: 82 0e        	movlw	0x82
+     d4a: 18 24        	addwf	0x18, w, a
+     d4c: 27 6e        	movwf	0x27, a
+     d4e: ff 0e        	movlw	0xff
+     d50: 19 20        	addwfc	0x19, w, a
+     d52: 28 6e        	movwf	0x28, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:152
+; 	while (!(prod.i & ((int32_t) 1 << SPFRCB))) {
+     d54: c1 ef 06 f0  	goto	0xd82
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:153
+; 		prod.i <<= 1;
+     d58: d8 90        	bcf	0xd8, 0x0, a
+     d5a: 23 36        	rlcf	0x23, f, a
+     d5c: 24 36        	rlcf	0x24, f, a
+     d5e: 25 36        	rlcf	0x25, f, a
+     d60: 26 36        	rlcf	0x26, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:154
+; 		if (grs & 0x80000000) {
+     d62: 20 ae        	btfss	0x20, 0x7, a
+     d64: b6 ef 06 f0  	goto	0xd6c
+     d68: b8 ef 06 f0  	goto	0xd70
+     d6c: b9 ef 06 f0  	goto	0xd72
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:155
+; 			prod.i |= 0x1;
+     d70: 23 80        	bsf	0x23, 0x0, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:157
+; 		grs <<= 1;
+     d72: d8 90        	bcf	0xd8, 0x0, a
+     d74: 1d 36        	rlcf	0x1d, f, a
+     d76: 1e 36        	rlcf	0x1e, f, a
+     d78: 1f 36        	rlcf	0x1f, f, a
+     d7a: 20 36        	rlcf	0x20, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:158
+; 		--temp.i;
+     d7c: 27 06        	decf	0x27, f, a
+     d7e: d8 a0        	btfss	0xd8, 0x0, a
+     d80: 28 06        	decf	0x28, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:152
+; 	while (!(prod.i & ((int32_t) 1 << SPFRCB))) {
+     d82: 25 ae        	btfss	0x25, 0x7, a
+     d84: c6 ef 06 f0  	goto	0xd8c
+     d88: c8 ef 06 f0  	goto	0xd90
+     d8c: ac ef 06 f0  	goto	0xd58
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:163
+; 	aexp = 0;
+     d90: 21 6a        	clrf	0x21, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:164
+; 	if (grs & 0x80000000) {
+     d92: 20 ae        	btfss	0x20, 0x7, a
+     d94: ce ef 06 f0  	goto	0xd9c
+     d98: d0 ef 06 f0  	goto	0xda0
+     d9c: f4 ef 06 f0  	goto	0xde8
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:165
+; 		if (grs & 0x7FFFFFFF) {
+     da0: ff 0e        	movlw	0xff
+     da2: 1d 14        	andwf	0x1d, w, a
+     da4: 18 6e        	movwf	0x18, a
+     da6: ff 0e        	movlw	0xff
+     da8: 1e 14        	andwf	0x1e, w, a
+     daa: 19 6e        	movwf	0x19, a
+     dac: ff 0e        	movlw	0xff
+     dae: 1f 14        	andwf	0x1f, w, a
+     db0: 1a 6e        	movwf	0x1a, a
+     db2: 7f 0e        	movlw	0x7f
+     db4: 20 14        	andwf	0x20, w, a
+     db6: 1b 6e        	movwf	0x1b, a
+     db8: 18 50        	movf	0x18, w, a
+     dba: 19 10        	iorwf	0x19, w, a
+     dbc: 1a 10        	iorwf	0x1a, w, a
+     dbe: 1b 10        	iorwf	0x1b, w, a
+     dc0: d8 b4        	btfsc	0xd8, 0x2, a
+     dc2: e5 ef 06 f0  	goto	0xdca
+     dc6: e7 ef 06 f0  	goto	0xdce
+     dca: eb ef 06 f0  	goto	0xdd6
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:166
+; 			aexp = 1;
+     dce: 01 0e        	movlw	0x1
+     dd0: 21 6e        	movwf	0x21, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:167
+; 		}
+     dd2: f4 ef 06 f0  	goto	0xde8
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:169
+; 			if (prod.i & 1) {
+     dd6: 23 a0        	btfss	0x23, 0x0, a
+     dd8: f0 ef 06 f0  	goto	0xde0
+     ddc: f2 ef 06 f0  	goto	0xde4
+     de0: f4 ef 06 f0  	goto	0xde8
+     de4: e7 ef 06 f0  	goto	0xdce
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:174
+; 	if (aexp) {
+     de8: 21 50        	movf	0x21, w, a
+     dea: d8 b4        	btfsc	0xd8, 0x2, a
+     dec: fa ef 06 f0  	goto	0xdf4
+     df0: fc ef 06 f0  	goto	0xdf8
+     df4: 20 ef 07 f0  	goto	0xe40
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:175
+; 		++prod.i;
+     df8: 01 0e        	movlw	0x1
+     dfa: 23 26        	addwf	0x23, f, a
+     dfc: 00 0e        	movlw	0x0
+     dfe: 24 22        	addwfc	0x24, f, a
+     e00: 25 22        	addwfc	0x25, f, a
+     e02: 26 22        	addwfc	0x26, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:176
+; 		if (prod.i & ((int32_t) 1 << (SPFRCB + 1))) {
+     e04: 26 a0        	btfss	0x26, 0x0, a
+     e06: 07 ef 07 f0  	goto	0xe0e
+     e0a: 09 ef 07 f0  	goto	0xe12
+     e0e: 20 ef 07 f0  	goto	0xe40
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:177
+; 			prod.i = prod.i >> 1;
+     e12: 23 c0 18 f0  	movff	0x23, 0x18
+     e16: 24 c0 19 f0  	movff	0x24, 0x19
+     e1a: 25 c0 1a f0  	movff	0x25, 0x1a
+     e1e: 26 c0 1b f0  	movff	0x26, 0x1b
+     e22: 1b 34        	rlcf	0x1b, w, a
+     e24: 1b 32        	rrcf	0x1b, f, a
+     e26: 1a 32        	rrcf	0x1a, f, a
+     e28: 19 32        	rrcf	0x19, f, a
+     e2a: 18 32        	rrcf	0x18, f, a
+     e2c: 18 c0 23 f0  	movff	0x18, 0x23
+     e30: 19 c0 24 f0  	movff	0x19, 0x24
+     e34: 1a c0 25 f0  	movff	0x1a, 0x25
+     e38: 1b c0 26 f0  	movff	0x1b, 0x26
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:178
+; 			++temp.i;
+     e3c: 27 4a        	infsnz	0x27, f, a
+     e3e: 28 2a        	incf	0x28, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:183
+; 	if (!(temp.i < SPEXPM)) {
+     e40: 28 be        	btfsc	0x28, 0x7, a
+     e42: 2b ef 07 f0  	goto	0xe56
+     e46: 28 50        	movf	0x28, w, a
+     e48: 08 e1        	bnz	0xe5a
+     e4a: 27 28        	incf	0x27, w, a
+     e4c: d8 a0        	btfss	0xd8, 0x0, a
+     e4e: 2b ef 07 f0  	goto	0xe56
+     e52: 2d ef 07 f0  	goto	0xe5a
+     e56: 37 ef 07 f0  	goto	0xe6e
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:184
+; 		prod.i = 0x7F800000;
+     e5a: 00 0e        	movlw	0x0
+     e5c: 23 6e        	movwf	0x23, a
+     e5e: 00 0e        	movlw	0x0
+     e60: 24 6e        	movwf	0x24, a
+     e62: 80 0e        	movlw	0x80
+     e64: 25 6e        	movwf	0x25, a
+     e66: 7f 0e        	movlw	0x7f
+     e68: 26 6e        	movwf	0x26, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:185
+; 	}
+     e6a: 64 ef 07 f0  	goto	0xec8
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:187
+; 	else if (!(0 < temp.i)) {
+     e6e: 28 be        	btfsc	0x28, 0x7, a
+     e70: 44 ef 07 f0  	goto	0xe88
+     e74: 28 50        	movf	0x28, w, a
+     e76: 06 e1        	bnz	0xe84
+     e78: 27 04        	decf	0x27, w, a
+     e7a: d8 b0        	btfsc	0xd8, 0x0, a
+     e7c: 42 ef 07 f0  	goto	0xe84
+     e80: 44 ef 07 f0  	goto	0xe88
+     e84: 4f ef 07 f0  	goto	0xe9e
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:188
+; 		prod.i = 0;
+     e88: 00 0e        	movlw	0x0
+     e8a: 23 6e        	movwf	0x23, a
+     e8c: 00 0e        	movlw	0x0
+     e8e: 24 6e        	movwf	0x24, a
+     e90: 00 0e        	movlw	0x0
+     e92: 25 6e        	movwf	0x25, a
+     e94: 00 0e        	movlw	0x0
+     e96: 26 6e        	movwf	0x26, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:190
+;                 sign=0;
+     e98: 1c 6a        	clrf	0x1c, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:191
+; 	}
+     e9a: 64 ef 07 f0  	goto	0xec8
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:194
+; 		bexp = (unsigned char)temp.i;	// it fits in 8 bits !
+     e9e: 27 c0 22 f0  	movff	0x27, 0x22
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:195
+; 		prod.i &= SPFRCM;	// trim away the leading 1
+     ea2: ff 0e        	movlw	0xff
+     ea4: 23 16        	andwf	0x23, f, a
+     ea6: ff 0e        	movlw	0xff
+     ea8: 24 16        	andwf	0x24, f, a
+     eaa: 7f 0e        	movlw	0x7f
+     eac: 25 16        	andwf	0x25, f, a
+     eae: 00 0e        	movlw	0x0
+     eb0: 26 16        	andwf	0x26, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:196
+; 		if (bexp & 0x1) {
+     eb2: 22 a0        	btfss	0x22, 0x0, a
+     eb4: 5e ef 07 f0  	goto	0xebc
+     eb8: 60 ef 07 f0  	goto	0xec0
+     ebc: 61 ef 07 f0  	goto	0xec2
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:197
+; 			prod.fAsBytes.c |= 0x80;
+     ec0: 25 8e        	bsf	0x25, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:199
+; 		prod.fAsBytes.d = bexp >> 1;
+     ec2: d8 90        	bcf	0xd8, 0x0, a
+     ec4: 22 30        	rrcf	0x22, w, a
+     ec6: 26 6e        	movwf	0x26, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:201
+; 	prod.fAsBytes.d |= sign;
+     ec8: 1c 50        	movf	0x1c, w, a
+     eca: 26 12        	iorwf	0x26, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:203
+; 	return prod.f;
+     ecc: 23 c0 10 f0  	movff	0x23, 0x10
+     ed0: 24 c0 11 f0  	movff	0x24, 0x11
+     ed4: 25 c0 12 f0  	movff	0x25, 0x12
+     ed8: 26 c0 13 f0  	movff	0x26, 0x13
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcmul.c:205
+; }
+     edc: 12 00        	return
+
+00000ede <__ptext33>:
+; ___fldiv():
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:26
+; 	sign = B_FRACTION.fAsBytes.d & 0x80;
+     ede: 44 50        	movf	0x44, w, a
+     ee0: 80 0b        	andlw	0x80
+     ee2: 51 6e        	movwf	0x51, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:27
+; 	bexp = (unsigned char)(B_FRACTION.fAsBytes.d << 1);
+     ee4: 44 50        	movf	0x44, w, a
+     ee6: 44 24        	addwf	0x44, w, a
+     ee8: 58 6e        	movwf	0x58, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:28
+; 	if (B_FRACTION.fAsBytes.c & 0x80) {
+     eea: 43 ae        	btfss	0x43, 0x7, a
+     eec: 7a ef 07 f0  	goto	0xef4
+     ef0: 7c ef 07 f0  	goto	0xef8
+     ef4: 7d ef 07 f0  	goto	0xefa
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:29
+; 		bexp |= 0x1;
+     ef8: 58 80        	bsf	0x58, 0x0, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:33
+; 	if (bexp) {
+     efa: 58 50        	movf	0x58, w, a
+     efc: d8 b4        	btfsc	0xd8, 0x2, a
+     efe: 83 ef 07 f0  	goto	0xf06
+     f02: 85 ef 07 f0  	goto	0xf0a
+     f06: 99 ef 07 f0  	goto	0xf32
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:35
+; 		if (bexp == 0xFF) {
+     f0a: 58 28        	incf	0x58, w, a
+     f0c: d8 a4        	btfss	0xd8, 0x2, a
+     f0e: 8b ef 07 f0  	goto	0xf16
+     f12: 8d ef 07 f0  	goto	0xf1a
+     f16: 95 ef 07 f0  	goto	0xf2a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:37
+; 			b = 0;
+     f1a: 00 0e        	movlw	0x0
+     f1c: 41 6e        	movwf	0x41, a
+     f1e: 00 0e        	movlw	0x0
+     f20: 42 6e        	movwf	0x42, a
+     f22: 00 0e        	movlw	0x0
+     f24: 43 6e        	movwf	0x43, a
+     f26: 00 0e        	movlw	0x0
+     f28: 44 6e        	movwf	0x44, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:40
+; 		B_FRACTION.i |= (int32_t) 1 << SPFRCB;
+     f2a: 43 8e        	bsf	0x43, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:42
+; 		B_FRACTION.fAsBytes.d = 0;
+     f2c: 44 6a        	clrf	0x44, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:43
+; 	}
+     f2e: a1 ef 07 f0  	goto	0xf42
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:46
+; 		b = 0;
+     f32: 00 0e        	movlw	0x0
+     f34: 41 6e        	movwf	0x41, a
+     f36: 00 0e        	movlw	0x0
+     f38: 42 6e        	movwf	0x42, a
+     f3a: 00 0e        	movlw	0x0
+     f3c: 43 6e        	movwf	0x43, a
+     f3e: 00 0e        	movlw	0x0
+     f40: 44 6e        	movwf	0x44, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:49
+; 	sign ^= A_FRACTION.fAsBytes.d & 0x80;
+     f42: 48 50        	movf	0x48, w, a
+     f44: 80 0b        	andlw	0x80
+     f46: 51 1a        	xorwf	0x51, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:50
+; 	aexp = (unsigned char)(A_FRACTION.fAsBytes.d << 1);
+     f48: 48 50        	movf	0x48, w, a
+     f4a: 48 24        	addwf	0x48, w, a
+     f4c: 59 6e        	movwf	0x59, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:51
+; 	if (A_FRACTION.fAsBytes.c & 0x80) {
+     f4e: 47 ae        	btfss	0x47, 0x7, a
+     f50: ac ef 07 f0  	goto	0xf58
+     f54: ae ef 07 f0  	goto	0xf5c
+     f58: af ef 07 f0  	goto	0xf5e
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:52
+; 		aexp |= 0x1;
+     f5c: 59 80        	bsf	0x59, 0x0, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:56
+; 	if (aexp) {
+     f5e: 59 50        	movf	0x59, w, a
+     f60: d8 b4        	btfsc	0xd8, 0x2, a
+     f62: b5 ef 07 f0  	goto	0xf6a
+     f66: b7 ef 07 f0  	goto	0xf6e
+     f6a: cb ef 07 f0  	goto	0xf96
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:58
+; 		if (aexp == 0xFF) {
+     f6e: 59 28        	incf	0x59, w, a
+     f70: d8 a4        	btfss	0xd8, 0x2, a
+     f72: bd ef 07 f0  	goto	0xf7a
+     f76: bf ef 07 f0  	goto	0xf7e
+     f7a: c7 ef 07 f0  	goto	0xf8e
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:60
+; 			a = 0;
+     f7e: 00 0e        	movlw	0x0
+     f80: 45 6e        	movwf	0x45, a
+     f82: 00 0e        	movlw	0x0
+     f84: 46 6e        	movwf	0x46, a
+     f86: 00 0e        	movlw	0x0
+     f88: 47 6e        	movwf	0x47, a
+     f8a: 00 0e        	movlw	0x0
+     f8c: 48 6e        	movwf	0x48, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:63
+; 		A_FRACTION.i |= (int32_t) 1 << SPFRCB;
+     f8e: 47 8e        	bsf	0x47, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:65
+; 		A_FRACTION.fAsBytes.d = 0;
+     f90: 48 6a        	clrf	0x48, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:66
+; 	}
+     f92: d3 ef 07 f0  	goto	0xfa6
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:69
+; 		a = 0;
+     f96: 00 0e        	movlw	0x0
+     f98: 45 6e        	movwf	0x45, a
+     f9a: 00 0e        	movlw	0x0
+     f9c: 46 6e        	movwf	0x46, a
+     f9e: 00 0e        	movlw	0x0
+     fa0: 47 6e        	movwf	0x47, a
+     fa2: 00 0e        	movlw	0x0
+     fa4: 48 6e        	movwf	0x48, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:75
+; 	if (A_FRACTION.i == 0) {
+     fa6: 45 50        	movf	0x45, w, a
+     fa8: 46 10        	iorwf	0x46, w, a
+     faa: 47 10        	iorwf	0x47, w, a
+     fac: 48 10        	iorwf	0x48, w, a
+     fae: d8 a4        	btfss	0xd8, 0x2, a
+     fb0: dc ef 07 f0  	goto	0xfb8
+     fb4: de ef 07 f0  	goto	0xfbc
+     fb8: f6 ef 07 f0  	goto	0xfec
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:76
+; 		B_FRACTION.i = 0;
+     fbc: 00 0e        	movlw	0x0
+     fbe: 41 6e        	movwf	0x41, a
+     fc0: 00 0e        	movlw	0x0
+     fc2: 42 6e        	movwf	0x42, a
+     fc4: 00 0e        	movlw	0x0
+     fc6: 43 6e        	movwf	0x43, a
+     fc8: 00 0e        	movlw	0x0
+     fca: 44 6e        	movwf	0x44, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:77
+; 		B_FRACTION.fAsWords.wordB |= (SPEXPM << 7);
+     fcc: 80 0e        	movlw	0x80
+     fce: 43 12        	iorwf	0x43, f, a
+     fd0: 7f 0e        	movlw	0x7f
+     fd2: 44 12        	iorwf	0x44, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:78
+; 		B_FRACTION.fAsBytes.d |= sign;
+     fd4: 51 50        	movf	0x51, w, a
+     fd6: 44 12        	iorwf	0x44, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:79
+; 		return b;
+     fd8: 41 c0 41 f0  	movff	0x41, 0x41
+     fdc: 42 c0 42 f0  	movff	0x42, 0x42
+     fe0: 43 c0 43 f0  	movff	0x43, 0x43
+     fe4: 44 c0 44 f0  	movff	0x44, 0x44
+     fe8: 35 ef 09 f0  	goto	0x126a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:83
+; 	if (!bexp) {
+     fec: 58 50        	movf	0x58, w, a
+     fee: d8 a4        	btfss	0xd8, 0x2, a
+     ff0: fc ef 07 f0  	goto	0xff8
+     ff4: fe ef 07 f0  	goto	0xffc
+     ff8: 08 ef 08 f0  	goto	0x1010
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:85
+; 		return b;
+     ffc: 00 0e        	movlw	0x0
+     ffe: 41 6e        	movwf	0x41, a
+    1000: 00 0e        	movlw	0x0
+    1002: 42 6e        	movwf	0x42, a
+    1004: 00 0e        	movlw	0x0
+    1006: 43 6e        	movwf	0x43, a
+    1008: 00 0e        	movlw	0x0
+    100a: 44 6e        	movwf	0x44, a
+    100c: 35 ef 09 f0  	goto	0x126a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:89
+; 	new_exp = bexp - aexp + 127;
+    1010: 59 50        	movf	0x59, w, a
+    1012: 58 c0 49 f0  	movff	0x58, 0x49
+    1016: 4a 6a        	clrf	0x4a, a
+    1018: 49 5e        	subwf	0x49, f, a
+    101a: 00 0e        	movlw	0x0
+    101c: 4a 5a        	subwfb	0x4a, f, a
+    101e: 7f 0e        	movlw	0x7f
+    1020: 49 24        	addwf	0x49, w, a
+    1022: 52 6e        	movwf	0x52, a
+    1024: 00 0e        	movlw	0x0
+    1026: 4a 20        	addwfc	0x4a, w, a
+    1028: 53 6e        	movwf	0x53, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:92
+; 	rem = (uint32_t)B_FRACTION.i;
+    102a: 41 c0 4d f0  	movff	0x41, 0x4d
+    102e: 42 c0 4e f0  	movff	0x42, 0x4e
+    1032: 43 c0 4f f0  	movff	0x43, 0x4f
+    1036: 44 c0 50 f0  	movff	0x44, 0x50
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:93
+; 	B_FRACTION.i = 0;
+    103a: 00 0e        	movlw	0x0
+    103c: 41 6e        	movwf	0x41, a
+    103e: 00 0e        	movlw	0x0
+    1040: 42 6e        	movwf	0x42, a
+    1042: 00 0e        	movlw	0x0
+    1044: 43 6e        	movwf	0x43, a
+    1046: 00 0e        	movlw	0x0
+    1048: 44 6e        	movwf	0x44, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:94
+; 	grs = 0;
+    104a: 00 0e        	movlw	0x0
+    104c: 54 6e        	movwf	0x54, a
+    104e: 00 0e        	movlw	0x0
+    1050: 55 6e        	movwf	0x55, a
+    1052: 00 0e        	movlw	0x0
+    1054: 56 6e        	movwf	0x56, a
+    1056: 00 0e        	movlw	0x0
+    1058: 57 6e        	movwf	0x57, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:96
+; 	aexp = 0;
+    105a: 59 6a        	clrf	0x59, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:97
+; 	while (aexp < 26) {
+    105c: 68 ef 08 f0  	goto	0x10d0
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:100
+; 		if (aexp) {
+    1060: 59 50        	movf	0x59, w, a
+    1062: d8 b4        	btfsc	0xd8, 0x2, a
+    1064: 36 ef 08 f0  	goto	0x106c
+    1068: 38 ef 08 f0  	goto	0x1070
+    106c: 4f ef 08 f0  	goto	0x109e
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:101
+; 			rem <<= 1;
+    1070: d8 90        	bcf	0xd8, 0x0, a
+    1072: 4d 36        	rlcf	0x4d, f, a
+    1074: 4e 36        	rlcf	0x4e, f, a
+    1076: 4f 36        	rlcf	0x4f, f, a
+    1078: 50 36        	rlcf	0x50, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:102
+; 			B_FRACTION.i <<= 1;
+    107a: d8 90        	bcf	0xd8, 0x0, a
+    107c: 41 36        	rlcf	0x41, f, a
+    107e: 42 36        	rlcf	0x42, f, a
+    1080: 43 36        	rlcf	0x43, f, a
+    1082: 44 36        	rlcf	0x44, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:103
+; 			if (grs & 0x80000000) {
+    1084: 57 ae        	btfss	0x57, 0x7, a
+    1086: 47 ef 08 f0  	goto	0x108e
+    108a: 49 ef 08 f0  	goto	0x1092
+    108e: 4a ef 08 f0  	goto	0x1094
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:104
+; 				B_FRACTION.i |= 0x1;
+    1092: 41 80        	bsf	0x41, 0x0, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:106
+; 			grs <<= 1;
+    1094: d8 90        	bcf	0xd8, 0x0, a
+    1096: 54 36        	rlcf	0x54, f, a
+    1098: 55 36        	rlcf	0x55, f, a
+    109a: 56 36        	rlcf	0x56, f, a
+    109c: 57 36        	rlcf	0x57, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:112
+; 		if (!(rem < A_FRACTION.i)) {
+    109e: 45 50        	movf	0x45, w, a
+    10a0: 4d 5c        	subwf	0x4d, w, a
+    10a2: 46 50        	movf	0x46, w, a
+    10a4: 4e 58        	subwfb	0x4e, w, a
+    10a6: 47 50        	movf	0x47, w, a
+    10a8: 4f 58        	subwfb	0x4f, w, a
+    10aa: 48 50        	movf	0x48, w, a
+    10ac: 50 58        	subwfb	0x50, w, a
+    10ae: d8 a0        	btfss	0xd8, 0x0, a
+    10b0: 5c ef 08 f0  	goto	0x10b8
+    10b4: 5e ef 08 f0  	goto	0x10bc
+    10b8: 67 ef 08 f0  	goto	0x10ce
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:115
+; 			grs |= 0x40000000;
+    10bc: 57 8c        	bsf	0x57, 0x6, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:116
+; 			rem -= (uint32_t)A_FRACTION.i;
+    10be: 45 50        	movf	0x45, w, a
+    10c0: 4d 5e        	subwf	0x4d, f, a
+    10c2: 46 50        	movf	0x46, w, a
+    10c4: 4e 5a        	subwfb	0x4e, f, a
+    10c6: 47 50        	movf	0x47, w, a
+    10c8: 4f 5a        	subwfb	0x4f, f, a
+    10ca: 48 50        	movf	0x48, w, a
+    10cc: 50 5a        	subwfb	0x50, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:118
+; 		++aexp;
+    10ce: 59 2a        	incf	0x59, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:119
+; 	}
+    10d0: 19 0e        	movlw	0x19
+    10d2: 59 64        	cpfsgt	0x59, a
+    10d4: 6e ef 08 f0  	goto	0x10dc
+    10d8: 70 ef 08 f0  	goto	0x10e0
+    10dc: 30 ef 08 f0  	goto	0x1060
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:122
+; 	if (rem) {
+    10e0: 4d 50        	movf	0x4d, w, a
+    10e2: 4e 10        	iorwf	0x4e, w, a
+    10e4: 4f 10        	iorwf	0x4f, w, a
+    10e6: 50 10        	iorwf	0x50, w, a
+    10e8: d8 b4        	btfsc	0xd8, 0x2, a
+    10ea: 79 ef 08 f0  	goto	0x10f2
+    10ee: 7b ef 08 f0  	goto	0x10f6
+    10f2: 93 ef 08 f0  	goto	0x1126
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:123
+; 		grs |= 1;
+    10f6: 54 80        	bsf	0x54, 0x0, a
+    10f8: 93 ef 08 f0  	goto	0x1126
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:128
+; 		B_FRACTION.i <<= 1;
+    10fc: d8 90        	bcf	0xd8, 0x0, a
+    10fe: 41 36        	rlcf	0x41, f, a
+    1100: 42 36        	rlcf	0x42, f, a
+    1102: 43 36        	rlcf	0x43, f, a
+    1104: 44 36        	rlcf	0x44, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:129
+; 		if (grs & 0x80000000) {
+    1106: 57 ae        	btfss	0x57, 0x7, a
+    1108: 88 ef 08 f0  	goto	0x1110
+    110c: 8a ef 08 f0  	goto	0x1114
+    1110: 8b ef 08 f0  	goto	0x1116
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:130
+; 			B_FRACTION.i |= 0x1;
+    1114: 41 80        	bsf	0x41, 0x0, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:132
+; 		grs <<= 1;
+    1116: d8 90        	bcf	0xd8, 0x0, a
+    1118: 54 36        	rlcf	0x54, f, a
+    111a: 55 36        	rlcf	0x55, f, a
+    111c: 56 36        	rlcf	0x56, f, a
+    111e: 57 36        	rlcf	0x57, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:133
+; 		--new_exp;
+    1120: 52 06        	decf	0x52, f, a
+    1122: d8 a0        	btfss	0xd8, 0x0, a
+    1124: 53 06        	decf	0x53, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:127
+; 	while (!(B_FRACTION.i & ((int32_t) 1 << SPFRCB))) {
+    1126: 43 ae        	btfss	0x43, 0x7, a
+    1128: 98 ef 08 f0  	goto	0x1130
+    112c: 9a ef 08 f0  	goto	0x1134
+    1130: 7e ef 08 f0  	goto	0x10fc
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:139
+; 	aexp = 0;
+    1134: 59 6a        	clrf	0x59, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:140
+; 	if (grs & ((uint32_t) 1 << 31)) {
+    1136: 57 ae        	btfss	0x57, 0x7, a
+    1138: a0 ef 08 f0  	goto	0x1140
+    113c: a2 ef 08 f0  	goto	0x1144
+    1140: c6 ef 08 f0  	goto	0x118c
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:141
+; 		if (grs & (((uint32_t) 1 << 31) - 1)) {
+    1144: ff 0e        	movlw	0xff
+    1146: 54 14        	andwf	0x54, w, a
+    1148: 49 6e        	movwf	0x49, a
+    114a: ff 0e        	movlw	0xff
+    114c: 55 14        	andwf	0x55, w, a
+    114e: 4a 6e        	movwf	0x4a, a
+    1150: ff 0e        	movlw	0xff
+    1152: 56 14        	andwf	0x56, w, a
+    1154: 4b 6e        	movwf	0x4b, a
+    1156: 7f 0e        	movlw	0x7f
+    1158: 57 14        	andwf	0x57, w, a
+    115a: 4c 6e        	movwf	0x4c, a
+    115c: 49 50        	movf	0x49, w, a
+    115e: 4a 10        	iorwf	0x4a, w, a
+    1160: 4b 10        	iorwf	0x4b, w, a
+    1162: 4c 10        	iorwf	0x4c, w, a
+    1164: d8 b4        	btfsc	0xd8, 0x2, a
+    1166: b7 ef 08 f0  	goto	0x116e
+    116a: b9 ef 08 f0  	goto	0x1172
+    116e: bd ef 08 f0  	goto	0x117a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:142
+; 			aexp = 1;
+    1172: 01 0e        	movlw	0x1
+    1174: 59 6e        	movwf	0x59, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:143
+; 		}
+    1176: c6 ef 08 f0  	goto	0x118c
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:145
+; 			if (B_FRACTION.i & 1) {
+    117a: 41 a0        	btfss	0x41, 0x0, a
+    117c: c2 ef 08 f0  	goto	0x1184
+    1180: c4 ef 08 f0  	goto	0x1188
+    1184: c6 ef 08 f0  	goto	0x118c
+    1188: b9 ef 08 f0  	goto	0x1172
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:150
+; 	if (aexp) {
+    118c: 59 50        	movf	0x59, w, a
+    118e: d8 b4        	btfsc	0xd8, 0x2, a
+    1190: cc ef 08 f0  	goto	0x1198
+    1194: ce ef 08 f0  	goto	0x119c
+    1198: f2 ef 08 f0  	goto	0x11e4
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:151
+; 		++B_FRACTION.i;
+    119c: 01 0e        	movlw	0x1
+    119e: 41 26        	addwf	0x41, f, a
+    11a0: 00 0e        	movlw	0x0
+    11a2: 42 22        	addwfc	0x42, f, a
+    11a4: 43 22        	addwfc	0x43, f, a
+    11a6: 44 22        	addwfc	0x44, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:152
+; 		if (B_FRACTION.i & ((int32_t) 1 << (SPFRCB + 1))) {
+    11a8: 44 a0        	btfss	0x44, 0x0, a
+    11aa: d9 ef 08 f0  	goto	0x11b2
+    11ae: db ef 08 f0  	goto	0x11b6
+    11b2: f2 ef 08 f0  	goto	0x11e4
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:153
+; 			B_FRACTION.i = B_FRACTION.i >> 1;
+    11b6: 41 c0 49 f0  	movff	0x41, 0x49
+    11ba: 42 c0 4a f0  	movff	0x42, 0x4a
+    11be: 43 c0 4b f0  	movff	0x43, 0x4b
+    11c2: 44 c0 4c f0  	movff	0x44, 0x4c
+    11c6: 4c 34        	rlcf	0x4c, w, a
+    11c8: 4c 32        	rrcf	0x4c, f, a
+    11ca: 4b 32        	rrcf	0x4b, f, a
+    11cc: 4a 32        	rrcf	0x4a, f, a
+    11ce: 49 32        	rrcf	0x49, f, a
+    11d0: 49 c0 41 f0  	movff	0x49, 0x41
+    11d4: 4a c0 42 f0  	movff	0x4a, 0x42
+    11d8: 4b c0 43 f0  	movff	0x4b, 0x43
+    11dc: 4c c0 44 f0  	movff	0x4c, 0x44
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:154
+; 			++new_exp;
+    11e0: 52 4a        	infsnz	0x52, f, a
+    11e2: 53 2a        	incf	0x53, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:159
+; 	if (!(new_exp < SPEXPM)) {
+    11e4: 53 be        	btfsc	0x53, 0x7, a
+    11e6: fd ef 08 f0  	goto	0x11fa
+    11ea: 53 50        	movf	0x53, w, a
+    11ec: 08 e1        	bnz	0x11fe
+    11ee: 52 28        	incf	0x52, w, a
+    11f0: d8 a0        	btfss	0xd8, 0x0, a
+    11f2: fd ef 08 f0  	goto	0x11fa
+    11f6: ff ef 08 f0  	goto	0x11fe
+    11fa: 0a ef 09 f0  	goto	0x1214
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:160
+; 		new_exp = SPEXPM;
+    11fe: 00 0e        	movlw	0x0
+    1200: 53 6e        	movwf	0x53, a
+    1202: 52 68        	setf	0x52, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:161
+; 		B_FRACTION.i = 0;
+    1204: 00 0e        	movlw	0x0
+    1206: 41 6e        	movwf	0x41, a
+    1208: 00 0e        	movlw	0x0
+    120a: 42 6e        	movwf	0x42, a
+    120c: 00 0e        	movlw	0x0
+    120e: 43 6e        	movwf	0x43, a
+    1210: 00 0e        	movlw	0x0
+    1212: 44 6e        	movwf	0x44, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:165
+; 	if (!(0 < new_exp)) {
+    1214: 53 be        	btfsc	0x53, 0x7, a
+    1216: 17 ef 09 f0  	goto	0x122e
+    121a: 53 50        	movf	0x53, w, a
+    121c: 06 e1        	bnz	0x122a
+    121e: 52 04        	decf	0x52, w, a
+    1220: d8 b0        	btfsc	0xd8, 0x0, a
+    1222: 15 ef 09 f0  	goto	0x122a
+    1226: 17 ef 09 f0  	goto	0x122e
+    122a: 23 ef 09 f0  	goto	0x1246
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:166
+; 		new_exp = 0;
+    122e: 53 6a        	clrf	0x53, a
+    1230: 00 0e        	movlw	0x0
+    1232: 52 6e        	movwf	0x52, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:167
+; 		B_FRACTION.i = 0;
+    1234: 00 0e        	movlw	0x0
+    1236: 41 6e        	movwf	0x41, a
+    1238: 00 0e        	movlw	0x0
+    123a: 42 6e        	movwf	0x42, a
+    123c: 00 0e        	movlw	0x0
+    123e: 43 6e        	movwf	0x43, a
+    1240: 00 0e        	movlw	0x0
+    1242: 44 6e        	movwf	0x44, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:169
+;                 sign = 0;
+    1244: 51 6a        	clrf	0x51, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:173
+; 	bexp = (unsigned char)new_exp;
+    1246: 52 c0 58 f0  	movff	0x52, 0x58
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:175
+; 	if (bexp & 0x1) {
+    124a: 58 a0        	btfss	0x58, 0x0, a
+    124c: 2a ef 09 f0  	goto	0x1254
+    1250: 2c ef 09 f0  	goto	0x1258
+    1254: 2f ef 09 f0  	goto	0x125e
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:176
+; 		B_FRACTION.fAsBytes.c |= 0x80;
+    1258: 43 8e        	bsf	0x43, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:177
+; 	}
+    125a: 30 ef 09 f0  	goto	0x1260
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:180
+; 		B_FRACTION.fAsBytes.c &= 0x7F;
+    125e: 43 9e        	bcf	0x43, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:182
+; 	B_FRACTION.fAsBytes.d = bexp >> 1;
+    1260: d8 90        	bcf	0xd8, 0x0, a
+    1262: 58 30        	rrcf	0x58, w, a
+    1264: 44 6e        	movwf	0x44, a
+    1266: ea ef 07 f0  	goto	0xfd4
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcdiv.c:185
+; }
+    126a: 12 00        	return
+
+0000126c <_calculatePwmSet>:
+; __ptext17():
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:143
+;     float left  = control->power - control->steering;
+    126c: 5a 50        	movf	0x5a, w, a
+    126e: d9 6e        	movwf	0xd9, a
+    1270: da 6a        	clrf	0xda, a
+    1272: de cf 39 f0  	movff	0xfde, 0x39
+    1276: de cf 3a f0  	movff	0xfde, 0x3a
+    127a: de cf 3b f0  	movff	0xfde, 0x3b
+    127e: de cf 3c f0  	movff	0xfde, 0x3c
+    1282: 5a 50        	movf	0x5a, w, a
+    1284: d9 6e        	movwf	0xd9, a
+    1286: da 6a        	clrf	0xda, a
+    1288: 04 0e        	movlw	0x4
+    128a: d9 26        	addwf	0xd9, f, a
+    128c: de cf 3d f0  	movff	0xfde, 0x3d
+    1290: de cf 3e f0  	movff	0xfde, 0x3e
+    1294: de cf 3f f0  	movff	0xfde, 0x3f
+    1298: de cf 40 f0  	movff	0xfde, 0x40
+    129c: 19 ec 12 f0  	call	0x2432
+    12a0: 39 c0 63 f0  	movff	0x39, 0x63
+    12a4: 3a c0 64 f0  	movff	0x3a, 0x64
+    12a8: 3b c0 65 f0  	movff	0x3b, 0x65
+    12ac: 3c c0 66 f0  	movff	0x3c, 0x66
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:144
+;     float right = control->power + control->steering;
+    12b0: 5a 50        	movf	0x5a, w, a
+    12b2: d9 6e        	movwf	0xd9, a
+    12b4: da 6a        	clrf	0xda, a
+    12b6: de cf 29 f0  	movff	0xfde, 0x29
+    12ba: de cf 2a f0  	movff	0xfde, 0x2a
+    12be: de cf 2b f0  	movff	0xfde, 0x2b
+    12c2: de cf 2c f0  	movff	0xfde, 0x2c
+    12c6: 5a 50        	movf	0x5a, w, a
+    12c8: d9 6e        	movwf	0xd9, a
+    12ca: da 6a        	clrf	0xda, a
+    12cc: 04 0e        	movlw	0x4
+    12ce: d9 26        	addwf	0xd9, f, a
+    12d0: de cf 2d f0  	movff	0xfde, 0x2d
+    12d4: de cf 2e f0  	movff	0xfde, 0x2e
+    12d8: de cf 2f f0  	movff	0xfde, 0x2f
+    12dc: de cf 30 f0  	movff	0xfde, 0x30
+    12e0: 01 ec 03 f0  	call	0x602
+    12e4: 29 c0 67 f0  	movff	0x29, 0x67
+    12e8: 2a c0 68 f0  	movff	0x2a, 0x68
+    12ec: 2b c0 69 f0  	movff	0x2b, 0x69
+    12f0: 2c c0 6a f0  	movff	0x2c, 0x6a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:147
+;     float max = fmaxf(fabsf(left), fabsf(right));
+    12f4: 63 c0 02 f0  	movff	0x63, 0x2
+    12f8: 64 c0 03 f0  	movff	0x64, 0x3
+    12fc: 65 c0 04 f0  	movff	0x65, 0x4
+    1300: 66 c0 05 f0  	movff	0x66, 0x5
+    1304: b4 ec 12 f0  	call	0x2568
+    1308: 02 c0 16 f0  	movff	0x2, 0x16
+    130c: 03 c0 17 f0  	movff	0x3, 0x17
+    1310: 04 c0 18 f0  	movff	0x4, 0x18
+    1314: 05 c0 19 f0  	movff	0x5, 0x19
+    1318: 67 c0 02 f0  	movff	0x67, 0x2
+    131c: 68 c0 03 f0  	movff	0x68, 0x3
+    1320: 69 c0 04 f0  	movff	0x69, 0x4
+    1324: 6a c0 05 f0  	movff	0x6a, 0x5
+    1328: b4 ec 12 f0  	call	0x2568
+    132c: 02 c0 1a f0  	movff	0x2, 0x1a
+    1330: 03 c0 1b f0  	movff	0x3, 0x1b
+    1334: 04 c0 1c f0  	movff	0x4, 0x1c
+    1338: 05 c0 1d f0  	movff	0x5, 0x1d
+    133c: bc ec 0d f0  	call	0x1b78
+    1340: 16 c0 5f f0  	movff	0x16, 0x5f
+    1344: 17 c0 60 f0  	movff	0x17, 0x60
+    1348: 18 c0 61 f0  	movff	0x18, 0x61
+    134c: 19 c0 62 f0  	movff	0x19, 0x62
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:149
+;     if (max > 1.0f)
+    1350: 00 0e        	movlw	0x0
+    1352: 0a 6e        	movwf	0xa, a
+    1354: 00 0e        	movlw	0x0
+    1356: 0b 6e        	movwf	0xb, a
+    1358: 80 0e        	movlw	0x80
+    135a: 0c 6e        	movwf	0xc, a
+    135c: 3f 0e        	movlw	0x3f
+    135e: 0d 6e        	movwf	0xd, a
+    1360: 5f c0 0e f0  	movff	0x5f, 0xe
+    1364: 60 c0 0f f0  	movff	0x60, 0xf
+    1368: 61 c0 10 f0  	movff	0x61, 0x10
+    136c: 62 c0 11 f0  	movff	0x62, 0x11
+    1370: 57 ec 0f f0  	call	0x1eae
+    1374: d8 b0        	btfsc	0xd8, 0x0, a
+    1376: bf ef 09 f0  	goto	0x137e
+    137a: c1 ef 09 f0  	goto	0x1382
+    137e: f5 ef 09 f0  	goto	0x13ea
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:151
+;         left  /= max;
+    1382: 63 c0 41 f0  	movff	0x63, 0x41
+    1386: 64 c0 42 f0  	movff	0x64, 0x42
+    138a: 65 c0 43 f0  	movff	0x65, 0x43
+    138e: 66 c0 44 f0  	movff	0x66, 0x44
+    1392: 5f c0 45 f0  	movff	0x5f, 0x45
+    1396: 60 c0 46 f0  	movff	0x60, 0x46
+    139a: 61 c0 47 f0  	movff	0x61, 0x47
+    139e: 62 c0 48 f0  	movff	0x62, 0x48
+    13a2: 6f ec 07 f0  	call	0xede
+    13a6: 41 c0 63 f0  	movff	0x41, 0x63
+    13aa: 42 c0 64 f0  	movff	0x42, 0x64
+    13ae: 43 c0 65 f0  	movff	0x43, 0x65
+    13b2: 44 c0 66 f0  	movff	0x44, 0x66
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:152
+;         right /= max;
+    13b6: 67 c0 41 f0  	movff	0x67, 0x41
+    13ba: 68 c0 42 f0  	movff	0x68, 0x42
+    13be: 69 c0 43 f0  	movff	0x69, 0x43
+    13c2: 6a c0 44 f0  	movff	0x6a, 0x44
+    13c6: 5f c0 45 f0  	movff	0x5f, 0x45
+    13ca: 60 c0 46 f0  	movff	0x60, 0x46
+    13ce: 61 c0 47 f0  	movff	0x61, 0x47
+    13d2: 62 c0 48 f0  	movff	0x62, 0x48
+    13d6: 6f ec 07 f0  	call	0xede
+    13da: 41 c0 67 f0  	movff	0x41, 0x67
+    13de: 42 c0 68 f0  	movff	0x42, 0x68
+    13e2: 43 c0 69 f0  	movff	0x43, 0x69
+    13e6: 44 c0 6a f0  	movff	0x44, 0x6a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:156
+;     uint8_t leftDir  = (left < 0.0f);
+    13ea: 66 be        	btfsc	0x66, 0x7, a
+    13ec: fa ef 09 f0  	goto	0x13f4
+    13f0: fd ef 09 f0  	goto	0x13fa
+    13f4: 01 0e        	movlw	0x1
+    13f6: fe ef 09 f0  	goto	0x13fc
+    13fa: 00 0e        	movlw	0x0
+    13fc: 5d 6e        	movwf	0x5d, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:157
+;     uint8_t rightDir = (right < 0.0f);
+    13fe: 6a be        	btfsc	0x6a, 0x7, a
+    1400: 04 ef 0a f0  	goto	0x1408
+    1404: 07 ef 0a f0  	goto	0x140e
+    1408: 01 0e        	movlw	0x1
+    140a: 08 ef 0a f0  	goto	0x1410
+    140e: 00 0e        	movlw	0x0
+    1410: 5e 6e        	movwf	0x5e, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:160
+;     if (leftDir == motors->leftDir)
+    1412: 5b 50        	movf	0x5b, w, a
+    1414: d9 6e        	movwf	0xd9, a
+    1416: da 6a        	clrf	0xda, a
+    1418: 04 0e        	movlw	0x4
+    141a: d9 26        	addwf	0xd9, f, a
+    141c: 5d 50        	movf	0x5d, w, a
+    141e: de 18        	xorwf	0xde, w, a
+    1420: d8 a4        	btfss	0xd8, 0x2, a
+    1422: 15 ef 0a f0  	goto	0x142a
+    1426: 17 ef 0a f0  	goto	0x142e
+    142a: 4c ef 0a f0  	goto	0x1498
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:162
+;         motors->motorPwmLeft = (uint8_t)(fabsf(left) * PR2);
+    142e: 5b 50        	movf	0x5b, w, a
+    1430: d9 6e        	movwf	0xd9, a
+    1432: da 6a        	clrf	0xda, a
+    1434: cb 50        	movf	0xcb, w, a
+    1436: 02 6e        	movwf	0x2, a
+    1438: 03 6a        	clrf	0x3, a
+    143a: 04 6a        	clrf	0x4, a
+    143c: 05 6a        	clrf	0x5, a
+    143e: 01 0e        	movlw	0x1
+    1440: e2 ec 0c f0  	call	0x19c4
+    1444: 02 c0 14 f0  	movff	0x2, 0x14
+    1448: 03 c0 15 f0  	movff	0x3, 0x15
+    144c: 04 c0 16 f0  	movff	0x4, 0x16
+    1450: 05 c0 17 f0  	movff	0x5, 0x17
+    1454: 63 c0 02 f0  	movff	0x63, 0x2
+    1458: 64 c0 03 f0  	movff	0x64, 0x3
+    145c: 65 c0 04 f0  	movff	0x65, 0x4
+    1460: 66 c0 05 f0  	movff	0x66, 0x5
+    1464: b4 ec 12 f0  	call	0x2568
+    1468: 02 c0 10 f0  	movff	0x2, 0x10
+    146c: 03 c0 11 f0  	movff	0x3, 0x11
+    1470: 04 c0 12 f0  	movff	0x4, 0x12
+    1474: 05 c0 13 f0  	movff	0x5, 0x13
+    1478: 5c ec 05 f0  	call	0xab8
+    147c: 10 c0 29 f0  	movff	0x10, 0x29
+    1480: 11 c0 2a f0  	movff	0x11, 0x2a
+    1484: 12 c0 2b f0  	movff	0x12, 0x2b
+    1488: 13 c0 2c f0  	movff	0x13, 0x2c
+    148c: d4 ec 0e f0  	call	0x1da8
+    1490: 29 50        	movf	0x29, w, a
+    1492: df 6e        	movwf	0xdf, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:163
+;     }
+    1494: 50 ef 0a f0  	goto	0x14a0
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:166
+;         motors->motorPwmLeft = 0;
+    1498: 5b 50        	movf	0x5b, w, a
+    149a: d9 6e        	movwf	0xd9, a
+    149c: da 6a        	clrf	0xda, a
+    149e: df 6a        	clrf	0xdf, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:170
+;     if (rightDir == motors->rightDir)
+    14a0: 5b 50        	movf	0x5b, w, a
+    14a2: d9 6e        	movwf	0xd9, a
+    14a4: da 6a        	clrf	0xda, a
+    14a6: 05 0e        	movlw	0x5
+    14a8: d9 26        	addwf	0xd9, f, a
+    14aa: 5e 50        	movf	0x5e, w, a
+    14ac: de 18        	xorwf	0xde, w, a
+    14ae: d8 a4        	btfss	0xd8, 0x2, a
+    14b0: 5c ef 0a f0  	goto	0x14b8
+    14b4: 5e ef 0a f0  	goto	0x14bc
+    14b8: 95 ef 0a f0  	goto	0x152a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:172
+;         motors->motorPwmRight = (uint8_t)(fabsf(right) * PR2);
+    14bc: 5b 50        	movf	0x5b, w, a
+    14be: d9 6e        	movwf	0xd9, a
+    14c0: da 6a        	clrf	0xda, a
+    14c2: 01 0e        	movlw	0x1
+    14c4: d9 26        	addwf	0xd9, f, a
+    14c6: cb 50        	movf	0xcb, w, a
+    14c8: 02 6e        	movwf	0x2, a
+    14ca: 03 6a        	clrf	0x3, a
+    14cc: 04 6a        	clrf	0x4, a
+    14ce: 05 6a        	clrf	0x5, a
+    14d0: 01 0e        	movlw	0x1
+    14d2: e2 ec 0c f0  	call	0x19c4
+    14d6: 02 c0 14 f0  	movff	0x2, 0x14
+    14da: 03 c0 15 f0  	movff	0x3, 0x15
+    14de: 04 c0 16 f0  	movff	0x4, 0x16
+    14e2: 05 c0 17 f0  	movff	0x5, 0x17
+    14e6: 67 c0 02 f0  	movff	0x67, 0x2
+    14ea: 68 c0 03 f0  	movff	0x68, 0x3
+    14ee: 69 c0 04 f0  	movff	0x69, 0x4
+    14f2: 6a c0 05 f0  	movff	0x6a, 0x5
+    14f6: b4 ec 12 f0  	call	0x2568
+    14fa: 02 c0 10 f0  	movff	0x2, 0x10
+    14fe: 03 c0 11 f0  	movff	0x3, 0x11
+    1502: 04 c0 12 f0  	movff	0x4, 0x12
+    1506: 05 c0 13 f0  	movff	0x5, 0x13
+    150a: 5c ec 05 f0  	call	0xab8
+    150e: 10 c0 29 f0  	movff	0x10, 0x29
+    1512: 11 c0 2a f0  	movff	0x11, 0x2a
+    1516: 12 c0 2b f0  	movff	0x12, 0x2b
+    151a: 13 c0 2c f0  	movff	0x13, 0x2c
+    151e: d4 ec 0e f0  	call	0x1da8
+    1522: 29 50        	movf	0x29, w, a
+    1524: df 6e        	movwf	0xdf, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:173
+;     }
+    1526: 9b ef 0a f0  	goto	0x1536
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:176
+;         motors->motorPwmRight = 0;
+    152a: 5b 50        	movf	0x5b, w, a
+    152c: d9 6e        	movwf	0xd9, a
+    152e: da 6a        	clrf	0xda, a
+    1530: 01 0e        	movlw	0x1
+    1532: d9 26        	addwf	0xd9, f, a
+    1534: df 6a        	clrf	0xdf, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:178
+; }
+    1536: 12 00        	return
+
+00001538 <_controlSystemHandler>:
+; _controlSystemHandler():
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:52
+;     TMR1 = TIM1_PERIOD;
+    1538: fc 0e        	movlw	0xfc
+    153a: cf 6e        	movwf	0xcf, a
+    153c: 18 0e        	movlw	0x18
+    153e: ce 6e        	movwf	0xce, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:54
+;     float manualPower = (((int16_t)measureResults[0])-512)/512.f;
+    1540: 00 0e        	movlw	0x0
+    1542: 00 01        	movlb	0x0
+    1544: 9a 25        	addwf	0x9a, w, b
+    1546: 72 6e        	movwf	0x72, a
+    1548: fe 0e        	movlw	0xfe
+    154a: 9b 21        	addwfc	0x9b, w, b
+    154c: 73 6e        	movwf	0x73, a
+    154e: 72 c0 02 f0  	movff	0x72, 0x2
+    1552: 73 c0 03 f0  	movff	0x73, 0x3
+    1556: 00 0e        	movlw	0x0
+    1558: 03 be        	btfsc	0x3, 0x7, a
+    155a: ff 0e        	movlw	0xff
+    155c: 04 6e        	movwf	0x4, a
+    155e: 05 6e        	movwf	0x5, a
+    1560: 01 0e        	movlw	0x1
+    1562: e2 ec 0c f0  	call	0x19c4
+    1566: 02 c0 41 f0  	movff	0x2, 0x41
+    156a: 03 c0 42 f0  	movff	0x3, 0x42
+    156e: 04 c0 43 f0  	movff	0x4, 0x43
+    1572: 05 c0 44 f0  	movff	0x5, 0x44
+    1576: 00 0e        	movlw	0x0
+    1578: 45 6e        	movwf	0x45, a
+    157a: 00 0e        	movlw	0x0
+    157c: 46 6e        	movwf	0x46, a
+    157e: 00 0e        	movlw	0x0
+    1580: 47 6e        	movwf	0x47, a
+    1582: 44 0e        	movlw	0x44
+    1584: 48 6e        	movwf	0x48, a
+    1586: 6f ec 07 f0  	call	0xede
+    158a: 41 c0 b6 f0  	movff	0x41, 0xb6
+    158e: 42 c0 b7 f0  	movff	0x42, 0xb7
+    1592: 43 c0 b8 f0  	movff	0x43, 0xb8
+    1596: 44 c0 b9 f0  	movff	0x44, 0xb9
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:55
+;     float manualSteering = (((int16_t)measureResults[1])-512)/512.f;
+    159a: 00 0e        	movlw	0x0
+    159c: 00 01        	movlb	0x0
+    159e: 9c 25        	addwf	0x9c, w, b
+    15a0: 72 6e        	movwf	0x72, a
+    15a2: fe 0e        	movlw	0xfe
+    15a4: 9d 21        	addwfc	0x9d, w, b
+    15a6: 73 6e        	movwf	0x73, a
+    15a8: 72 c0 02 f0  	movff	0x72, 0x2
+    15ac: 73 c0 03 f0  	movff	0x73, 0x3
+    15b0: 00 0e        	movlw	0x0
+    15b2: 03 be        	btfsc	0x3, 0x7, a
+    15b4: ff 0e        	movlw	0xff
+    15b6: 04 6e        	movwf	0x4, a
+    15b8: 05 6e        	movwf	0x5, a
+    15ba: 01 0e        	movlw	0x1
+    15bc: e2 ec 0c f0  	call	0x19c4
+    15c0: 02 c0 41 f0  	movff	0x2, 0x41
+    15c4: 03 c0 42 f0  	movff	0x3, 0x42
+    15c8: 04 c0 43 f0  	movff	0x4, 0x43
+    15cc: 05 c0 44 f0  	movff	0x5, 0x44
+    15d0: 00 0e        	movlw	0x0
+    15d2: 45 6e        	movwf	0x45, a
+    15d4: 00 0e        	movlw	0x0
+    15d6: 46 6e        	movwf	0x46, a
+    15d8: 00 0e        	movlw	0x0
+    15da: 47 6e        	movwf	0x47, a
+    15dc: 44 0e        	movlw	0x44
+    15de: 48 6e        	movwf	0x48, a
+    15e0: 6f ec 07 f0  	call	0xede
+    15e4: 41 c0 ba f0  	movff	0x41, 0xba
+    15e8: 42 c0 bb f0  	movff	0x42, 0xbb
+    15ec: 43 c0 bc f0  	movff	0x43, 0xbc
+    15f0: 44 c0 bd f0  	movff	0x44, 0xbd
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:57
+;     if(fabsf(manualPower)>0.2||fabsf(manualSteering)>0.2){   // Ручное управление
+    15f4: cd 0e        	movlw	0xcd
+    15f6: 0a 6e        	movwf	0xa, a
+    15f8: cc 0e        	movlw	0xcc
+    15fa: 0b 6e        	movwf	0xb, a
+    15fc: 4c 0e        	movlw	0x4c
+    15fe: 0c 6e        	movwf	0xc, a
+    1600: 3e 0e        	movlw	0x3e
+    1602: 0d 6e        	movwf	0xd, a
+    1604: b6 c0 02 f0  	movff	0xb6, 0x2
+    1608: b7 c0 03 f0  	movff	0xb7, 0x3
+    160c: b8 c0 04 f0  	movff	0xb8, 0x4
+    1610: b9 c0 05 f0  	movff	0xb9, 0x5
+    1614: b4 ec 12 f0  	call	0x2568
+    1618: 02 c0 0e f0  	movff	0x2, 0xe
+    161c: 03 c0 0f f0  	movff	0x3, 0xf
+    1620: 04 c0 10 f0  	movff	0x4, 0x10
+    1624: 05 c0 11 f0  	movff	0x5, 0x11
+    1628: 57 ec 0f f0  	call	0x1eae
+    162c: d8 a0        	btfss	0xd8, 0x0, a
+    162e: 1b ef 0b f0  	goto	0x1636
+    1632: 1d ef 0b f0  	goto	0x163a
+    1636: 40 ef 0b f0  	goto	0x1680
+    163a: cd 0e        	movlw	0xcd
+    163c: 0a 6e        	movwf	0xa, a
+    163e: cc 0e        	movlw	0xcc
+    1640: 0b 6e        	movwf	0xb, a
+    1642: 4c 0e        	movlw	0x4c
+    1644: 0c 6e        	movwf	0xc, a
+    1646: 3e 0e        	movlw	0x3e
+    1648: 0d 6e        	movwf	0xd, a
+    164a: ba c0 02 f0  	movff	0xba, 0x2
+    164e: bb c0 03 f0  	movff	0xbb, 0x3
+    1652: bc c0 04 f0  	movff	0xbc, 0x4
+    1656: bd c0 05 f0  	movff	0xbd, 0x5
+    165a: b4 ec 12 f0  	call	0x2568
+    165e: 02 c0 0e f0  	movff	0x2, 0xe
+    1662: 03 c0 0f f0  	movff	0x3, 0xf
+    1666: 04 c0 10 f0  	movff	0x4, 0x10
+    166a: 05 c0 11 f0  	movff	0x5, 0x11
+    166e: 57 ec 0f f0  	call	0x1eae
+    1672: d8 b0        	btfsc	0xd8, 0x0, a
+    1674: 3e ef 0b f0  	goto	0x167c
+    1678: 40 ef 0b f0  	goto	0x1680
+    167c: 52 ef 0b f0  	goto	0x16a4
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:58
+;         control.power = manualPower;
+    1680: b6 c0 a4 f0  	movff	0xb6, 0xa4
+    1684: b7 c0 a5 f0  	movff	0xb7, 0xa5
+    1688: b8 c0 a6 f0  	movff	0xb8, 0xa6
+    168c: b9 c0 a7 f0  	movff	0xb9, 0xa7
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:59
+;         control.steering = manualSteering;
+    1690: ba c0 a8 f0  	movff	0xba, 0xa8
+    1694: bb c0 a9 f0  	movff	0xbb, 0xa9
+    1698: bc c0 aa f0  	movff	0xbc, 0xaa
+    169c: bd c0 ab f0  	movff	0xbd, 0xab
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:61
+;         return;
+    16a0: ec ef 0b f0  	goto	0x17d8
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:64
+;     lineDetector_t line = getLine(measureResults);
+    16a4: 9a 0e        	movlw	0x9a
+    16a6: 02 6e        	movwf	0x2, a
+    16a8: 03 ec 11 f0  	call	0x2206
+    16ac: 20 ee be f0  	lfsr	0x2, 0xbe
+    16b0: 05 0e        	movlw	0x5
+    16b2: eb cf db ff  	movff	0xfeb, 0xfdb
+    16b6: e8 06        	decf	0xe8, f, a
+    16b8: fc e2        	bc	0x18b2
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:66
+;     if(line.leftSensor >1000 && line.middleSensor > 1000 && line.rightSensor > 1000){
+    16ba: e9 0e        	movlw	0xe9
+    16bc: 00 01        	movlb	0x0
+    16be: be 5d        	subwf	0xbe, w, b
+    16c0: 03 0e        	movlw	0x3
+    16c2: bf 59        	subwfb	0xbf, w, b
+    16c4: d8 a0        	btfss	0xd8, 0x0, a
+    16c6: 67 ef 0b f0  	goto	0x16ce
+    16ca: 69 ef 0b f0  	goto	0x16d2
+    16ce: 8f ef 0b f0  	goto	0x171e
+    16d2: e9 0e        	movlw	0xe9
+    16d4: c0 5d        	subwf	0xc0, w, b
+    16d6: 03 0e        	movlw	0x3
+    16d8: c1 59        	subwfb	0xc1, w, b
+    16da: d8 a0        	btfss	0xd8, 0x0, a
+    16dc: 72 ef 0b f0  	goto	0x16e4
+    16e0: 74 ef 0b f0  	goto	0x16e8
+    16e4: 8f ef 0b f0  	goto	0x171e
+    16e8: e9 0e        	movlw	0xe9
+    16ea: c2 5d        	subwf	0xc2, w, b
+    16ec: 03 0e        	movlw	0x3
+    16ee: c3 59        	subwfb	0xc3, w, b
+    16f0: d8 a0        	btfss	0xd8, 0x0, a
+    16f2: 7d ef 0b f0  	goto	0x16fa
+    16f6: 7f ef 0b f0  	goto	0x16fe
+    16fa: 8f ef 0b f0  	goto	0x171e
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:67
+;         control.steering = -1;
+    16fe: 00 0e        	movlw	0x0
+    1700: a8 6f        	movwf	0xa8, b
+    1702: 00 0e        	movlw	0x0
+    1704: a9 6f        	movwf	0xa9, b
+    1706: 80 0e        	movlw	0x80
+    1708: aa 6f        	movwf	0xaa, b
+    170a: bf 0e        	movlw	0xbf
+    170c: ab 6f        	movwf	0xab, b
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:68
+;         control.power = 0;
+    170e: 00 0e        	movlw	0x0
+    1710: a4 6f        	movwf	0xa4, b
+    1712: 00 0e        	movlw	0x0
+    1714: a5 6f        	movwf	0xa5, b
+    1716: 00 0e        	movlw	0x0
+    1718: a6 6f        	movwf	0xa6, b
+    171a: 00 0e        	movlw	0x0
+    171c: a7 6f        	movwf	0xa7, b
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:71
+;     float angError = line.rightSensor - line.leftSensor;
+    171e: be 51        	movf	0xbe, w, b
+    1720: c2 5d        	subwf	0xc2, w, b
+    1722: 72 6e        	movwf	0x72, a
+    1724: bf 51        	movf	0xbf, w, b
+    1726: c3 59        	subwfb	0xc3, w, b
+    1728: 73 6e        	movwf	0x73, a
+    172a: 72 c0 02 f0  	movff	0x72, 0x2
+    172e: 73 c0 03 f0  	movff	0x73, 0x3
+    1732: 04 6a        	clrf	0x4, a
+    1734: 05 6a        	clrf	0x5, a
+    1736: 00 0e        	movlw	0x0
+    1738: e2 ec 0c f0  	call	0x19c4
+    173c: 02 c0 b2 f0  	movff	0x2, 0xb2
+    1740: 03 c0 b3 f0  	movff	0x3, 0xb3
+    1744: 04 c0 b4 f0  	movff	0x4, 0xb4
+    1748: 05 c0 b5 f0  	movff	0x5, 0xb5
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:74
+;     control.steering = angularVelPid(0, angError);
+    174c: 00 0e        	movlw	0x0
+    174e: 5a 6e        	movwf	0x5a, a
+    1750: 00 0e        	movlw	0x0
+    1752: 5b 6e        	movwf	0x5b, a
+    1754: 00 0e        	movlw	0x0
+    1756: 5c 6e        	movwf	0x5c, a
+    1758: 00 0e        	movlw	0x0
+    175a: 5d 6e        	movwf	0x5d, a
+    175c: b2 c0 5e f0  	movff	0xb2, 0x5e
+    1760: b3 c0 5f f0  	movff	0xb3, 0x5f
+    1764: b4 c0 60 f0  	movff	0xb4, 0x60
+    1768: b5 c0 61 f0  	movff	0xb5, 0x61
+    176c: ed ec 0b f0  	call	0x17da
+    1770: 5a c0 a8 f0  	movff	0x5a, 0xa8
+    1774: 5b c0 a9 f0  	movff	0x5b, 0xa9
+    1778: 5c c0 aa f0  	movff	0x5c, 0xaa
+    177c: 5d c0 ab f0  	movff	0x5d, 0xab
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:76
+;     control.power = (1024-line.middleSensor)/1024.f;
+    1780: 00 0e        	movlw	0x0
+    1782: 72 6e        	movwf	0x72, a
+    1784: 04 0e        	movlw	0x4
+    1786: 73 6e        	movwf	0x73, a
+    1788: 00 01        	movlb	0x0
+    178a: c0 51        	movf	0xc0, w, b
+    178c: 72 5e        	subwf	0x72, f, a
+    178e: c1 51        	movf	0xc1, w, b
+    1790: 73 5a        	subwfb	0x73, f, a
+    1792: 72 c0 02 f0  	movff	0x72, 0x2
+    1796: 73 c0 03 f0  	movff	0x73, 0x3
+    179a: 04 6a        	clrf	0x4, a
+    179c: 05 6a        	clrf	0x5, a
+    179e: 00 0e        	movlw	0x0
+    17a0: e2 ec 0c f0  	call	0x19c4
+    17a4: 02 c0 41 f0  	movff	0x2, 0x41
+    17a8: 03 c0 42 f0  	movff	0x3, 0x42
+    17ac: 04 c0 43 f0  	movff	0x4, 0x43
+    17b0: 05 c0 44 f0  	movff	0x5, 0x44
+    17b4: 00 0e        	movlw	0x0
+    17b6: 45 6e        	movwf	0x45, a
+    17b8: 00 0e        	movlw	0x0
+    17ba: 46 6e        	movwf	0x46, a
+    17bc: 80 0e        	movlw	0x80
+    17be: 47 6e        	movwf	0x47, a
+    17c0: 44 0e        	movlw	0x44
+    17c2: 48 6e        	movwf	0x48, a
+    17c4: 6f ec 07 f0  	call	0xede
+    17c8: 41 c0 a4 f0  	movff	0x41, 0xa4
+    17cc: 42 c0 a5 f0  	movff	0x42, 0xa5
+    17d0: 43 c0 a6 f0  	movff	0x43, 0xa6
+    17d4: 44 c0 a7 f0  	movff	0x44, 0xa7
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:77
+; }
+    17d8: 12 00        	return
+
+000017da <_angularVelPid>:
+; __ptext29():
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:32
+;     float err = set-value;
+    17da: 5a c0 39 f0  	movff	0x5a, 0x39
+    17de: 5b c0 3a f0  	movff	0x5b, 0x3a
+    17e2: 5c c0 3b f0  	movff	0x5c, 0x3b
+    17e6: 5d c0 3c f0  	movff	0x5d, 0x3c
+    17ea: 5e c0 3d f0  	movff	0x5e, 0x3d
+    17ee: 5f c0 3e f0  	movff	0x5f, 0x3e
+    17f2: 60 c0 3f f0  	movff	0x60, 0x3f
+    17f6: 61 c0 40 f0  	movff	0x61, 0x40
+    17fa: 19 ec 12 f0  	call	0x2432
+    17fe: 39 c0 6e f0  	movff	0x39, 0x6e
+    1802: 3a c0 6f f0  	movff	0x3a, 0x6f
+    1806: 3b c0 70 f0  	movff	0x3b, 0x70
+    180a: 3c c0 71 f0  	movff	0x3c, 0x71
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:33
+;     float p = err * ANG_P;
+    180e: 6e c0 10 f0  	movff	0x6e, 0x10
+    1812: 6f c0 11 f0  	movff	0x6f, 0x11
+    1816: 70 c0 12 f0  	movff	0x70, 0x12
+    181a: 71 c0 13 f0  	movff	0x71, 0x13
+    181e: 00 0e        	movlw	0x0
+    1820: 14 6e        	movwf	0x14, a
+    1822: 00 0e        	movlw	0x0
+    1824: 15 6e        	movwf	0x15, a
+    1826: 80 0e        	movlw	0x80
+    1828: 16 6e        	movwf	0x16, a
+    182a: 3f 0e        	movlw	0x3f
+    182c: 17 6e        	movwf	0x17, a
+    182e: 5c ec 05 f0  	call	0xab8
+    1832: 10 c0 62 f0  	movff	0x10, 0x62
+    1836: 11 c0 63 f0  	movff	0x11, 0x63
+    183a: 12 c0 64 f0  	movff	0x12, 0x64
+    183e: 13 c0 65 f0  	movff	0x13, 0x65
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:34
+;     angI +=  err * DT + angI;
+    1842: 96 c0 2d f0  	movff	0x96, 0x2d
+    1846: 97 c0 2e f0  	movff	0x97, 0x2e
+    184a: 98 c0 2f f0  	movff	0x98, 0x2f
+    184e: 99 c0 30 f0  	movff	0x99, 0x30
+    1852: 6f 0e        	movlw	0x6f
+    1854: 14 6e        	movwf	0x14, a
+    1856: 12 0e        	movlw	0x12
+    1858: 15 6e        	movwf	0x15, a
+    185a: 83 0e        	movlw	0x83
+    185c: 16 6e        	movwf	0x16, a
+    185e: 3a 0e        	movlw	0x3a
+    1860: 17 6e        	movwf	0x17, a
+    1862: 6e c0 10 f0  	movff	0x6e, 0x10
+    1866: 6f c0 11 f0  	movff	0x6f, 0x11
+    186a: 70 c0 12 f0  	movff	0x70, 0x12
+    186e: 71 c0 13 f0  	movff	0x71, 0x13
+    1872: 5c ec 05 f0  	call	0xab8
+    1876: 10 c0 29 f0  	movff	0x10, 0x29
+    187a: 11 c0 2a f0  	movff	0x11, 0x2a
+    187e: 12 c0 2b f0  	movff	0x12, 0x2b
+    1882: 13 c0 2c f0  	movff	0x13, 0x2c
+    1886: 01 ec 03 f0  	call	0x602
+    188a: 29 c0 6a f0  	movff	0x29, 0x6a
+    188e: 2a c0 6b f0  	movff	0x2a, 0x6b
+    1892: 2b c0 6c f0  	movff	0x2b, 0x6c
+    1896: 2c c0 6d f0  	movff	0x2c, 0x6d
+    189a: 96 c0 29 f0  	movff	0x96, 0x29
+    189e: 97 c0 2a f0  	movff	0x97, 0x2a
+    18a2: 98 c0 2b f0  	movff	0x98, 0x2b
+    18a6: 99 c0 2c f0  	movff	0x99, 0x2c
+    18aa: 6a c0 2d f0  	movff	0x6a, 0x2d
+    18ae: 6b c0 2e f0  	movff	0x6b, 0x2e
+    18b2: 6c c0 2f f0  	movff	0x6c, 0x2f
+    18b6: 6d c0 30 f0  	movff	0x6d, 0x30
+    18ba: 01 ec 03 f0  	call	0x602
+    18be: 29 c0 96 f0  	movff	0x29, 0x96
+    18c2: 2a c0 97 f0  	movff	0x2a, 0x97
+    18c6: 2b c0 98 f0  	movff	0x2b, 0x98
+    18ca: 2c c0 99 f0  	movff	0x2c, 0x99
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:35
+;     float d = (err-lastAngErr)/DT * ANG_D;
+    18ce: 6f 0e        	movlw	0x6f
+    18d0: 45 6e        	movwf	0x45, a
+    18d2: 12 0e        	movlw	0x12
+    18d4: 46 6e        	movwf	0x46, a
+    18d6: 83 0e        	movlw	0x83
+    18d8: 47 6e        	movwf	0x47, a
+    18da: 3a 0e        	movlw	0x3a
+    18dc: 48 6e        	movwf	0x48, a
+    18de: 92 c0 3d f0  	movff	0x92, 0x3d
+    18e2: 93 c0 3e f0  	movff	0x93, 0x3e
+    18e6: 94 c0 3f f0  	movff	0x94, 0x3f
+    18ea: 95 c0 40 f0  	movff	0x95, 0x40
+    18ee: 6e c0 39 f0  	movff	0x6e, 0x39
+    18f2: 6f c0 3a f0  	movff	0x6f, 0x3a
+    18f6: 70 c0 3b f0  	movff	0x70, 0x3b
+    18fa: 71 c0 3c f0  	movff	0x71, 0x3c
+    18fe: 19 ec 12 f0  	call	0x2432
+    1902: 39 c0 41 f0  	movff	0x39, 0x41
+    1906: 3a c0 42 f0  	movff	0x3a, 0x42
+    190a: 3b c0 43 f0  	movff	0x3b, 0x43
+    190e: 3c c0 44 f0  	movff	0x3c, 0x44
+    1912: 6f ec 07 f0  	call	0xede
+    1916: 41 c0 10 f0  	movff	0x41, 0x10
+    191a: 42 c0 11 f0  	movff	0x42, 0x11
+    191e: 43 c0 12 f0  	movff	0x43, 0x12
+    1922: 44 c0 13 f0  	movff	0x44, 0x13
+    1926: 00 0e        	movlw	0x0
+    1928: 14 6e        	movwf	0x14, a
+    192a: 00 0e        	movlw	0x0
+    192c: 15 6e        	movwf	0x15, a
+    192e: 00 0e        	movlw	0x0
+    1930: 16 6e        	movwf	0x16, a
+    1932: 00 0e        	movlw	0x0
+    1934: 17 6e        	movwf	0x17, a
+    1936: 5c ec 05 f0  	call	0xab8
+    193a: 10 c0 66 f0  	movff	0x10, 0x66
+    193e: 11 c0 67 f0  	movff	0x11, 0x67
+    1942: 12 c0 68 f0  	movff	0x12, 0x68
+    1946: 13 c0 69 f0  	movff	0x13, 0x69
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:36
+;     lastAngErr = err;
+    194a: 6e c0 92 f0  	movff	0x6e, 0x92
+    194e: 6f c0 93 f0  	movff	0x6f, 0x93
+    1952: 70 c0 94 f0  	movff	0x70, 0x94
+    1956: 71 c0 95 f0  	movff	0x71, 0x95
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:38
+;     return p+angI+d;
+    195a: 96 c0 2d f0  	movff	0x96, 0x2d
+    195e: 97 c0 2e f0  	movff	0x97, 0x2e
+    1962: 98 c0 2f f0  	movff	0x98, 0x2f
+    1966: 99 c0 30 f0  	movff	0x99, 0x30
+    196a: 62 c0 29 f0  	movff	0x62, 0x29
+    196e: 63 c0 2a f0  	movff	0x63, 0x2a
+    1972: 64 c0 2b f0  	movff	0x64, 0x2b
+    1976: 65 c0 2c f0  	movff	0x65, 0x2c
+    197a: 01 ec 03 f0  	call	0x602
+    197e: 29 c0 6a f0  	movff	0x29, 0x6a
+    1982: 2a c0 6b f0  	movff	0x2a, 0x6b
+    1986: 2b c0 6c f0  	movff	0x2b, 0x6c
+    198a: 2c c0 6d f0  	movff	0x2c, 0x6d
+    198e: 6a c0 29 f0  	movff	0x6a, 0x29
+    1992: 6b c0 2a f0  	movff	0x6b, 0x2a
+    1996: 6c c0 2b f0  	movff	0x6c, 0x2b
+    199a: 6d c0 2c f0  	movff	0x6d, 0x2c
+    199e: 66 c0 2d f0  	movff	0x66, 0x2d
+    19a2: 67 c0 2e f0  	movff	0x67, 0x2e
+    19a6: 68 c0 2f f0  	movff	0x68, 0x2f
+    19aa: 69 c0 30 f0  	movff	0x69, 0x30
+    19ae: 01 ec 03 f0  	call	0x602
+    19b2: 29 c0 5a f0  	movff	0x29, 0x5a
+    19b6: 2a c0 5b f0  	movff	0x2a, 0x5b
+    19ba: 2b c0 5c f0  	movff	0x2b, 0x5c
+    19be: 2c c0 5d f0  	movff	0x2c, 0x5d
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:39
+; }
+    19c2: 12 00        	return
+
+000019c4 <__ptext34>:
+; __end_of_angularVelPid():
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:10
+; __xxtofl(unsigned char sign, signed long val)
+    19c4: 0a 6e        	movwf	0xa, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:15
+; 	if(sign && val < 0) {
+    19c6: 0a 50        	movf	0xa, w, a
+    19c8: d8 b4        	btfsc	0xd8, 0x2, a
+    19ca: e9 ef 0c f0  	goto	0x19d2
+    19ce: eb ef 0c f0  	goto	0x19d6
+    19d2: 0d ef 0d f0  	goto	0x1a1a
+    19d6: 05 be        	btfsc	0x5, 0x7, a
+    19d8: f2 ef 0c f0  	goto	0x19e4
+    19dc: f0 ef 0c f0  	goto	0x19e0
+    19e0: 0d ef 0d f0  	goto	0x1a1a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:16
+; 		arg = (unsigned long) -val;
+    19e4: 02 c0 06 f0  	movff	0x2, 0x6
+    19e8: 03 c0 07 f0  	movff	0x3, 0x7
+    19ec: 04 c0 08 f0  	movff	0x4, 0x8
+    19f0: 05 c0 09 f0  	movff	0x5, 0x9
+    19f4: 06 1e        	comf	0x6, f, a
+    19f6: 07 1e        	comf	0x7, f, a
+    19f8: 08 1e        	comf	0x8, f, a
+    19fa: 09 1e        	comf	0x9, f, a
+    19fc: 06 2a        	incf	0x6, f, a
+    19fe: 00 0e        	movlw	0x0
+    1a00: 07 22        	addwfc	0x7, f, a
+    1a02: 08 22        	addwfc	0x8, f, a
+    1a04: 09 22        	addwfc	0x9, f, a
+    1a06: 06 c0 0c f0  	movff	0x6, 0xc
+    1a0a: 07 c0 0d f0  	movff	0x7, 0xd
+    1a0e: 08 c0 0e f0  	movff	0x8, 0xe
+    1a12: 09 c0 0f f0  	movff	0x9, 0xf
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:17
+; 	}
+    1a16: 15 ef 0d f0  	goto	0x1a2a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:19
+; 		arg = (unsigned long) val;
+    1a1a: 02 c0 0c f0  	movff	0x2, 0xc
+    1a1e: 03 c0 0d f0  	movff	0x3, 0xd
+    1a22: 04 c0 0e f0  	movff	0x4, 0xe
+    1a26: 05 c0 0f f0  	movff	0x5, 0xf
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:21
+; 	if(val == 0)
+    1a2a: 02 50        	movf	0x2, w, a
+    1a2c: 03 10        	iorwf	0x3, w, a
+    1a2e: 04 10        	iorwf	0x4, w, a
+    1a30: 05 10        	iorwf	0x5, w, a
+    1a32: d8 a4        	btfss	0xd8, 0x2, a
+    1a34: 1e ef 0d f0  	goto	0x1a3c
+    1a38: 20 ef 0d f0  	goto	0x1a40
+    1a3c: 2a ef 0d f0  	goto	0x1a54
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:22
+; 		return 0.0;
+    1a40: 00 0e        	movlw	0x0
+    1a42: 02 6e        	movwf	0x2, a
+    1a44: 00 0e        	movlw	0x0
+    1a46: 03 6e        	movwf	0x3, a
+    1a48: 00 0e        	movlw	0x0
+    1a4a: 04 6e        	movwf	0x4, a
+    1a4c: 00 0e        	movlw	0x0
+    1a4e: 05 6e        	movwf	0x5, a
+    1a50: bb ef 0d f0  	goto	0x1b76
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:23
+; 	exp = (127 + 23);
+    1a54: 96 0e        	movlw	0x96
+    1a56: 0b 6e        	movwf	0xb, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:24
+; 	while(arg & ~0x1FFFFFFUL) {
+    1a58: 34 ef 0d f0  	goto	0x1a68
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:25
+; 		++exp;
+    1a5c: 0b 2a        	incf	0xb, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:26
+; 		arg >>= 1;
+    1a5e: d8 90        	bcf	0xd8, 0x0, a
+    1a60: 0f 32        	rrcf	0xf, f, a
+    1a62: 0e 32        	rrcf	0xe, f, a
+    1a64: 0d 32        	rrcf	0xd, f, a
+    1a66: 0c 32        	rrcf	0xc, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:24
+; 	while(arg & ~0x1FFFFFFUL) {
+    1a68: 00 0e        	movlw	0x0
+    1a6a: 0c 14        	andwf	0xc, w, a
+    1a6c: 06 6e        	movwf	0x6, a
+    1a6e: 00 0e        	movlw	0x0
+    1a70: 0d 14        	andwf	0xd, w, a
+    1a72: 07 6e        	movwf	0x7, a
+    1a74: 00 0e        	movlw	0x0
+    1a76: 0e 14        	andwf	0xe, w, a
+    1a78: 08 6e        	movwf	0x8, a
+    1a7a: fe 0e        	movlw	0xfe
+    1a7c: 0f 14        	andwf	0xf, w, a
+    1a7e: 09 6e        	movwf	0x9, a
+    1a80: 06 50        	movf	0x6, w, a
+    1a82: 07 10        	iorwf	0x7, w, a
+    1a84: 08 10        	iorwf	0x8, w, a
+    1a86: 09 10        	iorwf	0x9, w, a
+    1a88: d8 a4        	btfss	0xd8, 0x2, a
+    1a8a: 49 ef 0d f0  	goto	0x1a92
+    1a8e: 4b ef 0d f0  	goto	0x1a96
+    1a92: 2e ef 0d f0  	goto	0x1a5c
+    1a96: 59 ef 0d f0  	goto	0x1ab2
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:29
+; 		++exp;
+    1a9a: 0b 2a        	incf	0xb, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:30
+; 		++arg;
+    1a9c: 01 0e        	movlw	0x1
+    1a9e: 0c 26        	addwf	0xc, f, a
+    1aa0: 00 0e        	movlw	0x0
+    1aa2: 0d 22        	addwfc	0xd, f, a
+    1aa4: 0e 22        	addwfc	0xe, f, a
+    1aa6: 0f 22        	addwfc	0xf, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:31
+; 		arg >>= 1;
+    1aa8: d8 90        	bcf	0xd8, 0x0, a
+    1aaa: 0f 32        	rrcf	0xf, f, a
+    1aac: 0e 32        	rrcf	0xe, f, a
+    1aae: 0d 32        	rrcf	0xd, f, a
+    1ab0: 0c 32        	rrcf	0xc, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:32
+; 	}
+    1ab2: 00 0e        	movlw	0x0
+    1ab4: 0c 14        	andwf	0xc, w, a
+    1ab6: 06 6e        	movwf	0x6, a
+    1ab8: 00 0e        	movlw	0x0
+    1aba: 0d 14        	andwf	0xd, w, a
+    1abc: 07 6e        	movwf	0x7, a
+    1abe: 00 0e        	movlw	0x0
+    1ac0: 0e 14        	andwf	0xe, w, a
+    1ac2: 08 6e        	movwf	0x8, a
+    1ac4: ff 0e        	movlw	0xff
+    1ac6: 0f 14        	andwf	0xf, w, a
+    1ac8: 09 6e        	movwf	0x9, a
+    1aca: 06 50        	movf	0x6, w, a
+    1acc: 07 10        	iorwf	0x7, w, a
+    1ace: 08 10        	iorwf	0x8, w, a
+    1ad0: 09 10        	iorwf	0x9, w, a
+    1ad2: d8 a4        	btfss	0xd8, 0x2, a
+    1ad4: 6e ef 0d f0  	goto	0x1adc
+    1ad8: 70 ef 0d f0  	goto	0x1ae0
+    1adc: 4d ef 0d f0  	goto	0x1a9a
+    1ae0: 78 ef 0d f0  	goto	0x1af0
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:34
+; 		--exp;
+    1ae4: 0b 06        	decf	0xb, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:35
+; 		arg <<= 1;
+    1ae6: d8 90        	bcf	0xd8, 0x0, a
+    1ae8: 0c 36        	rlcf	0xc, f, a
+    1aea: 0d 36        	rlcf	0xd, f, a
+    1aec: 0e 36        	rlcf	0xe, f, a
+    1aee: 0f 36        	rlcf	0xf, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:33
+; 	while(!(arg & 0x800000UL) && exp > 1) {
+    1af0: 0e be        	btfsc	0xe, 0x7, a
+    1af2: 7d ef 0d f0  	goto	0x1afa
+    1af6: 7f ef 0d f0  	goto	0x1afe
+    1afa: 87 ef 0d f0  	goto	0x1b0e
+    1afe: 02 0e        	movlw	0x2
+    1b00: 0b 60        	cpfslt	0xb, a
+    1b02: 85 ef 0d f0  	goto	0x1b0a
+    1b06: 87 ef 0d f0  	goto	0x1b0e
+    1b0a: 72 ef 0d f0  	goto	0x1ae4
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:37
+; 	if(!(exp & 1))
+    1b0e: 0b b0        	btfsc	0xb, 0x0, a
+    1b10: 8c ef 0d f0  	goto	0x1b18
+    1b14: 8e ef 0d f0  	goto	0x1b1c
+    1b18: 8f ef 0d f0  	goto	0x1b1e
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:38
+; 		arg &= ~0x800000UL;
+    1b1c: 0e 9e        	bcf	0xe, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:39
+; 	exp >>= 1;
+    1b1e: d8 90        	bcf	0xd8, 0x0, a
+    1b20: 0b 32        	rrcf	0xb, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:40
+; 	arg |= (unsigned long)exp << 24;
+    1b22: 0b c0 06 f0  	movff	0xb, 0x6
+    1b26: 07 6a        	clrf	0x7, a
+    1b28: 08 6a        	clrf	0x8, a
+    1b2a: 09 6a        	clrf	0x9, a
+    1b2c: 06 c0 09 f0  	movff	0x6, 0x9
+    1b30: 08 6a        	clrf	0x8, a
+    1b32: 07 6a        	clrf	0x7, a
+    1b34: 06 6a        	clrf	0x6, a
+    1b36: 06 50        	movf	0x6, w, a
+    1b38: 0c 12        	iorwf	0xc, f, a
+    1b3a: 07 50        	movf	0x7, w, a
+    1b3c: 0d 12        	iorwf	0xd, f, a
+    1b3e: 08 50        	movf	0x8, w, a
+    1b40: 0e 12        	iorwf	0xe, f, a
+    1b42: 09 50        	movf	0x9, w, a
+    1b44: 0f 12        	iorwf	0xf, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:41
+; 	if(sign && val < 0)
+    1b46: 0a 50        	movf	0xa, w, a
+    1b48: d8 b4        	btfsc	0xd8, 0x2, a
+    1b4a: a9 ef 0d f0  	goto	0x1b52
+    1b4e: ab ef 0d f0  	goto	0x1b56
+    1b52: b3 ef 0d f0  	goto	0x1b66
+    1b56: 05 be        	btfsc	0x5, 0x7, a
+    1b58: b2 ef 0d f0  	goto	0x1b64
+    1b5c: b0 ef 0d f0  	goto	0x1b60
+    1b60: b3 ef 0d f0  	goto	0x1b66
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:42
+; 		arg |= 0x80000000UL;
+    1b64: 0f 8e        	bsf	0xf, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:43
+; 	return *(double *)&arg;
+    1b66: 0c c0 02 f0  	movff	0xc, 0x2
+    1b6a: 0d c0 03 f0  	movff	0xd, 0x3
+    1b6e: 0e c0 04 f0  	movff	0xe, 0x4
+    1b72: 0f c0 05 f0  	movff	0xf, 0x5
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/xxtofl.c:44
+; }
+    1b76: 12 00        	return
+
+00001b78 <_fmaxf>:
+; _fmaxf():
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fmaxf.c:5
+; 	if (isnan(x))
+    1b78: 16 c0 02 f0  	movff	0x16, 0x2
+    1b7c: 17 c0 03 f0  	movff	0x17, 0x3
+    1b80: 18 c0 04 f0  	movff	0x18, 0x4
+    1b84: 19 c0 05 f0  	movff	0x19, 0x5
+    1b88: d9 ec 0f f0  	call	0x1fb2
+    1b8c: 02 50        	movf	0x2, w, a
+    1b8e: 03 10        	iorwf	0x3, w, a
+    1b90: d8 a4        	btfss	0xd8, 0x2, a
+    1b92: cd ef 0d f0  	goto	0x1b9a
+    1b96: cf ef 0d f0  	goto	0x1b9e
+    1b9a: d9 ef 0d f0  	goto	0x1bb2
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fmaxf.c:6
+; 		return y;
+    1b9e: 1a c0 16 f0  	movff	0x1a, 0x16
+    1ba2: 1b c0 17 f0  	movff	0x1b, 0x17
+    1ba6: 1c c0 18 f0  	movff	0x1c, 0x18
+    1baa: 1d c0 19 f0  	movff	0x1d, 0x19
+    1bae: 4a ef 0e f0  	goto	0x1c94
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fmaxf.c:7
+; 	if (isnan(y))
+    1bb2: 1a c0 02 f0  	movff	0x1a, 0x2
+    1bb6: 1b c0 03 f0  	movff	0x1b, 0x3
+    1bba: 1c c0 04 f0  	movff	0x1c, 0x4
+    1bbe: 1d c0 05 f0  	movff	0x1d, 0x5
+    1bc2: d9 ec 0f f0  	call	0x1fb2
+    1bc6: 02 50        	movf	0x2, w, a
+    1bc8: 03 10        	iorwf	0x3, w, a
+    1bca: d8 a4        	btfss	0xd8, 0x2, a
+    1bcc: ea ef 0d f0  	goto	0x1bd4
+    1bd0: ec ef 0d f0  	goto	0x1bd8
+    1bd4: f6 ef 0d f0  	goto	0x1bec
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fmaxf.c:8
+; 		return x;
+    1bd8: 16 c0 16 f0  	movff	0x16, 0x16
+    1bdc: 17 c0 17 f0  	movff	0x17, 0x17
+    1be0: 18 c0 18 f0  	movff	0x18, 0x18
+    1be4: 19 c0 19 f0  	movff	0x19, 0x19
+    1be8: 4a ef 0e f0  	goto	0x1c94
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fmaxf.c:10
+; 	if (signbit(x) != signbit(y))
+    1bec: 16 c0 02 f0  	movff	0x16, 0x2
+    1bf0: 17 c0 03 f0  	movff	0x17, 0x3
+    1bf4: 18 c0 04 f0  	movff	0x18, 0x4
+    1bf8: 19 c0 05 f0  	movff	0x19, 0x5
+    1bfc: 83 ec 11 f0  	call	0x2306
+    1c00: 02 c0 1e f0  	movff	0x2, 0x1e
+    1c04: 03 c0 1f f0  	movff	0x3, 0x1f
+    1c08: 1a c0 02 f0  	movff	0x1a, 0x2
+    1c0c: 1b c0 03 f0  	movff	0x1b, 0x3
+    1c10: 1c c0 04 f0  	movff	0x1c, 0x4
+    1c14: 1d c0 05 f0  	movff	0x1d, 0x5
+    1c18: 83 ec 11 f0  	call	0x2306
+    1c1c: 02 50        	movf	0x2, w, a
+    1c1e: 1e 18        	xorwf	0x1e, w, a
+    1c20: 09 e1        	bnz	0x1c34
+    1c22: 03 50        	movf	0x3, w, a
+    1c24: 1f 18        	xorwf	0x1f, w, a
+    1c26: d8 b4        	btfsc	0xd8, 0x2, a
+    1c28: 18 ef 0e f0  	goto	0x1c30
+    1c2c: 1a ef 0e f0  	goto	0x1c34
+    1c30: 2f ef 0e f0  	goto	0x1c5e
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fmaxf.c:11
+; 		return signbit(x) ? y : x;
+    1c34: 16 c0 02 f0  	movff	0x16, 0x2
+    1c38: 17 c0 03 f0  	movff	0x17, 0x3
+    1c3c: 18 c0 04 f0  	movff	0x18, 0x4
+    1c40: 19 c0 05 f0  	movff	0x19, 0x5
+    1c44: 83 ec 11 f0  	call	0x2306
+    1c48: 02 50        	movf	0x2, w, a
+    1c4a: 03 10        	iorwf	0x3, w, a
+    1c4c: d8 a4        	btfss	0xd8, 0x2, a
+    1c4e: 2b ef 0e f0  	goto	0x1c56
+    1c52: 2d ef 0e f0  	goto	0x1c5a
+    1c56: cf ef 0d f0  	goto	0x1b9e
+    1c5a: ec ef 0d f0  	goto	0x1bd8
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fmaxf.c:12
+; 	return x < y ? y : x;
+    1c5e: 16 c0 0a f0  	movff	0x16, 0xa
+    1c62: 17 c0 0b f0  	movff	0x17, 0xb
+    1c66: 18 c0 0c f0  	movff	0x18, 0xc
+    1c6a: 19 c0 0d f0  	movff	0x19, 0xd
+    1c6e: 1a c0 0e f0  	movff	0x1a, 0xe
+    1c72: 1b c0 0f f0  	movff	0x1b, 0xf
+    1c76: 1c c0 10 f0  	movff	0x1c, 0x10
+    1c7a: 1d c0 11 f0  	movff	0x1d, 0x11
+    1c7e: 57 ec 0f f0  	call	0x1eae
+    1c82: d8 a0        	btfss	0xd8, 0x0, a
+    1c84: 46 ef 0e f0  	goto	0x1c8c
+    1c88: 48 ef 0e f0  	goto	0x1c90
+    1c8c: cf ef 0d f0  	goto	0x1b9e
+    1c90: ec ef 0d f0  	goto	0x1bd8
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fmaxf.c:13
+; }
+    1c94: 12 00        	return
+
+00001c96 <_applyMotorsDirection>:
+; __end_of_fmaxf():
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:125
+;     uint8_t leftDir = (control->power - control->steering) < 0.0f;
+    1c96: 41 50        	movf	0x41, w, a
+    1c98: d9 6e        	movwf	0xd9, a
+    1c9a: da 6a        	clrf	0xda, a
+    1c9c: de cf 39 f0  	movff	0xfde, 0x39
+    1ca0: de cf 3a f0  	movff	0xfde, 0x3a
+    1ca4: de cf 3b f0  	movff	0xfde, 0x3b
+    1ca8: de cf 3c f0  	movff	0xfde, 0x3c
+    1cac: 41 50        	movf	0x41, w, a
+    1cae: d9 6e        	movwf	0xd9, a
+    1cb0: da 6a        	clrf	0xda, a
+    1cb2: 04 0e        	movlw	0x4
+    1cb4: d9 26        	addwf	0xd9, f, a
+    1cb6: de cf 3d f0  	movff	0xfde, 0x3d
+    1cba: de cf 3e f0  	movff	0xfde, 0x3e
+    1cbe: de cf 3f f0  	movff	0xfde, 0x3f
+    1cc2: de cf 40 f0  	movff	0xfde, 0x40
+    1cc6: 19 ec 12 f0  	call	0x2432
+    1cca: 3c be        	btfsc	0x3c, 0x7, a
+    1ccc: 6a ef 0e f0  	goto	0x1cd4
+    1cd0: 6d ef 0e f0  	goto	0x1cda
+    1cd4: 01 0e        	movlw	0x1
+    1cd6: 6e ef 0e f0  	goto	0x1cdc
+    1cda: 00 0e        	movlw	0x0
+    1cdc: 44 6e        	movwf	0x44, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:127
+;     uint8_t rightDir = (control->power + control->steering) < 0.0f;
+    1cde: 41 50        	movf	0x41, w, a
+    1ce0: d9 6e        	movwf	0xd9, a
+    1ce2: da 6a        	clrf	0xda, a
+    1ce4: de cf 29 f0  	movff	0xfde, 0x29
+    1ce8: de cf 2a f0  	movff	0xfde, 0x2a
+    1cec: de cf 2b f0  	movff	0xfde, 0x2b
+    1cf0: de cf 2c f0  	movff	0xfde, 0x2c
+    1cf4: 41 50        	movf	0x41, w, a
+    1cf6: d9 6e        	movwf	0xd9, a
+    1cf8: da 6a        	clrf	0xda, a
+    1cfa: 04 0e        	movlw	0x4
+    1cfc: d9 26        	addwf	0xd9, f, a
+    1cfe: de cf 2d f0  	movff	0xfde, 0x2d
+    1d02: de cf 2e f0  	movff	0xfde, 0x2e
+    1d06: de cf 2f f0  	movff	0xfde, 0x2f
+    1d0a: de cf 30 f0  	movff	0xfde, 0x30
+    1d0e: 01 ec 03 f0  	call	0x602
+    1d12: 2c be        	btfsc	0x2c, 0x7, a
+    1d14: 8e ef 0e f0  	goto	0x1d1c
+    1d18: 91 ef 0e f0  	goto	0x1d22
+    1d1c: 01 0e        	movlw	0x1
+    1d1e: 92 ef 0e f0  	goto	0x1d24
+    1d22: 00 0e        	movlw	0x0
+    1d24: 45 6e        	movwf	0x45, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:129
+;     if (CCPR1L == 0 && motors->leftDir != leftDir)
+    1d26: be 50        	movf	0xbe, w, a
+    1d28: d8 a4        	btfss	0xd8, 0x2, a
+    1d2a: 99 ef 0e f0  	goto	0x1d32
+    1d2e: 9b ef 0e f0  	goto	0x1d36
+    1d32: b3 ef 0e f0  	goto	0x1d66
+    1d36: 42 50        	movf	0x42, w, a
+    1d38: d9 6e        	movwf	0xd9, a
+    1d3a: da 6a        	clrf	0xda, a
+    1d3c: 04 0e        	movlw	0x4
+    1d3e: d9 26        	addwf	0xd9, f, a
+    1d40: 44 50        	movf	0x44, w, a
+    1d42: de 18        	xorwf	0xde, w, a
+    1d44: d8 b4        	btfsc	0xd8, 0x2, a
+    1d46: a7 ef 0e f0  	goto	0x1d4e
+    1d4a: a9 ef 0e f0  	goto	0x1d52
+    1d4e: b3 ef 0e f0  	goto	0x1d66
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:131
+;         setMotorLeftDirection(leftDir);
+    1d52: 44 50        	movf	0x44, w, a
+    1d54: d1 ec 11 f0  	call	0x23a2
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:132
+;         motors->leftDir = leftDir;
+    1d58: 42 50        	movf	0x42, w, a
+    1d5a: d9 6e        	movwf	0xd9, a
+    1d5c: da 6a        	clrf	0xda, a
+    1d5e: 04 0e        	movlw	0x4
+    1d60: d9 26        	addwf	0xd9, f, a
+    1d62: 44 c0 df ff  	movff	0x44, 0xfdf
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:135
+;     if (CCPR2L == 0 && motors->rightDir != rightDir)
+    1d66: bb 50        	movf	0xbb, w, a
+    1d68: d8 a4        	btfss	0xd8, 0x2, a
+    1d6a: b9 ef 0e f0  	goto	0x1d72
+    1d6e: bb ef 0e f0  	goto	0x1d76
+    1d72: d3 ef 0e f0  	goto	0x1da6
+    1d76: 42 50        	movf	0x42, w, a
+    1d78: d9 6e        	movwf	0xd9, a
+    1d7a: da 6a        	clrf	0xda, a
+    1d7c: 05 0e        	movlw	0x5
+    1d7e: d9 26        	addwf	0xd9, f, a
+    1d80: 45 50        	movf	0x45, w, a
+    1d82: de 18        	xorwf	0xde, w, a
+    1d84: d8 b4        	btfsc	0xd8, 0x2, a
+    1d86: c7 ef 0e f0  	goto	0x1d8e
+    1d8a: c9 ef 0e f0  	goto	0x1d92
+    1d8e: d3 ef 0e f0  	goto	0x1da6
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:137
+;         setMotorRightDirection(rightDir);
+    1d92: 45 50        	movf	0x45, w, a
+    1d94: ab ec 11 f0  	call	0x2356
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:138
+;         motors->rightDir = rightDir;
+    1d98: 42 50        	movf	0x42, w, a
+    1d9a: d9 6e        	movwf	0xd9, a
+    1d9c: da 6a        	clrf	0xda, a
+    1d9e: 05 0e        	movlw	0x5
+    1da0: d9 26        	addwf	0xd9, f, a
+    1da2: 45 c0 df ff  	movff	0x45, 0xfdf
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:140
+; }
+    1da6: 12 00        	return
+
+00001da8 <__ptext21>:
+; __end_of_applyMotorsDirection():
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fltol.c:47
+; 	if((exp1 = (unsigned char)(f1_as_mant1 >> 23)) == 0)
+    1da8: 2b 34        	rlcf	0x2b, w, a
+    1daa: 2c 34        	rlcf	0x2c, w, a
+    1dac: 32 6e        	movwf	0x32, a
+    1dae: 32 50        	movf	0x32, w, a
+    1db0: d8 a4        	btfss	0xd8, 0x2, a
+    1db2: dd ef 0e f0  	goto	0x1dba
+    1db6: df ef 0e f0  	goto	0x1dbe
+    1dba: e9 ef 0e f0  	goto	0x1dd2
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fltol.c:48
+; 		return 0;
+    1dbe: 00 0e        	movlw	0x0
+    1dc0: 29 6e        	movwf	0x29, a
+    1dc2: 00 0e        	movlw	0x0
+    1dc4: 2a 6e        	movwf	0x2a, a
+    1dc6: 00 0e        	movlw	0x0
+    1dc8: 2b 6e        	movwf	0x2b, a
+    1dca: 00 0e        	movlw	0x0
+    1dcc: 2c 6e        	movwf	0x2c, a
+    1dce: 56 ef 0f f0  	goto	0x1eac
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fltol.c:49
+; 	sign1 = f1_as_mant1 >> 31;
+    1dd2: 29 c0 2d f0  	movff	0x29, 0x2d
+    1dd6: 2a c0 2e f0  	movff	0x2a, 0x2e
+    1dda: 2b c0 2f f0  	movff	0x2b, 0x2f
+    1dde: 2c c0 30 f0  	movff	0x2c, 0x30
+    1de2: 20 0e        	movlw	0x20
+    1de4: f9 ef 0e f0  	goto	0x1df2
+    1de8: d8 90        	bcf	0xd8, 0x0, a
+    1dea: 30 32        	rrcf	0x30, f, a
+    1dec: 2f 32        	rrcf	0x2f, f, a
+    1dee: 2e 32        	rrcf	0x2e, f, a
+    1df0: 2d 32        	rrcf	0x2d, f, a
+    1df2: e8 2e        	decfsz	0xe8, f, a
+    1df4: f4 ef 0e f0  	goto	0x1de8
+    1df8: 2d 50        	movf	0x2d, w, a
+    1dfa: 31 6e        	movwf	0x31, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fltol.c:50
+; 	f1_as_mant1 |= 0x800000UL;
+    1dfc: 2b 8e        	bsf	0x2b, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fltol.c:51
+; 	f1_as_mant1 &= 0xFFFFFFUL;
+    1dfe: ff 0e        	movlw	0xff
+    1e00: 29 16        	andwf	0x29, f, a
+    1e02: ff 0e        	movlw	0xff
+    1e04: 2a 16        	andwf	0x2a, f, a
+    1e06: ff 0e        	movlw	0xff
+    1e08: 2b 16        	andwf	0x2b, f, a
+    1e0a: 00 0e        	movlw	0x0
+    1e0c: 2c 16        	andwf	0x2c, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fltol.c:52
+; 	exp1 -= 127+23;
+    1e0e: 96 0e        	movlw	0x96
+    1e10: 32 5e        	subwf	0x32, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fltol.c:53
+; 	if((signed char)exp1 < 0) {
+    1e12: 32 be        	btfsc	0x32, 0x7, a
+    1e14: 10 ef 0f f0  	goto	0x1e20
+    1e18: 0e ef 0f f0  	goto	0x1e1c
+    1e1c: 26 ef 0f f0  	goto	0x1e4c
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fltol.c:54
+; 		if((signed char)exp1 < -23)
+    1e20: 32 50        	movf	0x32, w, a
+    1e22: 80 0a        	xorlw	0x80
+    1e24: 97 0f        	addlw	0x97
+    1e26: d8 b0        	btfsc	0xd8, 0x0, a
+    1e28: 18 ef 0f f0  	goto	0x1e30
+    1e2c: 1a ef 0f f0  	goto	0x1e34
+    1e30: 1c ef 0f f0  	goto	0x1e38
+    1e34: df ef 0e f0  	goto	0x1dbe
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fltol.c:57
+; 			f1_as_mant1 >>= 1;
+    1e38: d8 90        	bcf	0xd8, 0x0, a
+    1e3a: 2c 32        	rrcf	0x2c, f, a
+    1e3c: 2b 32        	rrcf	0x2b, f, a
+    1e3e: 2a 32        	rrcf	0x2a, f, a
+    1e40: 29 32        	rrcf	0x29, f, a
+    1e42: 32 3e        	incfsz	0x32, f, a
+    1e44: 1c ef 0f f0  	goto	0x1e38
+    1e48: 3e ef 0f f0  	goto	0x1e7c
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fltol.c:60
+; 		if(exp1 >= 32)
+    1e4c: 1f 0e        	movlw	0x1f
+    1e4e: 32 64        	cpfsgt	0x32, a
+    1e50: 2c ef 0f f0  	goto	0x1e58
+    1e54: 2e ef 0f f0  	goto	0x1e5c
+    1e58: 36 ef 0f f0  	goto	0x1e6c
+    1e5c: df ef 0e f0  	goto	0x1dbe
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fltol.c:63
+; 			f1_as_mant1 <<= 1;
+    1e60: d8 90        	bcf	0xd8, 0x0, a
+    1e62: 29 36        	rlcf	0x29, f, a
+    1e64: 2a 36        	rlcf	0x2a, f, a
+    1e66: 2b 36        	rlcf	0x2b, f, a
+    1e68: 2c 36        	rlcf	0x2c, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fltol.c:64
+; 			exp1--;
+    1e6a: 32 06        	decf	0x32, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fltol.c:62
+; 		while(exp1 != 0) {
+    1e6c: 32 50        	movf	0x32, w, a
+    1e6e: d8 a4        	btfss	0xd8, 0x2, a
+    1e70: 3c ef 0f f0  	goto	0x1e78
+    1e74: 3e ef 0f f0  	goto	0x1e7c
+    1e78: 30 ef 0f f0  	goto	0x1e60
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fltol.c:67
+; 	if(sign1)
+    1e7c: 31 50        	movf	0x31, w, a
+    1e7e: d8 b4        	btfsc	0xd8, 0x2, a
+    1e80: 44 ef 0f f0  	goto	0x1e88
+    1e84: 46 ef 0f f0  	goto	0x1e8c
+    1e88: 4e ef 0f f0  	goto	0x1e9c
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fltol.c:68
+; 		f1_as_mant1 = -f1_as_mant1;
+    1e8c: 2c 1e        	comf	0x2c, f, a
+    1e8e: 2b 1e        	comf	0x2b, f, a
+    1e90: 2a 1e        	comf	0x2a, f, a
+    1e92: 29 6c        	negf	0x29, a
+    1e94: 00 0e        	movlw	0x0
+    1e96: 2a 22        	addwfc	0x2a, f, a
+    1e98: 2b 22        	addwfc	0x2b, f, a
+    1e9a: 2c 22        	addwfc	0x2c, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fltol.c:69
+; 	return (long) f1_as_mant1;
+    1e9c: 29 c0 29 f0  	movff	0x29, 0x29
+    1ea0: 2a c0 2a f0  	movff	0x2a, 0x2a
+    1ea4: 2b c0 2b f0  	movff	0x2b, 0x2b
+    1ea8: 2c c0 2c f0  	movff	0x2c, 0x2c
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fltol.c:70
+; }
+    1eac: 12 00        	return
+
+00001eae <__ptext35>:
+; __ptext35():
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/flge.c:7
+;         if((f1 &  0x7F800000UL)== 0)
+    1eae: 00 0e        	movlw	0x0
+    1eb0: 0a 14        	andwf	0xa, w, a
+    1eb2: 12 6e        	movwf	0x12, a
+    1eb4: 00 0e        	movlw	0x0
+    1eb6: 0b 14        	andwf	0xb, w, a
+    1eb8: 13 6e        	movwf	0x13, a
+    1eba: 80 0e        	movlw	0x80
+    1ebc: 0c 14        	andwf	0xc, w, a
+    1ebe: 14 6e        	movwf	0x14, a
+    1ec0: 7f 0e        	movlw	0x7f
+    1ec2: 0d 14        	andwf	0xd, w, a
+    1ec4: 15 6e        	movwf	0x15, a
+    1ec6: 12 50        	movf	0x12, w, a
+    1ec8: 13 10        	iorwf	0x13, w, a
+    1eca: 14 10        	iorwf	0x14, w, a
+    1ecc: 15 10        	iorwf	0x15, w, a
+    1ece: d8 a4        	btfss	0xd8, 0x2, a
+    1ed0: 6c ef 0f f0  	goto	0x1ed8
+    1ed4: 6e ef 0f f0  	goto	0x1edc
+    1ed8: 76 ef 0f f0  	goto	0x1eec
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/flge.c:8
+; 		f1 = 0x00000000UL;
+    1edc: 00 0e        	movlw	0x0
+    1ede: 0a 6e        	movwf	0xa, a
+    1ee0: 00 0e        	movlw	0x0
+    1ee2: 0b 6e        	movwf	0xb, a
+    1ee4: 00 0e        	movlw	0x0
+    1ee6: 0c 6e        	movwf	0xc, a
+    1ee8: 00 0e        	movlw	0x0
+    1eea: 0d 6e        	movwf	0xd, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/flge.c:9
+; 	if((f2 &  0x7F800000UL)== 0)
+    1eec: 00 0e        	movlw	0x0
+    1eee: 0e 14        	andwf	0xe, w, a
+    1ef0: 12 6e        	movwf	0x12, a
+    1ef2: 00 0e        	movlw	0x0
+    1ef4: 0f 14        	andwf	0xf, w, a
+    1ef6: 13 6e        	movwf	0x13, a
+    1ef8: 80 0e        	movlw	0x80
+    1efa: 10 14        	andwf	0x10, w, a
+    1efc: 14 6e        	movwf	0x14, a
+    1efe: 7f 0e        	movlw	0x7f
+    1f00: 11 14        	andwf	0x11, w, a
+    1f02: 15 6e        	movwf	0x15, a
+    1f04: 12 50        	movf	0x12, w, a
+    1f06: 13 10        	iorwf	0x13, w, a
+    1f08: 14 10        	iorwf	0x14, w, a
+    1f0a: 15 10        	iorwf	0x15, w, a
+    1f0c: d8 a4        	btfss	0xd8, 0x2, a
+    1f0e: 8b ef 0f f0  	goto	0x1f16
+    1f12: 8d ef 0f f0  	goto	0x1f1a
+    1f16: 95 ef 0f f0  	goto	0x1f2a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/flge.c:10
+; 	        f2 = 0x00000000UL;
+    1f1a: 00 0e        	movlw	0x0
+    1f1c: 0e 6e        	movwf	0xe, a
+    1f1e: 00 0e        	movlw	0x0
+    1f20: 0f 6e        	movwf	0xf, a
+    1f22: 00 0e        	movlw	0x0
+    1f24: 10 6e        	movwf	0x10, a
+    1f26: 00 0e        	movlw	0x0
+    1f28: 11 6e        	movwf	0x11, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/flge.c:12
+; 	if(f1 &  0x80000000UL)
+    1f2a: 0d ae        	btfss	0xd, 0x7, a
+    1f2c: 9a ef 0f f0  	goto	0x1f34
+    1f30: 9c ef 0f f0  	goto	0x1f38
+    1f34: a5 ef 0f f0  	goto	0x1f4a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/flge.c:13
+; 		f1 = 0x80000000UL - f1;
+    1f38: 0a 6c        	negf	0xa, a
+    1f3a: 0b 1e        	comf	0xb, f, a
+    1f3c: d8 b0        	btfsc	0xd8, 0x0, a
+    1f3e: 0b 2a        	incf	0xb, f, a
+    1f40: 0c 1e        	comf	0xc, f, a
+    1f42: d8 b0        	btfsc	0xd8, 0x0, a
+    1f44: 0c 2a        	incf	0xc, f, a
+    1f46: 80 0e        	movlw	0x80
+    1f48: 0d 56        	subfwb	0xd, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/flge.c:14
+; 	if(f2 &  0x80000000UL)
+    1f4a: 11 ae        	btfss	0x11, 0x7, a
+    1f4c: aa ef 0f f0  	goto	0x1f54
+    1f50: ac ef 0f f0  	goto	0x1f58
+    1f54: b5 ef 0f f0  	goto	0x1f6a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/flge.c:15
+; 		f2 = 0x80000000UL - f2;
+    1f58: 0e 6c        	negf	0xe, a
+    1f5a: 0f 1e        	comf	0xf, f, a
+    1f5c: d8 b0        	btfsc	0xd8, 0x0, a
+    1f5e: 0f 2a        	incf	0xf, f, a
+    1f60: 10 1e        	comf	0x10, f, a
+    1f62: d8 b0        	btfsc	0xd8, 0x0, a
+    1f64: 10 2a        	incf	0x10, f, a
+    1f66: 80 0e        	movlw	0x80
+    1f68: 11 56        	subfwb	0x11, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/flge.c:16
+; 	f1 ^= 0x80000000UL;
+    1f6a: 00 0e        	movlw	0x0
+    1f6c: 0a 1a        	xorwf	0xa, f, a
+    1f6e: 00 0e        	movlw	0x0
+    1f70: 0b 1a        	xorwf	0xb, f, a
+    1f72: 00 0e        	movlw	0x0
+    1f74: 0c 1a        	xorwf	0xc, f, a
+    1f76: 80 0e        	movlw	0x80
+    1f78: 0d 1a        	xorwf	0xd, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/flge.c:17
+; 	f2 ^= 0x80000000UL;
+    1f7a: 00 0e        	movlw	0x0
+    1f7c: 0e 1a        	xorwf	0xe, f, a
+    1f7e: 00 0e        	movlw	0x0
+    1f80: 0f 1a        	xorwf	0xf, f, a
+    1f82: 00 0e        	movlw	0x0
+    1f84: 10 1a        	xorwf	0x10, f, a
+    1f86: 80 0e        	movlw	0x80
+    1f88: 11 1a        	xorwf	0x11, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/flge.c:18
+; 	return f1 >= f2;
+    1f8a: 0e 50        	movf	0xe, w, a
+    1f8c: 0a 5c        	subwf	0xa, w, a
+    1f8e: 0f 50        	movf	0xf, w, a
+    1f90: 0b 58        	subwfb	0xb, w, a
+    1f92: 10 50        	movf	0x10, w, a
+    1f94: 0c 58        	subwfb	0xc, w, a
+    1f96: 11 50        	movf	0x11, w, a
+    1f98: 0d 58        	subwfb	0xd, w, a
+    1f9a: d8 b0        	btfsc	0xd8, 0x0, a
+    1f9c: d2 ef 0f f0  	goto	0x1fa4
+    1fa0: d4 ef 0f f0  	goto	0x1fa8
+    1fa4: d7 ef 0f f0  	goto	0x1fae
+    1fa8: d8 90        	bcf	0xd8, 0x0, a
+    1faa: d8 ef 0f f0  	goto	0x1fb0
+    1fae: d8 80        	bsf	0xd8, 0x0, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/flge.c:19
+; }
+    1fb0: 12 00        	return
+
+00001fb2 <__ptext20>:
+; __ptext20():
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/__fpclassifyf.c:6
+; 	union {float f; uint32_t i;} u = {x};
+    1fb2: 8a c0 0c f0  	movff	0x8a, 0xc
+    1fb6: 8b c0 0d f0  	movff	0x8b, 0xd
+    1fba: 8c c0 0e f0  	movff	0x8c, 0xe
+    1fbe: 8d c0 0f f0  	movff	0x8d, 0xf
+    1fc2: 02 c0 0c f0  	movff	0x2, 0xc
+    1fc6: 03 c0 0d f0  	movff	0x3, 0xd
+    1fca: 04 c0 0e f0  	movff	0x4, 0xe
+    1fce: 05 c0 0f f0  	movff	0x5, 0xf
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/__fpclassifyf.c:7
+; 	int e = u.i>>23 & 0xff;
+    1fd2: 0c c0 06 f0  	movff	0xc, 0x6
+    1fd6: 0d c0 07 f0  	movff	0xd, 0x7
+    1fda: 0e c0 08 f0  	movff	0xe, 0x8
+    1fde: 0f c0 09 f0  	movff	0xf, 0x9
+    1fe2: 18 0e        	movlw	0x18
+    1fe4: f9 ef 0f f0  	goto	0x1ff2
+    1fe8: d8 90        	bcf	0xd8, 0x0, a
+    1fea: 09 32        	rrcf	0x9, f, a
+    1fec: 08 32        	rrcf	0x8, f, a
+    1fee: 07 32        	rrcf	0x7, f, a
+    1ff0: 06 32        	rrcf	0x6, f, a
+    1ff2: e8 2e        	decfsz	0xe8, f, a
+    1ff4: f4 ef 0f f0  	goto	0x1fe8
+    1ff8: 06 50        	movf	0x6, w, a
+    1ffa: 0a 6e        	movwf	0xa, a
+    1ffc: 0b 6a        	clrf	0xb, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/__fpclassifyf.c:8
+; 	if (!e) return u.i<<1 ? FP_SUBNORMAL : FP_ZERO;
+    1ffe: 0a 50        	movf	0xa, w, a
+    2000: 0b 10        	iorwf	0xb, w, a
+    2002: d8 a4        	btfss	0xd8, 0x2, a
+    2004: 06 ef 10 f0  	goto	0x200c
+    2008: 08 ef 10 f0  	goto	0x2010
+    200c: 26 ef 10 f0  	goto	0x204c
+    2010: d8 90        	bcf	0xd8, 0x0, a
+    2012: 0c 34        	rlcf	0xc, w, a
+    2014: 06 6e        	movwf	0x6, a
+    2016: 0d 34        	rlcf	0xd, w, a
+    2018: 07 6e        	movwf	0x7, a
+    201a: 0e 34        	rlcf	0xe, w, a
+    201c: 08 6e        	movwf	0x8, a
+    201e: 0f 34        	rlcf	0xf, w, a
+    2020: 09 6e        	movwf	0x9, a
+    2022: 06 50        	movf	0x6, w, a
+    2024: 07 10        	iorwf	0x7, w, a
+    2026: 08 10        	iorwf	0x8, w, a
+    2028: 09 10        	iorwf	0x9, w, a
+    202a: d8 a4        	btfss	0xd8, 0x2, a
+    202c: 1a ef 10 f0  	goto	0x2034
+    2030: 1c ef 10 f0  	goto	0x2038
+    2034: 21 ef 10 f0  	goto	0x2042
+    2038: 03 6a        	clrf	0x3, a
+    203a: 02 0e        	movlw	0x2
+    203c: 02 6e        	movwf	0x2, a
+    203e: 54 ef 10 f0  	goto	0x20a8
+    2042: 03 6a        	clrf	0x3, a
+    2044: 03 0e        	movlw	0x3
+    2046: 02 6e        	movwf	0x2, a
+    2048: 54 ef 10 f0  	goto	0x20a8
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/__fpclassifyf.c:9
+; 	if (e==0xff) return u.i<<9 ? FP_NAN : FP_INFINITE;
+    204c: 0a 28        	incf	0xa, w, a
+    204e: 0b 10        	iorwf	0xb, w, a
+    2050: d8 a4        	btfss	0xd8, 0x2, a
+    2052: 2d ef 10 f0  	goto	0x205a
+    2056: 2f ef 10 f0  	goto	0x205e
+    205a: 51 ef 10 f0  	goto	0x20a2
+    205e: 0c c0 06 f0  	movff	0xc, 0x6
+    2062: 0d c0 07 f0  	movff	0xd, 0x7
+    2066: 0e c0 08 f0  	movff	0xe, 0x8
+    206a: 0f c0 09 f0  	movff	0xf, 0x9
+    206e: 09 0e        	movlw	0x9
+    2070: d8 90        	bcf	0xd8, 0x0, a
+    2072: 06 36        	rlcf	0x6, f, a
+    2074: 07 36        	rlcf	0x7, f, a
+    2076: 08 36        	rlcf	0x8, f, a
+    2078: 09 36        	rlcf	0x9, f, a
+    207a: e8 2e        	decfsz	0xe8, f, a
+    207c: 38 ef 10 f0  	goto	0x2070
+    2080: 06 50        	movf	0x6, w, a
+    2082: 07 10        	iorwf	0x7, w, a
+    2084: 08 10        	iorwf	0x8, w, a
+    2086: 09 10        	iorwf	0x9, w, a
+    2088: d8 b4        	btfsc	0xd8, 0x2, a
+    208a: 49 ef 10 f0  	goto	0x2092
+    208e: 4c ef 10 f0  	goto	0x2098
+    2092: 01 0e        	movlw	0x1
+    2094: 4d ef 10 f0  	goto	0x209a
+    2098: 00 0e        	movlw	0x0
+    209a: 02 6e        	movwf	0x2, a
+    209c: 03 6a        	clrf	0x3, a
+    209e: 54 ef 10 f0  	goto	0x20a8
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/__fpclassifyf.c:10
+; 	return FP_NORMAL;
+    20a2: 03 6a        	clrf	0x3, a
+    20a4: 04 0e        	movlw	0x4
+    20a6: 02 6e        	movwf	0x2, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/__fpclassifyf.c:11
+; }
+    20a8: 12 00        	return
+
+000020aa <int_func>:
+; __end_of___fpclassifyf():
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:10
+; void __interrupt() ISR(void)
+    20aa: 06 00        	pop
+    20ac: e9 cf 74 f0  	movff	0xfe9, 0x74
+    20b0: ea cf 75 f0  	movff	0xfea, 0x75
+    20b4: e1 cf 76 f0  	movff	0xfe1, 0x76
+    20b8: e2 cf 77 f0  	movff	0xfe2, 0x77
+    20bc: d9 cf 78 f0  	movff	0xfd9, 0x78
+    20c0: da cf 79 f0  	movff	0xfda, 0x79
+    20c4: f3 cf 7a f0  	movff	0xff3, 0x7a
+    20c8: f4 cf 7b f0  	movff	0xff4, 0x7b
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:12
+;     if (PIR2bits.TMR3IF &&      //Таймер запуска измерений
+    20cc: a1 a2        	btfss	0xa1, 0x1, a
+    20ce: 6b ef 10 f0  	goto	0x20d6
+    20d2: 6d ef 10 f0  	goto	0x20da
+    20d6: 77 ef 10 f0  	goto	0x20ee
+    20da: a1 a2        	btfss	0xa1, 0x1, a
+    20dc: 72 ef 10 f0  	goto	0x20e4
+    20e0: 74 ef 10 f0  	goto	0x20e8
+    20e4: 77 ef 10 f0  	goto	0x20ee
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:15
+;         PIR2bits.TMR3IF = 0;
+    20e8: a1 92        	bcf	0xa1, 0x1, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:16
+;         measureTimerInterruptHandler();
+    20ea: 24 ec 13 f0  	call	0x2648
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:18
+;     if (PIR1bits.ADIF &&    //Окончание измерения
+    20ee: 9e ac        	btfss	0x9e, 0x6, a
+    20f0: 7c ef 10 f0  	goto	0x20f8
+    20f4: 7e ef 10 f0  	goto	0x20fc
+    20f8: 88 ef 10 f0  	goto	0x2110
+    20fc: 9d ac        	btfss	0x9d, 0x6, a
+    20fe: 83 ef 10 f0  	goto	0x2106
+    2102: 85 ef 10 f0  	goto	0x210a
+    2106: 88 ef 10 f0  	goto	0x2110
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:21
+;         PIR1bits.ADIF = 0;
+    210a: 9e 9c        	bcf	0x9e, 0x6, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:22
+;         adcInterruptHandler();
+    210c: f5 ec 11 f0  	call	0x23ea
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:25
+;     if (INTCONbits.TMR0IF &&    //Система управления двигателями (низкий уровень)
+    2110: f2 a4        	btfss	0xf2, 0x2, a
+    2112: 8d ef 10 f0  	goto	0x211a
+    2116: 8f ef 10 f0  	goto	0x211e
+    211a: 99 ef 10 f0  	goto	0x2132
+    211e: f2 a4        	btfss	0xf2, 0x2, a
+    2120: 94 ef 10 f0  	goto	0x2128
+    2124: 96 ef 10 f0  	goto	0x212c
+    2128: 99 ef 10 f0  	goto	0x2132
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:27
+;         INTCONbits.TMR0IF = 0;
+    212c: f2 94        	bcf	0xf2, 0x2, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:28
+;         smoothTimerInterruptHandler();
+    212e: 3c ec 12 f0  	call	0x2478
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:31
+;         if (PIR1bits.TMR1IF &&      //Таймер основной системы управления
+    2132: 9e a0        	btfss	0x9e, 0x0, a
+    2134: 9e ef 10 f0  	goto	0x213c
+    2138: a0 ef 10 f0  	goto	0x2140
+    213c: aa ef 10 f0  	goto	0x2154
+    2140: 9e a0        	btfss	0x9e, 0x0, a
+    2142: a5 ef 10 f0  	goto	0x214a
+    2146: a7 ef 10 f0  	goto	0x214e
+    214a: aa ef 10 f0  	goto	0x2154
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:33
+;         PIR1bits.TMR1IF = 0;
+    214e: 9e 90        	bcf	0x9e, 0x0, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:34
+;         controlSystemHandler();
+    2150: 9c ec 0a f0  	call	0x1538
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:36
+; }
+    2154: 7b c0 f4 ff  	movff	0x7b, 0xff4
+    2158: 7a c0 f3 ff  	movff	0x7a, 0xff3
+    215c: 79 c0 da ff  	movff	0x79, 0xfda
+    2160: 78 c0 d9 ff  	movff	0x78, 0xfd9
+    2164: 77 c0 e2 ff  	movff	0x77, 0xfe2
+    2168: 76 c0 e1 ff  	movff	0x76, 0xfe1
+    216c: 75 c0 ea ff  	movff	0x75, 0xfea
+    2170: 74 c0 e9 ff  	movff	0x74, 0xfe9
+    2174: 01 92        	bcf	0x1, 0x1, a
+    2176: 11 00        	retfie	1
+
+00002178 <_smoothSet>:
+; __ptext14():
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:99
+; void smoothSet(uint8_t set, volatile uint8_t *smoothSet){
+    2178: 0a 6e        	movwf	0xa, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:100
+;     if(set!=*smoothSet){
+    217a: 06 50        	movf	0x6, w, a
+    217c: d9 6e        	movwf	0xd9, a
+    217e: da 6a        	clrf	0xda, a
+    2180: 0a 50        	movf	0xa, w, a
+    2182: de 18        	xorwf	0xde, w, a
+    2184: d8 b4        	btfsc	0xd8, 0x2, a
+    2186: c7 ef 10 f0  	goto	0x218e
+    218a: c9 ef 10 f0  	goto	0x2192
+    218e: 02 ef 11 f0  	goto	0x2204
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:101
+;         int dif = (int)set - (int)*smoothSet;
+    2192: 06 50        	movf	0x6, w, a
+    2194: d9 6e        	movwf	0xd9, a
+    2196: da 6a        	clrf	0xda, a
+    2198: df 50        	movf	0xdf, w, a
+    219a: 07 6e        	movwf	0x7, a
+    219c: 07 50        	movf	0x7, w, a
+    219e: 0a 5c        	subwf	0xa, w, a
+    21a0: 08 6e        	movwf	0x8, a
+    21a2: 09 6a        	clrf	0x9, a
+    21a4: d8 a0        	btfss	0xd8, 0x0, a
+    21a6: 09 06        	decf	0x9, f, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:102
+;         if(abs(dif) < SMOOTH_VEL){
+    21a8: 08 c0 02 f0  	movff	0x8, 0x2
+    21ac: 09 c0 03 f0  	movff	0x9, 0x3
+    21b0: 9a ec 12 f0  	call	0x2534
+    21b4: 03 be        	btfsc	0x3, 0x7, a
+    21b6: e8 ef 10 f0  	goto	0x21d0
+    21ba: 03 50        	movf	0x3, w, a
+    21bc: 07 e1        	bnz	0x21cc
+    21be: 14 0e        	movlw	0x14
+    21c0: 02 5c        	subwf	0x2, w, a
+    21c2: d8 b0        	btfsc	0xd8, 0x0, a
+    21c4: e6 ef 10 f0  	goto	0x21cc
+    21c8: e8 ef 10 f0  	goto	0x21d0
+    21cc: ef ef 10 f0  	goto	0x21de
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:103
+;              *smoothSet = set;
+    21d0: 06 50        	movf	0x6, w, a
+    21d2: d9 6e        	movwf	0xd9, a
+    21d4: da 6a        	clrf	0xda, a
+    21d6: 0a c0 df ff  	movff	0xa, 0xfdf
+    21da: 02 ef 11 f0  	goto	0x2204
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:107
+;         *smoothSet = (uint8_t)(*smoothSet + sign(dif)*SMOOTH_VEL);
+    21de: 06 50        	movf	0x6, w, a
+    21e0: d9 6e        	movwf	0xd9, a
+    21e2: da 6a        	clrf	0xda, a
+    21e4: 06 50        	movf	0x6, w, a
+    21e6: e1 6e        	movwf	0xe1, a
+    21e8: e2 6a        	clrf	0xe2, a
+    21ea: e7 50        	movf	0xe7, w, a
+    21ec: 07 6e        	movwf	0x7, a
+    21ee: 08 c0 02 f0  	movff	0x8, 0x2
+    21f2: 09 c0 03 f0  	movff	0x9, 0x3
+    21f6: 5d ec 12 f0  	call	0x24ba
+    21fa: 02 50        	movf	0x2, w, a
+    21fc: 14 0d        	mullw	0x14
+    21fe: f3 50        	movf	0xf3, w, a
+    2200: 07 24        	addwf	0x7, w, a
+    2202: df 6e        	movwf	0xdf, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:109
+; }
+    2204: 12 00        	return
+
+00002206 <_getLine>:
+; __end_of_smoothSet():
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:43
+;     lineDetector_t line = {0};
+    2206: 20 ee 80 f0  	lfsr	0x2, 0x80
+    220a: 10 ee 08 f0  	lfsr	0x1, 0x8
+    220e: 05 0e        	movlw	0x5
+    2210: db cf e3 ff  	movff	0xfdb, 0xfe3
+    2214: e8 06        	decf	0xe8, f, a
+    2216: fc e2        	bc	0x2410
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:44
+;     line.leftSensor = measure[2];
+    2218: 02 50        	movf	0x2, w, a
+    221a: d9 6e        	movwf	0xd9, a
+    221c: da 6a        	clrf	0xda, a
+    221e: 04 0e        	movlw	0x4
+    2220: d9 26        	addwf	0xd9, f, a
+    2222: de cf 08 f0  	movff	0xfde, 0x8
+    2226: dd cf 09 f0  	movff	0xfdd, 0x9
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:45
+;     line.middleSensor = measure[3];
+    222a: 02 50        	movf	0x2, w, a
+    222c: d9 6e        	movwf	0xd9, a
+    222e: da 6a        	clrf	0xda, a
+    2230: 06 0e        	movlw	0x6
+    2232: d9 26        	addwf	0xd9, f, a
+    2234: de cf 0a f0  	movff	0xfde, 0xa
+    2238: dd cf 0b f0  	movff	0xfdd, 0xb
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:46
+;     line.rightSensor = measure[4];
+    223c: 02 50        	movf	0x2, w, a
+    223e: d9 6e        	movwf	0xd9, a
+    2240: da 6a        	clrf	0xda, a
+    2242: 08 0e        	movlw	0x8
+    2244: d9 26        	addwf	0xd9, f, a
+    2246: de cf 0c f0  	movff	0xfde, 0xc
+    224a: dd cf 0d f0  	movff	0xfdd, 0xd
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:47
+;     return line;
+    224e: 20 ee 08 f0  	lfsr	0x2, 0x8
+    2252: 00 ee 02 f0  	lfsr	0x0, 0x2
+    2256: 05 0e        	movlw	0x5
+    2258: db cf eb ff  	movff	0xfdb, 0xfeb
+    225c: e8 06        	decf	0xe8, f, a
+    225e: fc e2        	bc	0x2458
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:48
+; }
+    2260: 12 00        	return
+
+00002262 <_setMotorRightDirection>:
+; __ptext9():
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:117
+; static void setMotorRightDirection(uint8_t direction){
+    2262: 00 01        	movlb	0x0
+    2264: c5 6f        	movwf	0xc5, b
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:120
+;     LATDbits.LATD1 = direction == 1;
+    2266: 00 01        	movlb	0x0
+    2268: c5 05        	decf	0xc5, w, b
+    226a: d8 b4        	btfsc	0xd8, 0x2, a
+    226c: 3a ef 11 f0  	goto	0x2274
+    2270: 3e ef 11 f0  	goto	0x227c
+    2274: c4 6b        	clrf	0xc4, b
+    2276: c4 2b        	incf	0xc4, f, b
+    2278: 40 ef 11 f0  	goto	0x2280
+    227c: 00 01        	movlb	0x0
+    227e: c4 6b        	clrf	0xc4, b
+    2280: c4 47        	rlncf	0xc4, f, b
+    2282: 8c 50        	movf	0x8c, w, a
+    2284: c4 19        	xorwf	0xc4, w, b
+    2286: fd 0b        	andlw	0xfd
+    2288: c4 19        	xorwf	0xc4, w, b
+    228a: 8c 6e        	movwf	0x8c, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:121
+;     LATDbits.LATD3 = direction != 1;
+    228c: c5 05        	decf	0xc5, w, b
+    228e: d8 a4        	btfss	0xd8, 0x2, a
+    2290: 4c ef 11 f0  	goto	0x2298
+    2294: 50 ef 11 f0  	goto	0x22a0
+    2298: c4 6b        	clrf	0xc4, b
+    229a: c4 2b        	incf	0xc4, f, b
+    229c: 52 ef 11 f0  	goto	0x22a4
+    22a0: 00 01        	movlb	0x0
+    22a2: c4 6b        	clrf	0xc4, b
+    22a4: c4 47        	rlncf	0xc4, f, b
+    22a6: c4 47        	rlncf	0xc4, f, b
+    22a8: c4 47        	rlncf	0xc4, f, b
+    22aa: 8c 50        	movf	0x8c, w, a
+    22ac: c4 19        	xorwf	0xc4, w, b
+    22ae: f7 0b        	andlw	0xf7
+    22b0: c4 19        	xorwf	0xc4, w, b
+    22b2: 8c 6e        	movwf	0x8c, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:122
+; }
+    22b4: 12 00        	return
+
+000022b6 <_setMotorLeftDirection>:
+; _setMotorLeftDirection():
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:111
+; static void setMotorLeftDirection(uint8_t direction){
+    22b6: 00 01        	movlb	0x0
+    22b8: c5 6f        	movwf	0xc5, b
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:114
+;     LATDbits.LATD0 = direction == 1;
+    22ba: 00 01        	movlb	0x0
+    22bc: c5 05        	decf	0xc5, w, b
+    22be: d8 b4        	btfsc	0xd8, 0x2, a
+    22c0: 64 ef 11 f0  	goto	0x22c8
+    22c4: 68 ef 11 f0  	goto	0x22d0
+    22c8: c4 6b        	clrf	0xc4, b
+    22ca: c4 2b        	incf	0xc4, f, b
+    22cc: 6a ef 11 f0  	goto	0x22d4
+    22d0: 00 01        	movlb	0x0
+    22d2: c4 6b        	clrf	0xc4, b
+    22d4: 8c 50        	movf	0x8c, w, a
+    22d6: c4 19        	xorwf	0xc4, w, b
+    22d8: fe 0b        	andlw	0xfe
+    22da: c4 19        	xorwf	0xc4, w, b
+    22dc: 8c 6e        	movwf	0x8c, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:115
+;     LATDbits.LATD2 = direction != 1;
+    22de: c5 05        	decf	0xc5, w, b
+    22e0: d8 a4        	btfss	0xd8, 0x2, a
+    22e2: 75 ef 11 f0  	goto	0x22ea
+    22e6: 79 ef 11 f0  	goto	0x22f2
+    22ea: c4 6b        	clrf	0xc4, b
+    22ec: c4 2b        	incf	0xc4, f, b
+    22ee: 7b ef 11 f0  	goto	0x22f6
+    22f2: 00 01        	movlb	0x0
+    22f4: c4 6b        	clrf	0xc4, b
+    22f6: c4 47        	rlncf	0xc4, f, b
+    22f8: c4 47        	rlncf	0xc4, f, b
+    22fa: 8c 50        	movf	0x8c, w, a
+    22fc: c4 19        	xorwf	0xc4, w, b
+    22fe: fb 0b        	andlw	0xfb
+    2300: c4 19        	xorwf	0xc4, w, b
+    2302: 8c 6e        	movwf	0x8c, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:116
+; }
+    2304: 12 00        	return
+
+00002306 <__ptext19>:
+; __end_of_setMotorLeftDirection():
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/__signbitf.c:9
+; 	} y = { x };
+    2306: 86 c0 0a f0  	movff	0x86, 0xa
+    230a: 87 c0 0b f0  	movff	0x87, 0xb
+    230e: 88 c0 0c f0  	movff	0x88, 0xc
+    2312: 89 c0 0d f0  	movff	0x89, 0xd
+    2316: 02 c0 0a f0  	movff	0x2, 0xa
+    231a: 03 c0 0b f0  	movff	0x3, 0xb
+    231e: 04 c0 0c f0  	movff	0x4, 0xc
+    2322: 05 c0 0d f0  	movff	0x5, 0xd
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/__signbitf.c:10
+; 	return y.i>>31;
+    2326: 0a c0 06 f0  	movff	0xa, 0x6
+    232a: 0b c0 07 f0  	movff	0xb, 0x7
+    232e: 0c c0 08 f0  	movff	0xc, 0x8
+    2332: 0d c0 09 f0  	movff	0xd, 0x9
+    2336: 20 0e        	movlw	0x20
+    2338: a3 ef 11 f0  	goto	0x2346
+    233c: d8 90        	bcf	0xd8, 0x0, a
+    233e: 09 32        	rrcf	0x9, f, a
+    2340: 08 32        	rrcf	0x8, f, a
+    2342: 07 32        	rrcf	0x7, f, a
+    2344: 06 32        	rrcf	0x6, f, a
+    2346: e8 2e        	decfsz	0xe8, f, a
+    2348: 9e ef 11 f0  	goto	0x233c
+    234c: 06 c0 02 f0  	movff	0x6, 0x2
+    2350: 07 c0 03 f0  	movff	0x7, 0x3
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/__signbitf.c:11
+; }
+    2354: 12 00        	return
+
+00002356 <i2_setMotorRightDirection>:
+; __end_of___signbitf():
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:117
+; static void setMotorRightDirection(uint8_t direction){
+    2356: 03 6e        	movwf	0x3, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:120
+;     LATDbits.LATD1 = direction == 1;
+    2358: 03 04        	decf	0x3, w, a
+    235a: d8 b4        	btfsc	0xd8, 0x2, a
+    235c: b2 ef 11 f0  	goto	0x2364
+    2360: b6 ef 11 f0  	goto	0x236c
+    2364: 02 6a        	clrf	0x2, a
+    2366: 02 2a        	incf	0x2, f, a
+    2368: b7 ef 11 f0  	goto	0x236e
+    236c: 02 6a        	clrf	0x2, a
+    236e: 02 46        	rlncf	0x2, f, a
+    2370: 8c 50        	movf	0x8c, w, a
+    2372: 02 18        	xorwf	0x2, w, a
+    2374: fd 0b        	andlw	0xfd
+    2376: 02 18        	xorwf	0x2, w, a
+    2378: 8c 6e        	movwf	0x8c, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:121
+;     LATDbits.LATD3 = direction != 1;
+    237a: 03 04        	decf	0x3, w, a
+    237c: d8 a4        	btfss	0xd8, 0x2, a
+    237e: c3 ef 11 f0  	goto	0x2386
+    2382: c7 ef 11 f0  	goto	0x238e
+    2386: 02 6a        	clrf	0x2, a
+    2388: 02 2a        	incf	0x2, f, a
+    238a: c8 ef 11 f0  	goto	0x2390
+    238e: 02 6a        	clrf	0x2, a
+    2390: 02 46        	rlncf	0x2, f, a
+    2392: 02 46        	rlncf	0x2, f, a
+    2394: 02 46        	rlncf	0x2, f, a
+    2396: 8c 50        	movf	0x8c, w, a
+    2398: 02 18        	xorwf	0x2, w, a
+    239a: f7 0b        	andlw	0xf7
+    239c: 02 18        	xorwf	0x2, w, a
+    239e: 8c 6e        	movwf	0x8c, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:122
+; }
+    23a0: 12 00        	return
+
+000023a2 <i2_setMotorLeftDirection>:
+; i2_setMotorLeftDirection():
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:111
+; static void setMotorLeftDirection(uint8_t direction){
+    23a2: 03 6e        	movwf	0x3, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:114
+;     LATDbits.LATD0 = direction == 1;
+    23a4: 03 04        	decf	0x3, w, a
+    23a6: d8 b4        	btfsc	0xd8, 0x2, a
+    23a8: d8 ef 11 f0  	goto	0x23b0
+    23ac: dc ef 11 f0  	goto	0x23b8
+    23b0: 02 6a        	clrf	0x2, a
+    23b2: 02 2a        	incf	0x2, f, a
+    23b4: dd ef 11 f0  	goto	0x23ba
+    23b8: 02 6a        	clrf	0x2, a
+    23ba: 8c 50        	movf	0x8c, w, a
+    23bc: 02 18        	xorwf	0x2, w, a
+    23be: fe 0b        	andlw	0xfe
+    23c0: 02 18        	xorwf	0x2, w, a
+    23c2: 8c 6e        	movwf	0x8c, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:115
+;     LATDbits.LATD2 = direction != 1;
+    23c4: 03 04        	decf	0x3, w, a
+    23c6: d8 a4        	btfss	0xd8, 0x2, a
+    23c8: e8 ef 11 f0  	goto	0x23d0
+    23cc: ec ef 11 f0  	goto	0x23d8
+    23d0: 02 6a        	clrf	0x2, a
+    23d2: 02 2a        	incf	0x2, f, a
+    23d4: ed ef 11 f0  	goto	0x23da
+    23d8: 02 6a        	clrf	0x2, a
+    23da: 02 46        	rlncf	0x2, f, a
+    23dc: 02 46        	rlncf	0x2, f, a
+    23de: 8c 50        	movf	0x8c, w, a
+    23e0: 02 18        	xorwf	0x2, w, a
+    23e2: fb 0b        	andlw	0xfb
+    23e4: 02 18        	xorwf	0x2, w, a
+    23e6: 8c 6e        	movwf	0x8c, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:116
+; }
+    23e8: 12 00        	return
+
+000023ea <_adcInterruptHandler>:
+; __end_ofi2_setMotorLeftDirection():
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:63
+;     measureResults[measureChannel] = ((uint16_t)ADRESH << 8) | ADRESL;
+    23ea: c4 50        	movf	0xc4, w, a
+    23ec: 03 6e        	movwf	0x3, a
+    23ee: c3 50        	movf	0xc3, w, a
+    23f0: 02 6e        	movwf	0x2, a
+    23f2: 7c 50        	movf	0x7c, w, a
+    23f4: 02 0d        	mullw	0x2
+    23f6: f3 50        	movf	0xf3, w, a
+    23f8: 9a 0f        	addlw	0x9a
+    23fa: d9 6e        	movwf	0xd9, a
+    23fc: da 6a        	clrf	0xda, a
+    23fe: 02 c0 de ff  	movff	0x2, 0xfde
+    2402: 03 c0 dd ff  	movff	0x3, 0xfdd
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:64
+;     measureChannel = measureChannel<(MEASURE_COUNT-1)? measureChannel+1:0;
+    2406: 03 0e        	movlw	0x3
+    2408: 7c 64        	cpfsgt	0x7c, a
+    240a: 09 ef 12 f0  	goto	0x2412
+    240e: 0b ef 12 f0  	goto	0x2416
+    2412: 10 ef 12 f0  	goto	0x2420
+    2416: 05 6a        	clrf	0x5, a
+    2418: 00 0e        	movlw	0x0
+    241a: 04 6e        	movwf	0x4, a
+    241c: 16 ef 12 f0  	goto	0x242c
+    2420: 01 0e        	movlw	0x1
+    2422: 7c 24        	addwf	0x7c, w, a
+    2424: 04 6e        	movwf	0x4, a
+    2426: 05 6a        	clrf	0x5, a
+    2428: 00 0e        	movlw	0x0
+    242a: 05 22        	addwfc	0x5, f, a
+    242c: 04 c0 7c f0  	movff	0x4, 0x7c
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:65
+; }
+    2430: 12 00        	return
+
+00002432 <__ptext30>:
+; __end_of_adcInterruptHandler():
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:248
+; 	(*(SFP *) & a).i ^= 0x80000000; 
+    2432: 00 0e        	movlw	0x0
+    2434: 3d 1a        	xorwf	0x3d, f, a
+    2436: 00 0e        	movlw	0x0
+    2438: 3e 1a        	xorwf	0x3e, f, a
+    243a: 00 0e        	movlw	0x0
+    243c: 3f 1a        	xorwf	0x3f, f, a
+    243e: 80 0e        	movlw	0x80
+    2440: 40 1a        	xorwf	0x40, f, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:249
+; 	return __fladd(b, a);
+    2442: 39 c0 29 f0  	movff	0x39, 0x29
+    2446: 3a c0 2a f0  	movff	0x3a, 0x2a
+    244a: 3b c0 2b f0  	movff	0x3b, 0x2b
+    244e: 3c c0 2c f0  	movff	0x3c, 0x2c
+    2452: 3d c0 2d f0  	movff	0x3d, 0x2d
+    2456: 3e c0 2e f0  	movff	0x3e, 0x2e
+    245a: 3f c0 2f f0  	movff	0x3f, 0x2f
+    245e: 40 c0 30 f0  	movff	0x40, 0x30
+    2462: 01 ec 03 f0  	call	0x602
+    2466: 29 c0 39 f0  	movff	0x29, 0x39
+    246a: 2a c0 3a f0  	movff	0x2a, 0x3a
+    246e: 2b c0 3b f0  	movff	0x2b, 0x3b
+    2472: 2c c0 3c f0  	movff	0x2c, 0x3c
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/sprcadd.c:250
+; }
+    2476: 12 00        	return
+
+00002478 <_smoothTimerInterruptHandler>:
+; _smoothTimerInterruptHandler():
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:75
+;     TMR0H = TIM0_PERIOD >> 8;
+    2478: 9e 0e        	movlw	0x9e
+    247a: d7 6e        	movwf	0xd7, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:76
+;     TMR0L = TIM0_PERIOD & 0xFF;
+    247c: 58 0e        	movlw	0x58
+    247e: d6 6e        	movwf	0xd6, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:78
+;     calculatePwmSet(&control, &motors);
+    2480: a4 0e        	movlw	0xa4
+    2482: 5a 6e        	movwf	0x5a, a
+    2484: ac 0e        	movlw	0xac
+    2486: 5b 6e        	movwf	0x5b, a
+    2488: 36 ec 09 f0  	call	0x126c
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:79
+;     applyMotorsDirection(&control, &motors);
+    248c: a4 0e        	movlw	0xa4
+    248e: 41 6e        	movwf	0x41, a
+    2490: ac 0e        	movlw	0xac
+    2492: 42 6e        	movwf	0x42, a
+    2494: 4b ec 0e f0  	call	0x1c96
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:81
+;     smoothSet(motors.motorPwmLeft, &motors.motorSmoothPwmLeft);
+    2498: ae 0e        	movlw	0xae
+    249a: 06 6e        	movwf	0x6, a
+    249c: 00 01        	movlb	0x0
+    249e: ac 51        	movf	0xac, w, b
+    24a0: bc ec 10 f0  	call	0x2178
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:82
+;     smoothSet(motors.motorPwmRight, &motors.motorSmoothPwmRight);
+    24a4: af 0e        	movlw	0xaf
+    24a6: 06 6e        	movwf	0x6, a
+    24a8: 00 01        	movlb	0x0
+    24aa: ad 51        	movf	0xad, w, b
+    24ac: bc ec 10 f0  	call	0x2178
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:84
+;     CCPR1L = motors.motorSmoothPwmLeft;
+    24b0: ae c0 be ff  	movff	0xae, 0xfbe
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:85
+;     CCPR2L = motors.motorSmoothPwmRight;
+    24b4: af c0 bb ff  	movff	0xaf, 0xfbb
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:86
+; }
+    24b8: 12 00        	return
+
+000024ba <_sign>:
+; __ptext15():
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:96
+;     return (x > 0) - (x < 0);
+    24ba: 03 be        	btfsc	0x3, 0x7, a
+    24bc: 6b ef 12 f0  	goto	0x24d6
+    24c0: 03 50        	movf	0x3, w, a
+    24c2: 06 e1        	bnz	0x24d0
+    24c4: 02 04        	decf	0x2, w, a
+    24c6: d8 b0        	btfsc	0xd8, 0x0, a
+    24c8: 68 ef 12 f0  	goto	0x24d0
+    24cc: 6b ef 12 f0  	goto	0x24d6
+    24d0: 01 0e        	movlw	0x1
+    24d2: 6c ef 12 f0  	goto	0x24d8
+    24d6: 00 0e        	movlw	0x0
+    24d8: 04 6e        	movwf	0x4, a
+    24da: 05 6a        	clrf	0x5, a
+    24dc: 03 be        	btfsc	0x3, 0x7, a
+    24de: 73 ef 12 f0  	goto	0x24e6
+    24e2: 76 ef 12 f0  	goto	0x24ec
+    24e6: 01 0e        	movlw	0x1
+    24e8: 77 ef 12 f0  	goto	0x24ee
+    24ec: 00 0e        	movlw	0x0
+    24ee: 04 5c        	subwf	0x4, w, a
+    24f0: 02 6e        	movwf	0x2, a
+    24f2: 05 50        	movf	0x5, w, a
+    24f4: d8 a0        	btfss	0xd8, 0x0, a
+    24f6: 05 04        	decf	0x5, w, a
+    24f8: 03 6e        	movwf	0x3, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:97
+; }
+    24fa: 12 00        	return
+
+000024fc <_initPwm>:
+; __end_of_sign():
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:28
+;     T2CONbits.TMR2ON = 0;
+    24fc: ca 94        	bcf	0xca, 0x2, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:30
+;     T2CONbits.T2CKPS = 0b10;    // Prescaler 1:16
+    24fe: ca 50        	movf	0xca, w, a
+    2500: fc 0b        	andlw	0xfc
+    2502: 02 09        	iorlw	0x2
+    2504: ca 6e        	movwf	0xca, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:31
+;     T2CONbits.T2OUTPS = 0b0;    // Postscaler 1:1
+    2506: 87 0e        	movlw	0x87
+    2508: ca 16        	andwf	0xca, f, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:33
+;     PR2 = 249;             // Период 1 мс до postscaler
+    250a: f9 0e        	movlw	0xf9
+    250c: cb 6e        	movwf	0xcb, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:34
+;     TMR2 = 0;              
+    250e: cc 6a        	clrf	0xcc, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:36
+;     PIR1bits.TMR2IF = 0;   
+    2510: 9e 92        	bcf	0x9e, 0x1, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:37
+;     PIE1bits.TMR2IE = 1;   
+    2512: 9d 82        	bsf	0x9d, 0x1, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:40
+;     CCP1CONbits.CCP1M = 0b1100;
+    2514: bd 50        	movf	0xbd, w, a
+    2516: f0 0b        	andlw	0xf0
+    2518: 0c 09        	iorlw	0xc
+    251a: bd 6e        	movwf	0xbd, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:41
+;     CCPR1L = 100;
+    251c: 64 0e        	movlw	0x64
+    251e: be 6e        	movwf	0xbe, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:43
+;     CCP2CONbits.CCP2M = 0b1100;
+    2520: ba 50        	movf	0xba, w, a
+    2522: f0 0b        	andlw	0xf0
+    2524: 0c 09        	iorlw	0xc
+    2526: ba 6e        	movwf	0xba, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:44
+;     CCPR2L = 100;
+    2528: 64 0e        	movlw	0x64
+    252a: bb 6e        	movwf	0xbb, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:46
+;     TRISCbits.TRISC2 = 0;
+    252c: 94 94        	bcf	0x94, 0x2, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:47
+;     TRISCbits.TRISC1 = 0;
+    252e: 94 92        	bcf	0x94, 0x1, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:48
+;     T2CONbits.TMR2ON = 1;
+    2530: ca 84        	bsf	0xca, 0x2, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:49
+; }
+    2532: 12 00        	return
+
+00002534 <_abs>:
+; __ptext16():
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/abs.c:3
+; 	return a<0 ? -a : a;
+    2534: 03 be        	btfsc	0x3, 0x7, a
+    2536: 9f ef 12 f0  	goto	0x253e
+    253a: a1 ef 12 f0  	goto	0x2542
+    253e: a7 ef 12 f0  	goto	0x254e
+    2542: 02 c0 02 f0  	movff	0x2, 0x2
+    2546: 03 c0 03 f0  	movff	0x3, 0x3
+    254a: b3 ef 12 f0  	goto	0x2566
+    254e: 02 c0 04 f0  	movff	0x2, 0x4
+    2552: 03 c0 05 f0  	movff	0x3, 0x5
+    2556: 04 1e        	comf	0x4, f, a
+    2558: 05 1e        	comf	0x5, f, a
+    255a: 04 4a        	infsnz	0x4, f, a
+    255c: 05 2a        	incf	0x5, f, a
+    255e: 04 c0 02 f0  	movff	0x4, 0x2
+    2562: 05 c0 03 f0  	movff	0x5, 0x3
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/abs.c:4
+; }
+    2566: 12 00        	return
+
+00002568 <_fabsf>:
+; _fabsf():
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fabsf.c:6
+; 	union {float f; uint32_t i;} u = {x};
+    2568: 8e c0 06 f0  	movff	0x8e, 0x6
+    256c: 8f c0 07 f0  	movff	0x8f, 0x7
+    2570: 90 c0 08 f0  	movff	0x90, 0x8
+    2574: 91 c0 09 f0  	movff	0x91, 0x9
+    2578: 02 c0 06 f0  	movff	0x2, 0x6
+    257c: 03 c0 07 f0  	movff	0x3, 0x7
+    2580: 04 c0 08 f0  	movff	0x4, 0x8
+    2584: 05 c0 09 f0  	movff	0x5, 0x9
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fabsf.c:7
+; 	u.i &= 0x7fffffff;
+    2588: 09 9e        	bcf	0x9, 0x7, a
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fabsf.c:8
+; 	return u.f;
+    258a: 06 c0 02 f0  	movff	0x6, 0x2
+    258e: 07 c0 03 f0  	movff	0x7, 0x3
+    2592: 08 c0 04 f0  	movff	0x8, 0x4
+    2596: 09 c0 05 f0  	movff	0x9, 0x5
+; c:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common/fabsf.c:9
+; }
+    259a: 12 00        	return
+
+0000259c <_measureInit>:
+; __end_of_fabsf():
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:11
+;     TRISA |= (_TRISA_TRISA0_MASK |
+    259c: 2f 0e        	movlw	0x2f
+    259e: 92 12        	iorwf	0x92, f, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:18
+;     ADCON0bits.CHS = 0;
+    25a0: c3 0e        	movlw	0xc3
+    25a2: c2 16        	andwf	0xc2, f, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:20
+;     ADCON1bits.VCFG1 = 0;
+    25a4: c1 9a        	bcf	0xc1, 0x5, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:21
+;     ADCON1bits.VCFG0 = 0;
+    25a6: c1 98        	bcf	0xc1, 0x4, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:23
+;     ADCON2bits.ADFM = 1;
+    25a8: c0 8e        	bsf	0xc0, 0x7, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:25
+;     ADCON2bits.ACQT = 0b101;
+    25aa: c0 50        	movf	0xc0, w, a
+    25ac: c7 0b        	andlw	0xc7
+    25ae: 28 09        	iorlw	0x28
+    25b0: c0 6e        	movwf	0xc0, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:27
+;     ADCON2bits.ADCS = 0b110;
+    25b2: c0 50        	movf	0xc0, w, a
+    25b4: f8 0b        	andlw	0xf8
+    25b6: 06 09        	iorlw	0x6
+    25b8: c0 6e        	movwf	0xc0, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:29
+;     ADCON0bits.ADON = 1;
+    25ba: c2 80        	bsf	0xc2, 0x0, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:31
+;     PIE1bits.ADIE = 1;
+    25bc: 9d 8c        	bsf	0x9d, 0x6, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:32
+;     measureTimerInit();
+    25be: 06 ec 13 f0  	call	0x260c
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:33
+; }
+    25c2: 12 00        	return
+
+000025c4 <_main>:
+; __end_of_measureInit():
+; D:\PicProj\Proj1\lab5\lab5\default\src/main.c:15
+;     enableInterrupts();
+    25c4: 56 ec 13 f0  	call	0x26ac
+; D:\PicProj\Proj1\lab5\lab5\default\src/main.c:16
+;     initMotors();
+    25c8: 4c ec 13 f0  	call	0x2698
+; D:\PicProj\Proj1\lab5\lab5\default\src/main.c:17
+;     measureInit();
+    25cc: ce ec 12 f0  	call	0x259c
+; D:\PicProj\Proj1\lab5\lab5\default\src/main.c:18
+;     startMeasure();
+    25d0: 53 ec 13 f0  	call	0x26a6
+; D:\PicProj\Proj1\lab5\lab5\default\src/main.c:20
+;     _delay(100);
+    25d4: 21 0e        	movlw	0x21
+    25d6: e8 2e        	decfsz	0xe8, f, a
+    25d8: fe d7        	bra	0x35d6
+    25da: 00 00        	nop
+; D:\PicProj\Proj1\lab5\lab5\default\src/main.c:21
+;     initMovementControl();
+    25dc: 15 ec 13 f0  	call	0x262a
+; D:\PicProj\Proj1\lab5\lab5\default\src/main.c:25
+;     }
+    25e0: f0 ef 12 f0  	goto	0x25e0
+    25e4: 07 ef 00 f0  	goto	0xe
+
+000025e8 <_initSmoothSet>:
+; _initSmoothSet():
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:56
+;     T0CONbits.TMR0ON = 0;
+    25e8: d5 9e        	bcf	0xd5, 0x7, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:58
+;     T0CONbits.T08BIT = 0;    // 16-битный режим
+    25ea: d5 9c        	bcf	0xd5, 0x6, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:59
+;     T0CONbits.T0CS = 0;      // Fosc/4
+    25ec: d5 9a        	bcf	0xd5, 0x5, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:60
+;     T0CONbits.PSA = 0;       // Использовать предделитель
+    25ee: d5 96        	bcf	0xd5, 0x3, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:61
+;     T0CONbits.T0PS = 0b001;  // 1:4
+    25f0: d5 50        	movf	0xd5, w, a
+    25f2: f8 0b        	andlw	0xf8
+    25f4: 01 09        	iorlw	0x1
+    25f6: d5 6e        	movwf	0xd5, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:63
+;     TMR0H = TIM0_PERIOD >> 8;
+    25f8: 9e 0e        	movlw	0x9e
+    25fa: d7 6e        	movwf	0xd7, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:64
+;     TMR0L = TIM0_PERIOD & 0xFF; //Период 50 мс
+    25fc: 58 0e        	movlw	0x58
+    25fe: d6 6e        	movwf	0xd6, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:66
+;     INTCONbits.TMR0IF = 0;
+    2600: f2 94        	bcf	0xf2, 0x2, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:67
+;     INTCONbits.TMR0IE = 1;
+    2602: f2 8a        	bsf	0xf2, 0x5, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:68
+;     INTCONbits.PEIE = 1;
+    2604: f2 8c        	bsf	0xf2, 0x6, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:69
+;     INTCONbits.GIE = 1;
+    2606: f2 8e        	bsf	0xf2, 0x7, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:71
+;     T0CONbits.TMR0ON = 1;
+    2608: d5 8e        	bsf	0xd5, 0x7, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:72
+; }
+    260a: 12 00        	return
+
+0000260c <_measureTimerInit>:
+; _measureTimerInit():
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:40
+;     T3CONbits.TMR3ON = 0;
+    260c: b1 90        	bcf	0xb1, 0x0, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:42
+;     T3CONbits.T3CKPS = 0b01;  
+    260e: b1 50        	movf	0xb1, w, a
+    2610: cf 0b        	andlw	0xcf
+    2612: 10 09        	iorlw	0x10
+    2614: b1 6e        	movwf	0xb1, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:43
+;     T3CONbits.RD16 = 1;  
+    2616: b1 8e        	bsf	0xb1, 0x7, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:44
+;     TMR3 = TIM3_PERIOD;    //1 кГц         
+    2618: fc 0e        	movlw	0xfc
+    261a: b3 6e        	movwf	0xb3, a
+    261c: 18 0e        	movlw	0x18
+    261e: b2 6e        	movwf	0xb2, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:46
+;     INTCONbits.PEIE = 1;
+    2620: f2 8c        	bsf	0xf2, 0x6, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:47
+;     INTCONbits.GIE = 1;
+    2622: f2 8e        	bsf	0xf2, 0x7, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:49
+;     PIR2bits.TMR3IF = 0;   
+    2624: a1 92        	bcf	0xa1, 0x1, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:50
+;     PIE2bits.TMR3IE = 1;   
+    2626: a0 82        	bsf	0xa0, 0x1, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:52
+; }
+    2628: 12 00        	return
+
+0000262a <_initMovementControl>:
+; __ptext4():
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:8
+;     T1CONbits.TMR1ON = 0;
+    262a: cd 90        	bcf	0xcd, 0x0, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:10
+;     T1CONbits.T1CKPS = 0b01; // 1:1
+    262c: cd 50        	movf	0xcd, w, a
+    262e: cf 0b        	andlw	0xcf
+    2630: 10 09        	iorlw	0x10
+    2632: cd 6e        	movwf	0xcd, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:11
+;     T1CONbits.RD16 = 1;
+    2634: cd 8e        	bsf	0xcd, 0x7, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:12
+;     TMR1 = TIM1_PERIOD; //1кГц
+    2636: fc 0e        	movlw	0xfc
+    2638: cf 6e        	movwf	0xcf, a
+    263a: 18 0e        	movlw	0x18
+    263c: ce 6e        	movwf	0xce, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:14
+;     INTCONbits.PEIE = 1;
+    263e: f2 8c        	bsf	0xf2, 0x6, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:15
+;     INTCONbits.GIE = 1;
+    2640: f2 8e        	bsf	0xf2, 0x7, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:17
+;     PIR1bits.TMR1IF = 0;   
+    2642: 9e 90        	bcf	0x9e, 0x0, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:18
+;     PIE1bits.TMR1IE = 1;  
+    2644: 9d 80        	bsf	0x9d, 0x0, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/movementControl.c:19
+; }
+    2646: 12 00        	return
+
+00002648 <_measureTimerInterruptHandler>:
+; _measureTimerInterruptHandler():
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:68
+;     TMR3 = TIM3_PERIOD; 
+    2648: fc 0e        	movlw	0xfc
+    264a: b3 6e        	movwf	0xb3, a
+    264c: 18 0e        	movlw	0x18
+    264e: b2 6e        	movwf	0xb2, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:69
+;     ADCON0bits.CHS = measureChannel;
+    2650: 7c c0 02 f0  	movff	0x7c, 0x2
+    2654: 02 46        	rlncf	0x2, f, a
+    2656: 02 46        	rlncf	0x2, f, a
+    2658: c2 50        	movf	0xc2, w, a
+    265a: 02 18        	xorwf	0x2, w, a
+    265c: c3 0b        	andlw	0xc3
+    265e: 02 18        	xorwf	0x2, w, a
+    2660: c2 6e        	movwf	0xc2, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:70
+;     ADCON0bits.GO = 1;
+    2662: c2 82        	bsf	0xc2, 0x1, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:71
+; }
+    2664: 12 00        	return
+
+00002666 <_initDirection>:
+; __ptext8():
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:13
+;     TRISDbits.TRISD0 = 0;
+    2666: 95 90        	bcf	0x95, 0x0, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:14
+;     TRISDbits.TRISD1 = 0;
+    2668: 95 92        	bcf	0x95, 0x1, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:17
+;     TRISDbits.TRISD2 = 0;
+    266a: 95 94        	bcf	0x95, 0x2, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:18
+;     TRISDbits.TRISD3 = 0;
+    266c: 95 96        	bcf	0x95, 0x3, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:20
+;     LATDbits.LATD4 = 1;
+    266e: 8c 88        	bsf	0x8c, 0x4, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:21
+;     TRISDbits.TRISD4 = 0;
+    2670: 95 98        	bcf	0x95, 0x4, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:23
+;     setMotorLeftDirection(0);
+    2672: 00 0e        	movlw	0x0
+    2674: 5b ec 11 f0  	call	0x22b6
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:24
+;     setMotorRightDirection(0);
+    2678: 00 0e        	movlw	0x0
+    267a: 31 ec 11 f0  	call	0x2262
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:25
+; }
+    267e: 12 00        	return
+
+00002680 <start_initialization>:
+; __initialization():
+    2680: 00 ee 80 f0  	lfsr	0x0, 0x80
+    2684: 32 0e        	movlw	0x32
+    2686: ee 6a        	clrf	0xee, a
+    2688: e8 06        	decf	0xe8, f, a
+    268a: fd e1        	bnz	0x2886
+    268c: 7c 6a        	clrf	0x7c, a
+
+0000268e <end_of_initialization>:
+; __end_of__initialization():
+    268e: 01 90        	bcf	0x1, 0x0, a
+    2690: 01 92        	bcf	0x1, 0x1, a
+    2692: 00 01        	movlb	0x0
+    2694: e2 ef 12 f0  	goto	0x25c4
+
+00002698 <_initMotors>:
+; __ptext5():
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:89
+;     initDirection();
+    2698: 33 ec 13 f0  	call	0x2666
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:90
+;     initPwm();
+    269c: 7e ec 12 f0  	call	0x24fc
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:91
+;     initSmoothSet();
+    26a0: f4 ec 12 f0  	call	0x25e8
+; D:\PicProj\Proj1\lab5\lab5\default\src/motor.c:92
+; }
+    26a4: 12 00        	return
+
+000026a6 <_startMeasure>:
+; _startMeasure():
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:55
+;     measureChannel = 0;
+    26a6: 7c 6a        	clrf	0x7c, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:56
+;     T3CONbits.TMR3ON = 1;
+    26a8: b1 80        	bsf	0xb1, 0x0, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/measure.c:57
+; }
+    26aa: 12 00        	return
+
+000026ac <_enableInterrupts>:
+; _enableInterrupts():
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:7
+;     INTCONbits.PEIE = 1;
+    26ac: f2 8c        	bsf	0xf2, 0x6, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:8
+;     INTCONbits.GIE = 1;
+    26ae: f2 8e        	bsf	0xf2, 0x7, a
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:9
+; }
+    26b0: 12 00        	return
+
+Disassembly of section intcode:
+
+00000008 <__pintcode>:
+; __pintcode():
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:10
+; void __interrupt() ISR(void)
+       8: 01 82        	bsf	0x1, 0x1, a
+; ___xxtofl@sign():
+; D:\PicProj\Proj1\lab5\lab5\default\src/interrupts.c:10
+       a: 55 ed 10 f0  	call	0x20aa, 1
