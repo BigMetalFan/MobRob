@@ -21,8 +21,8 @@ typedef struct{
 
 void initMotors();
 void smoothSet(uint8_t set, volatile uint8_t *smoothSet);
-void calculatePwmSet(control_t *control,motors_t *motors);
-void applyMotorsDirection(control_t *control, motors_t *motors);
+void calculatePwmSet(volatile control_t *control,volatile motors_t *motors);
+void applyMotorsDirection(volatile control_t *control,volatile motors_t *motors);
 void smoothTimerInterruptHandler();
 
 extern volatile control_t control;

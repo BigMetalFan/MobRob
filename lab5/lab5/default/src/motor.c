@@ -33,10 +33,6 @@ static void initPwm(){
     PR2 = 249;             // Период 1 мс до postscaler
     TMR2 = 0;              
 
-    PIR1bits.TMR2IF = 0;   
-    PIE1bits.TMR2IE = 1;   
-
-
     CCP1CONbits.CCP1M = 0b1100;
     CCPR1L = 100;
 
@@ -48,7 +44,7 @@ static void initPwm(){
     T2CONbits.TMR2ON = 1;
 }
 
-#define SMOOTH_VEL 20   //Увеличивает уставку двигателей на SMOOTH_VEL каждые 50 мс
+#define SMOOTH_VEL 250   //Увеличивает уставку двигателей на SMOOTH_VEL каждые 50 мс
 #define TIM0_PERIOD (65536UL - 25000UL)
 
 static void initSmoothSet(void)
@@ -111,17 +107,17 @@ void smoothSet(uint8_t set, volatile uint8_t *smoothSet){
 static void setMotorLeftDirection(uint8_t direction){
     //LATDbits.LATD0 = direction;
     //LATDbits.LATD1 = direction;
-    LATDbits.LATD0 = direction == 1;
-    LATDbits.LATD2 = direction != 1;
+    LATDbits.LATD0 = direction == 0;
+    LATDbits.LATD2 = direction != 0;
 }
 static void setMotorRightDirection(uint8_t direction){
     //LATDbits.LATD2 = direction;
     //LATDbits.LATD3 = direction;
-    LATDbits.LATD1 = direction == 1;
-    LATDbits.LATD3 = direction != 1;
+    LATDbits.LATD1 = direction == 0;
+    LATDbits.LATD3 = direction != 0;
 }
 
-void applyMotorsDirection(control_t *control, motors_t *motors){
+void applyMotorsDirection(volatile control_t *control,volatile motors_t *motors){
     uint8_t leftDir = (control->power - control->steering) < 0.0f;
 
     uint8_t rightDir = (control->power + control->steering) < 0.0f;
@@ -139,7 +135,7 @@ void applyMotorsDirection(control_t *control, motors_t *motors){
     }
 }
 
-void calculatePwmSet(control_t *control,motors_t *motors){
+void calculatePwmSet(volatile control_t *control,volatile motors_t *motors){
     float left  = control->power - control->steering;
     float right = control->power + control->steering;
 

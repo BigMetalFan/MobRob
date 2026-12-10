@@ -3,6 +3,7 @@
 #include "motor.h"
 #include <math.h>
 #define TIM1_PERIOD  (65536-1000)
+
 void initMovementControl(){
     
     T1CONbits.TMR1ON = 0;
@@ -16,37 +17,68 @@ void initMovementControl(){
 
     PIR1bits.TMR1IF = 0;   
     PIE1bits.TMR1IE = 1;  
+
+    T1CONbits.TMR1ON = 1;
 }
 
 #define DT    0.001f
 
-#define ANG_P 1
-#define ANG_I 1
-#define ANG_D 0 
+#define ANG_P       1.5f
+#define ANG_I       0.0f
+#define ANG_D       0.0f
 
+#define ANG_OUT_MAX 1.0f
+#define ANG_I_MAX   0.3f
 
-float angI = 0;
-float lastAngErr = 0;
+float angI = 0.0f;
+float lastAngErr = 0.0f;
 
-float angularVelPid(float set, float value){
-    float err = set-value;
-    float p = err * ANG_P;
-    angI +=  err * DT + angI;
-    float d = (err-lastAngErr)/DT * ANG_D;
-    lastAngErr = err;
-
-    return p+angI+d;
+static float clampSymmetric(float value, float limit)
+{
+    if (value > limit)
+        return limit;
+    if (value < -limit)
+        return -limit;
+    return value;
 }
 
+static float pid(float set, float value, float *lastI, float kp, float ki, float kd, float maxI, float maxOut)
+{
+    float err = set - value;
+    float p = kp * err;
+
+    *lastI = clampSymmetric(*lastI + ki * err * DT, maxI);
+
+    float d = kd * (err - lastAngErr) / DT;
+    lastAngErr = err;
+
+    return clampSymmetric(p + *lastI + d, maxOut);
+}
+
+// float angularVelPid(float set, float value)
+// {
+//     float err = set - value;
+//     float p = ANG_P * err;
+
+//     angI = clampSymmetric(angI + ANG_I * err * DT, ANG_I_MAX);
+
+//     float d = ANG_D * (err - lastAngErr) / DT;
+//     lastAngErr = err;
+
+//     return clampSymmetric(p + angI + d, ANG_OUT_MAX);
+// }
 
 static lineDetector_t getLine(volatile uint16_t* measure){
     lineDetector_t line = {0};
-    line.leftSensor = measure[2];
-    line.middleSensor = measure[3];
+    line.leftSensor = measure[3];
+    line.middleSensor = measure[2];
     line.rightSensor = measure[4];
     return line;
 }
 
+float leftI, rightI;
+
+volatile lineDetector_t lastDetect;
 
 void controlSystemHandler(){
     TMR1 = TIM1_PERIOD;
@@ -63,15 +95,27 @@ void controlSystemHandler(){
 
     lineDetector_t line = getLine(measureResults);
 
-    if(line.leftSensor >1000 && line.middleSensor > 1000 && line.rightSensor > 1000){
-        control.steering = -1;
+    if(line.leftSensor > 1020 && line.middleSensor > 1020 && line.rightSensor > 1020){
+        line = lastDetect;
+        
+        control.steering = ((float)line.leftSensor - (float)line.rightSensor) < 0.f? 0.5f: -0.5f;
         control.power = 0;
+        return;
+        
+    }
+    if(line.leftSensor == line.rightSensor && line.middleSensor > 1020){
+        control.steering = 0.5;
+        control.power = 0;
+        return;
     }
 
-    float angError = line.rightSensor - line.leftSensor;
+    float leftErr =  ((float)line.leftSensor/1024.f);
+    float rightErr = ((float)line.rightSensor/1024.f);
+    float leftPid = pid(1,leftErr,&leftI, ANG_P, ANG_I, ANG_D, ANG_I_MAX, ANG_OUT_MAX);
+    float rightPid = pid(1,rightErr,&rightI, ANG_P, ANG_I, ANG_D, ANG_I_MAX, ANG_OUT_MAX);
+    control.steering = (leftPid - rightPid)/2;
+    control.power = (1024.f-(float)line.middleSensor)/1024.f/5.f;
 
-    
-    control.steering = angularVelPid(0, angError);
 
-    control.power = (1024-line.middleSensor)/1024.f;
+    lastDetect = line;
 }
