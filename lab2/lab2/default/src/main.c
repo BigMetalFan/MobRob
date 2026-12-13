@@ -12,6 +12,9 @@
 #include "string.h"
 #include "stdio.h"
 
+uint8_t lastChannel = 0;
+uint16_t lastChannelSelectResult = 0;
+
 int main(){
     lcdPortInit();
     lcdInit();
@@ -26,13 +29,26 @@ int main(){
         char chStr[16];
         uint8_t channel = measureResults[0]/342+1;
 
+        if(channel!=lastChannel){
+            int diff = (int)lastChannelSelectResult - (int)measureResults[0];
+            diff = diff<0 ? -diff : diff;
+            if(diff<20){
+                channel = lastChannel;
+            }
+            else{
+                lastChannelSelectResult = measureResults[0];
+                lastChannel = channel;
+            }
+        }
+
         sprintf(chStr, "channel: %d",channel);
         sprintf(valStr, "val: %d",measureResults[channel]);
 
         lcdClear();
-        lcdSendString(valStr);
-        lcdSetCursor(1,0);
         lcdSendString(chStr);
+        lcdSetCursor(1,0);
+        lcdSendString(valStr);
+        
         __delay_ms(100);
 
     }
