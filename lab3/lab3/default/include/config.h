@@ -1,5 +1,5 @@
 // PIC18F46K22 Configuration Bit Settings
-
+#pragma once
 // 'C' source line config statements
 #define _XTAL_FREQ 16000000
 

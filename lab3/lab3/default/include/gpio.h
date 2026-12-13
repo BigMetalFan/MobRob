@@ -3,4 +3,6 @@
 
 void gpioInit(void);
 void buttonDebounceInit(void);
-void ledBlinkInit(void);
+void startButtonPressed();
+void saveButtonPressed();
+void buttonsDebounsInterrupt();

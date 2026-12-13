@@ -7,30 +7,37 @@
 #include "main.h"
 #include "lcd.h"
 #include "interrupts.h"
-#include "string.h"
-#include "stdio.h"
+#include "timer.h"
+#include "gpio.h"
 
 
 int main(){
     lcdPortInit();
     lcdInit();
-
+    gpioInit();
+    timerInit();
+    buttonDebounceInit();
     enableInterrupts();
     
     while(1) {
-        char valStr[16];
-        char chStr[16];
-        uint8_t channel = measureResults[0]/342+1;
+        char firstRow[16];
+        char secondRow[16];
+        uint8_t gie = INTCONbits.GIE;
+        INTCONbits.GIE = 0;
 
-        sprintf(chStr, "channel: %d",channel);
-        sprintf(valStr, "val: %d",measureResults[channel]);
+        uint32_t currentTime = timerMs;
+        uint32_t storedTime = savedTime;
 
-        lcdClear();
-        lcdSendString(valStr);
+        INTCONbits.GIE = gie;
+
+        msToTime(currentTime,firstRow);
+        msToTime(storedTime,secondRow);
+
+        lcdSetCursor(0,0);
+        lcdSendString(firstRow);
         lcdSetCursor(1,0);
-        lcdSendString(chStr);
-        __delay_ms(100);
-
+        lcdSendString(secondRow);
+        _delay(50);
     }
 
     return 0;

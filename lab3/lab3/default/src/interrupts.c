@@ -1,4 +1,6 @@
 #include "interrupts.h"
+#include "timer.h"
+#include "gpio.h"
 
 void enableInterrupts(){
     INTCONbits.PEIE = 1;
@@ -6,34 +8,25 @@ void enableInterrupts(){
 }
 void __interrupt() ISR(void)
 {
-    if (INTCONbits.INT0IF)
+    if (INTCONbits.INT0IF && INTCONbits.INT0IE)
     {
         INTCONbits.INT0IF = 0;
-        INTCONbits.INT0IE = 0;
-
-        TMR2 = 0;
+        startButtonPressed();
+    }
+    if (INTCON3bits.INT1IF && INTCON3bits.INT1IE)
+    {
+        INTCON3bits.INT1IF = 0;
+        saveButtonPressed();
+    }
+    if (PIR1bits.TMR2IF && PIE1bits.TMR2IE)
+    {
         PIR1bits.TMR2IF = 0;
-        T2CONbits.TMR2ON = 1;
+        buttonsDebounsInterrupt();
     }
 
-    if (PIR1bits.TMR2IF &&
-        PIE1bits.TMR2IE)
+    if (PIR5bits.TMR4IF && PIE5bits.TMR4IE)
     {
-        INTCONbits.INT0IE = 0;
-        PIR1bits.TMR2IF = 0;
-        T2CONbits.TMR2ON = 0;  
-        if(!PORTBbits.RB0){
-            state  = (state+1) %STATE_ENUM_COUNT;
-        }
-
-    }
-    if (PIR1bits.TMR1IF &&
-        PIE1bits.TMR1IE)
-    {
-        PIR1bits.TMR1IF = 0;
-        if(!timCount){
-            blink(state);
-        }
-        timCount = !timCount? 4: 0;
+        PIR5bits.TMR4IF = 0;
+        timerInterrupt();
     }
 }
