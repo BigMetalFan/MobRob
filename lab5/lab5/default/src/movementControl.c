@@ -78,10 +78,15 @@ static lineDetector_t getLine(volatile uint16_t* measure){
 
 float leftI, rightI;
 
+#define STOP_WAIT_MS 1000
+
 volatile lineDetector_t lastDetect;
+volatile uint16_t stopCounter = STOP_WAIT_MS;
 
 void controlSystemHandler(){
     TMR1 = TIM1_PERIOD;
+
+
 
     float manualPower = (((int16_t)measureResults[0])-512)/512.f;
     float manualSteering = (((int16_t)measureResults[1])-512)/512.f;
@@ -97,6 +102,13 @@ void controlSystemHandler(){
 
     if(line.leftSensor > 1020 && line.middleSensor > 1020 && line.rightSensor > 1020){
         line = lastDetect;
+
+        if(stopCounter){
+            stopCounter--;
+            control.steering = 0;
+            control.power = 0;
+            return;
+        }
         
         control.steering = ((float)line.leftSensor - (float)line.rightSensor) < 0.f? 0.5f: -0.5f;
         control.power = 0;
@@ -108,6 +120,7 @@ void controlSystemHandler(){
         control.power = 0;
         return;
     }
+    stopCounter = STOP_WAIT_MS;
 
     float leftErr =  ((float)line.leftSensor/1024.f);
     float rightErr = ((float)line.rightSensor/1024.f);

@@ -1,7 +1,7 @@
 ### HEXMate logfile and output summary ###
 
 ### Command-line arguments ###
- C:\Users\Shash\AppData\Local\Temp\xcAsf40.0\driver_tmp_3.o
+ C:\Users\Shash\AppData\Local\Temp\xcAsfi4.0\driver_tmp_3.o
  -OD:\PicProj\Proj1\lab5\lab5\out\lab5\default.hex
  -logfile=D:\PicProj\Proj1\lab5\lab5\out\lab5\default.hxl
  -addressing=1
@@ -9,19 +9,19 @@
 
 ### Memory Usage ###
  Input file ranges:
-  0h - 3h		(C:\Users\Shash\AppData\Local\Temp\xcAsf40.0\driver_tmp_3.o)
-  8h - 11h		(C:\Users\Shash\AppData\Local\Temp\xcAsf40.0\driver_tmp_3.o)
-  600h - 2ADDh		(C:\Users\Shash\AppData\Local\Temp\xcAsf40.0\driver_tmp_3.o)
-  300000h - 30000Dh		(C:\Users\Shash\AppData\Local\Temp\xcAsf40.0\driver_tmp_3.o)
+  0h - 3h		(C:\Users\Shash\AppData\Local\Temp\xcAsfi4.0\driver_tmp_3.o)
+  8h - 11h		(C:\Users\Shash\AppData\Local\Temp\xcAsfi4.0\driver_tmp_3.o)
+  600h - 2B3Bh		(C:\Users\Shash\AppData\Local\Temp\xcAsfi4.0\driver_tmp_3.o)
+  300000h - 30000Dh		(C:\Users\Shash\AppData\Local\Temp\xcAsfi4.0\driver_tmp_3.o)
  Unused ranges:
   4h - 7h
   12h - 5FFh
-  2ADEh - 2FFFFFh
+  2B3Ch - 2FFFFFh
 
 ### Hex Memory Map ###
  Legend:
   -- = Unused memory
-  H1 = Input file             (C:\Users\Shash\AppData\Local\Temp\xcAsf40.0\driver_tmp_3.o)
+  H1 = Input file             (C:\Users\Shash\AppData\Local\Temp\xcAsfi4.0\driver_tmp_3.o)
 ----------------------------------------------------------
          | 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
 ----------------------------------------------------------
@@ -617,7 +617,13 @@
 00002AA0 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
 00002AB0 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
 00002AC0 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
-00002AD0 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 -- --
+00002AD0 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002AE0 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002AF0 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002B00 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002B10 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002B20 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002B30 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 -- -- -- --
 ----------------------------------------------------------
 00300000 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 -- --
 00300010 | --
